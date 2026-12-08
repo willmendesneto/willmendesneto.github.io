@@ -48,7 +48,18 @@ test.describe('performance and privacy budgets', () => {
     expect(bytes).toBeLessThan(30 * 1024);
   });
 
-  test('keeps layout shift on the home page at or under 0.02', async ({ page }) => {
+  test('keeps layout shift on the home page at or under 0.02, even on a slow CPU', async ({
+    page,
+  }) => {
+    // Lighthouse measures a phone (412px wide) on a slow CPU, where scripts run after first paint:
+    // anything they reveal must not wrap the header and push the page down.
+    await page.setViewportSize({ width: 412, height: 823 });
+    const client = await page.context().newCDPSession(page);
+    await client.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+    await page.route('**/_astro/*.js', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      await route.continue();
+    });
     await page.goto('/');
     const cls = await page.evaluate(
       () =>

@@ -34,7 +34,7 @@ Components use the token classes (`bg-surface`, `text-ink-2`), never hex values.
 
 1. `THEME_BOOT_SNIPPET` (`src/lib/theme.ts`) runs inline in `<head>` before the first paint. It reads `localStorage['wm:theme']`; when it is not `light` or `dark`, it uses `prefers-color-scheme`. It sets `data-theme` on `<html>`.
 2. The CSP allows that one inline script by its SHA-256 hash (`src/lib/csp.ts`). Change the snippet and the hash follows at build time.
-3. The toggle renders hidden and `src/scripts/theme-toggle.ts` shows it, flips the theme, saves the choice, updates its `aria-label` ("Switch to light theme"), and follows system changes while no choice is saved.
+3. The toggle renders with `visibility: hidden` (its space kept, so no layout shift) and `src/scripts/theme-toggle.ts` shows it, flips the theme, saves the choice, updates its `aria-label` ("Switch to light theme"), and follows system changes while no choice is saved.
 
 ## Testing
 
