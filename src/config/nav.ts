@@ -1,6 +1,6 @@
-/** Header navigation, in order (docs/features/SITE.md). `/#about` is the about block of the home. */
+/** Header navigation, in order (docs/features/SITE.md). */
 export const nav = [
-  { label: 'about', href: '/#about' },
+  { label: 'about', href: '/about/' },
   { label: 'posts', href: '/posts/' },
   { label: 'talks', href: '/talks/' },
   { label: 'workshops', href: '/workshops/' },

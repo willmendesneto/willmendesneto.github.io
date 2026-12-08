@@ -6,7 +6,15 @@ import { activeByDate } from '../lib/posts';
 import { sitemapXml } from '../lib/sitemap';
 
 /** Pages that list or describe the posts change when a post is published. */
-const STATIC_PAGES = ['/', '/posts/', '/talks/', '/workshops/', '/contact/'];
+const STATIC_PAGES = [
+  '/',
+  '/about/',
+  '/posts/',
+  '/talks/',
+  '/workshops/',
+  '/contact/',
+  '/privacy/',
+];
 
 export const GET: APIRoute = async () => {
   const entries = activeByDate(await getCollection('posts'));

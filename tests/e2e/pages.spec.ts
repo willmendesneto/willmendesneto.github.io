@@ -78,6 +78,15 @@ test.describe('dedicated pages', () => {
     await expect(nav.getByRole('link', { name: 'posts' })).toHaveAttribute('aria-current', 'true');
   });
 
+  for (const path of ['/about/', '/contact/', '/privacy/']) {
+    test(`${path} has at least 500 characters of text`, async ({ page }) => {
+      await page.goto(path);
+
+      const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ').trim();
+      expect(text.length).toBeGreaterThanOrEqual(500);
+    });
+  }
+
   test('the 404 page answers unknown paths', async ({ page }) => {
     const response = await page.goto('/nope/');
 
