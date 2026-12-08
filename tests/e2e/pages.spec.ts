@@ -79,10 +79,12 @@ test.describe('dedicated pages', () => {
   });
 
   for (const path of ['/about/', '/contact/', '/privacy/']) {
-    test(`${path} has at least 500 characters of text`, async ({ page }) => {
+    test(`${path} has at least 500 characters of prose`, async ({ page }) => {
       await page.goto(path);
 
-      const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ').trim();
+      // Agents that verify trust pages count prose, not form labels or section labels.
+      const paragraphs = await page.locator('main p:not(.label)').allInnerTexts();
+      const text = paragraphs.join(' ').replace(/\s+/g, ' ').trim();
       expect(text.length).toBeGreaterThanOrEqual(500);
     });
   }
