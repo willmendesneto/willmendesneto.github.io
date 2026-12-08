@@ -36,6 +36,32 @@ Components use the token classes (`bg-surface`, `text-ink-2`), never hex values.
 2. The CSP allows that one inline script by its SHA-256 hash (`src/lib/csp.ts`). Change the snippet and the hash follows at build time.
 3. The toggle renders with `visibility: hidden` (its space kept, so no layout shift) and `src/scripts/theme-toggle.ts` shows it, flips the theme, saves the choice, updates its `aria-label` ("Switch to light theme"), and follows system changes while no choice is saved.
 
+## Aurora trail
+
+The home page, and only the home page, draws a soft trail in the Aurora colours (shared with
+innovacode.io) that follows the mouse and fades. It runs only with a fine pointer that can hover and
+with motion allowed, so phones, tablets and `prefers-reduced-motion: reduce` never start it.
+The canvas sits fixed behind the content (`z-index: -1`, no pointer events, `aria-hidden`) and the
+frame loop stops once the trail has faded.
+
+Each theme sets its own look through `--trail-*` custom properties in `src/styles/global.css`:
+
+| Theme | Colours                                 | Canvas composite | Peak alpha | CSS blend  |
+| ----- | --------------------------------------- | ---------------- | ---------- | ---------- |
+| Dark  | the Aurora palette (`--color-aurora-*`) | `lighter`        | 0.11       | `screen`   |
+| Light | deeper tones (blue, teal, amber, red)   | `source-over`    | 0.11       | `multiply` |
+
+Added light (`lighter`) turns white where glows overlap, and white disappears under `multiply` on the
+pale ground, so the light theme paints the colours instead. The script reads the tokens each time a
+new trail starts, so switching the theme applies to the next mouse move.
+
+| Part                                                              | File                                   |
+| ----------------------------------------------------------------- | -------------------------------------- |
+| Pure logic (enable rule, points, time-based fade, colour parsing) | `src/lib/aurora-trail.ts`              |
+| Canvas drawing and pointer events                                 | `src/scripts/aurora-trail.ts`          |
+| Canvas element, mounted in `src/pages/index.astro`                | `src/components/AuroraTrail.astro`     |
+| Colours, alpha, composite and blend per theme                     | `--trail-*` in `src/styles/global.css` |
+
 ## Testing
 
 `tests/unit/theme.test.ts` runs the snippet in a VM (stored choice, system fallback, invalid value,

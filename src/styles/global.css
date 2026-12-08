@@ -25,6 +25,12 @@
   --color-danger: #ff8f87;
   --color-code-bg: #0b0f12;
 
+  /* Aurora palette shared with innovacode.io: only the home page's mouse trail uses it. */
+  --color-aurora-red: #fc2727;
+  --color-aurora-blue: #2f2cfc;
+  --color-aurora-amber: #fdbf33;
+  --color-aurora-teal: #37fed0;
+
   --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -243,6 +249,51 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
+}
+
+/* Aurora trail canvas on the home page (docs/THEME.md): fixed behind the content, above the grid.
+   Dark adds light in the Aurora colours (canvas `lighter`, blended with `screen`). Added light turns
+   white on a pale ground, so light paints deeper tones (`source-over`) and multiplies them in. */
+:root {
+  --trail-1: var(--color-aurora-blue);
+  --trail-2: var(--color-aurora-teal);
+  --trail-3: var(--color-aurora-amber);
+  --trail-4: var(--color-aurora-red);
+  --trail-opacity: 0.11;
+  --trail-composite: lighter;
+  --trail-blend: screen;
+}
+
+:root[data-theme='light'] {
+  --trail-1: #3b38f5;
+  --trail-2: #0b9e8a;
+  --trail-3: #e59400;
+  --trail-4: #e8343a;
+  --trail-opacity: 0.11;
+  --trail-composite: source-over;
+  --trail-blend: multiply;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --trail-1: #3b38f5;
+    --trail-2: #0b9e8a;
+    --trail-3: #e59400;
+    --trail-4: #e8343a;
+    --trail-opacity: 0.11;
+    --trail-composite: source-over;
+    --trail-blend: multiply;
+  }
+}
+
+.aurora-trail {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: var(--trail-blend);
 }
 
 /* Post body (Markdown). */

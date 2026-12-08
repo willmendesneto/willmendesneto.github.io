@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import profile from '../assets/profile.png';
 import AboutText from '../components/AboutText.astro';
+import AuroraTrail from '../components/AuroraTrail.astro';
 import PostCard from '../components/PostCard.astro';
 import Search from '../components/Search.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -20,6 +21,7 @@ const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
 ---
 
 <BaseLayout markdown="/index.md">
+  <AuroraTrail />
   <section
     class="grid items-center gap-12 py-16 md:grid-cols-2 md:py-20"
     aria-labelledby="hero-title"

@@ -45,6 +45,8 @@ The home is also the page people land on to find Wilson, so it keeps the full ab
 | Talks/workshops | 3 newest of each, links to the dedicated pages                                                          |
 | Contact CTA     | link to `/contact/`                                                                                     |
 
+On desktop (mouse, motion allowed) the home also draws the Aurora mouse trail behind the content: `AuroraTrail.astro`, see [THEME.md](../THEME.md#aurora-trail).
+
 Only the owner changes the facts in `about.ts`.
 
 ## Post page
