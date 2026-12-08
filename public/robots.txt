@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://willmendesneto.dev/sitemap.xml
 Sitemap: https://willmendesneto.dev/sitemap-index.xml
