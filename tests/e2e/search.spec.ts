@@ -39,16 +39,18 @@ test.describe('search', () => {
   });
 
   test('tells the reader when the index cannot load, and retries later', async ({ page }) => {
-    let calls = 0;
-    await page.route('**/search-index.json', (route) => {
-      calls += 1;
-      return calls === 1 ? route.fulfill({ status: 503, body: '' }) : route.fallback();
-    });
+    // Fail every load until the message shows: the box also loads the index on focus, and that
+    // load can fail and be cleared before the first input event, which would then succeed.
+    let available = false;
+    await page.route('**/search-index.json', (route) =>
+      available ? route.fallback() : route.fulfill({ status: 503, body: '' }),
+    );
     await page.goto('/');
     const box = page.getByRole('searchbox', { name: 'Search posts' });
 
     await box.fill('webmcp');
     await expect(page.getByText('Search is unavailable right now.')).toBeVisible();
+    available = true;
     await box.fill('webmcp ');
 
     await expect(page.locator('#home-search-results a').first()).toContainText('WebMCP');
