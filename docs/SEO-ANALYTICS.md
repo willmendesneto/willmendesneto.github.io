@@ -25,7 +25,7 @@ absolute on `site.url`.
 ## Content Security Policy
 
 GitHub Pages sends no custom headers, so the policy is a `<meta http-equiv>` tag, the second element of
-`<head>` (`src/lib/csp.ts`, `buildCsp`). Decision: [decisions/0004-meta-csp.md](decisions/0004-meta-csp.md).
+`<head>` (`src/lib/csp.ts`, `buildCsp`). Only built pages carry it: `astro dev` injects CSS as `<style>` tags, which the policy would block. Decision: [decisions/0004-meta-csp.md](decisions/0004-meta-csp.md).
 
 - `script-src 'self'`, the hash of the theme boot snippet, and the Google Tag Manager loader.
 - `style-src 'self'`: no inline styles anywhere. Shiki would need them, so code uses Prism classes.

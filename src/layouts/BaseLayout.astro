@@ -16,15 +16,16 @@ import { THEME_BOOT_SNIPPET } from '../lib/theme';
 type Props = Partial<SeoProps>;
 
 const props = Astro.props;
-// The policy hashes the boot snippet; it must come before any script it governs.
-const csp = buildCsp({ bootSnippet: THEME_BOOT_SNIPPET });
+// The policy hashes the boot snippet; it must come before any script it governs. Built pages only:
+// the dev server injects CSS as <style> tags and scripts inline, which style-src 'self' would block.
+const csp = import.meta.env.PROD ? buildCsp({ bootSnippet: THEME_BOOT_SNIPPET }) : undefined;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content={csp} />
+    {csp && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <script is:inline set:html={THEME_BOOT_SNIPPET} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
