@@ -52,7 +52,7 @@ direction and quality gates with innovacode.io, but no code. Why: [decisions/](d
 | ------------------------ | ------------------------------------- | ---------------------------------------- | ------------------------------------------------------------ |
 | GitHub Pages and Actions | Hosting, HTTPS, CI and deploy         | `.github/workflows/`, Settings › Pages   | A red gate blocks the deploy; the live site stays.           |
 | DNS registrar            | `willmendesneto.dev` records          | Registrar panel ([DOMAIN.md](DOMAIN.md)) | —                                                            |
-| Formspree                | Contact form (`xgepgvql`)             | `site.formspreeId`                       | The form keeps the values and says the message was not sent. |
+| Formspree                | Contact form (`mjyrknrn`)             | `site.formspreeId`                       | The form keeps the values and says the message was not sent. |
 | Google Analytics 4       | Visit statistics, after consent only  | `site.analyticsId` (empty: off)          | A blocked or failed load is ignored.                         |
 | GitHub Gists API         | `npm run gists` only, never the build | `scripts/fetch-gists.mjs`                | The gist renders as a link; the script exits 1.              |
 

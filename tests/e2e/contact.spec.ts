@@ -8,7 +8,7 @@ test.describe('contact form', () => {
   test('posts to Formspree', async ({ page }) => {
     await expect(page.locator('form[data-contact-form]')).toHaveAttribute(
       'action',
-      'https://formspree.io/f/xgepgvql',
+      'https://formspree.io/f/mjyrknrn',
     );
   });
 

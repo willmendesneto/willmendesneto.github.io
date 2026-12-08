@@ -17,5 +17,5 @@ export const site = {
    */
   analyticsId: '' as string,
   /** Formspree form of the contact page (docs/features/SITE.md). */
-  formspreeId: 'xgepgvql',
+  formspreeId: 'mjyrknrn',
 } as const;
