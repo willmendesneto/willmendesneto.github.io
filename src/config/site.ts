@@ -13,9 +13,10 @@ export const site = {
   rssTitle: 'Will Mendes Blog RSS Feed',
   /**
    * Google Analytics 4 measurement id (G-…), loaded only after consent (docs/SEO-ANALYTICS.md).
-   * Empty until the owner creates the GA4 stream: then no banner renders and nothing loads.
+   * The blog's existing GA4 property, so the history from the old site stays in one place.
+   * Empty: no banner renders and nothing loads.
    */
-  analyticsId: '' as string,
+  analyticsId: 'G-VST5T2ELQJ' as string,
   /** Formspree form of the contact page (docs/features/SITE.md). */
   formspreeId: 'xgepgvql',
 } as const;
