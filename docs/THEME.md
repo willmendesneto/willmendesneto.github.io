@@ -42,14 +42,25 @@ The home page, and only the home page, draws a soft trail in the Aurora colours 
 innovacode.io) that follows the mouse and fades. It runs only with a fine pointer that can hover and
 with motion allowed, so phones, tablets and `prefers-reduced-motion: reduce` never start it.
 The canvas sits fixed behind the content (`z-index: -1`, no pointer events, `aria-hidden`) and the
-frame loop stops once the trail has faded. Dark theme blends it with `screen`, light with `multiply`.
+frame loop stops once the trail has faded.
 
-| Part                                                              | File                                          |
-| ----------------------------------------------------------------- | --------------------------------------------- |
-| Pure logic (enable rule, points, time-based fade, colour parsing) | `src/lib/aurora-trail.ts`                     |
-| Canvas drawing and pointer events                                 | `src/scripts/aurora-trail.ts`                 |
-| Canvas element, mounted in `src/pages/index.astro`                | `src/components/AuroraTrail.astro`            |
-| Colours                                                           | `--color-aurora-*` in `src/styles/global.css` |
+Each theme sets its own look through `--trail-*` custom properties in `src/styles/global.css`:
+
+| Theme | Colours                                 | Canvas composite | Peak alpha | CSS blend  |
+| ----- | --------------------------------------- | ---------------- | ---------- | ---------- |
+| Dark  | the Aurora palette (`--color-aurora-*`) | `lighter`        | 0.11       | `screen`   |
+| Light | deeper tones (blue, teal, amber, red)   | `source-over`    | 0.11       | `multiply` |
+
+Added light (`lighter`) turns white where glows overlap, and white disappears under `multiply` on the
+pale ground, so the light theme paints the colours instead. The script reads the tokens each time a
+new trail starts, so switching the theme applies to the next mouse move.
+
+| Part                                                              | File                                   |
+| ----------------------------------------------------------------- | -------------------------------------- |
+| Pure logic (enable rule, points, time-based fade, colour parsing) | `src/lib/aurora-trail.ts`              |
+| Canvas drawing and pointer events                                 | `src/scripts/aurora-trail.ts`          |
+| Canvas element, mounted in `src/pages/index.astro`                | `src/components/AuroraTrail.astro`     |
+| Colours, alpha, composite and blend per theme                     | `--trail-*` in `src/styles/global.css` |
 
 ## Testing
 

@@ -12,6 +12,24 @@ async function paintedPixels(page: import('@playwright/test').Page): Promise<num
   });
 }
 
+/** Mean r+g+b of the painted pixels: near 765 means the trail turned white. */
+async function paintedBrightness(page: import('@playwright/test').Page): Promise<number> {
+  return page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="aurora-trail"]');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx || canvas.width === 0) return 0;
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let sum = 0;
+    let count = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] === 0) continue;
+      sum += data[i] + data[i + 1] + data[i + 2];
+      count += 1;
+    }
+    return count === 0 ? 0 : sum / count;
+  });
+}
+
 test.describe('aurora trail background', () => {
   test('is a decorative fixed canvas behind the content', async ({ page }) => {
     await page.goto('/');
@@ -39,6 +57,26 @@ test.describe('aurora trail background', () => {
     await expect.poll(() => paintedPixels(page)).toBeGreaterThan(1000);
     await expect.poll(() => paintedPixels(page), { timeout: 10_000 }).toBe(0);
   });
+
+  for (const colorScheme of ['dark', 'light'] as const) {
+    test(`shows coloured light in the ${colorScheme} theme`, async ({ page, browserName }) => {
+      test.skip((page.viewportSize()?.width ?? 0) < 768, 'desktop only');
+      test.skip(browserName === 'webkit', 'covered on Chromium');
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/');
+      const canvas = page.getByTestId('aurora-trail');
+      await expect(canvas).toHaveAttribute('data-active', 'true');
+      await expect(canvas).toHaveCSS(
+        'mix-blend-mode',
+        colorScheme === 'dark' ? 'screen' : 'multiply',
+      );
+      await page.mouse.move(200, 300);
+      for (let i = 1; i <= 15; i += 1) await page.mouse.move(200 + i * 30, 300 + i * 8);
+      await expect.poll(() => paintedPixels(page)).toBeGreaterThan(1000);
+      // Light must not wash out to white, or multiply hides it on the pale ground.
+      if (colorScheme === 'light') expect(await paintedBrightness(page)).toBeLessThan(600);
+    });
+  }
 
   test('stays off on touch screens', async ({ page }) => {
     test.skip((page.viewportSize()?.width ?? 0) >= 768, 'mobile only');

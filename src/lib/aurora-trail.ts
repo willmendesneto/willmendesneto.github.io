@@ -42,3 +42,35 @@ export function hexToRgb(value: string): string | null {
     .map((part) => parseInt(part, 16))
     .join(',');
 }
+
+export type TrailComposite = 'lighter' | 'source-over';
+
+export interface TrailTheme {
+  /** `r,g,b` strings, in the order the trail cycles through them. */
+  colours: string[];
+  /** Peak alpha of a fresh point, between 0 and 1. */
+  opacity: number;
+  composite: TrailComposite;
+}
+
+/** The tokens the trail reads, set per theme in src/styles/global.css. */
+export const TRAIL_TOKENS = ['--trail-1', '--trail-2', '--trail-3', '--trail-4'];
+const DARK_OPACITY = 0.11;
+
+/**
+ * The trail's look for the active theme, from its CSS custom properties. Dark adds light
+ * (`lighter`) in the Aurora colours; light paints deeper tones over the page (`source-over`),
+ * because added light turns white and vanishes on a pale ground. Invalid values fall back to dark.
+ */
+export function trailTheme(token: (name: string) => string): TrailTheme {
+  const colours = TRAIL_TOKENS.map((name) => hexToRgb(token(name))).filter(
+    (colour): colour is string => colour !== null,
+  );
+  const opacity = Number.parseFloat(token('--trail-opacity'));
+  const composite = token('--trail-composite').trim();
+  return {
+    colours,
+    opacity: opacity > 0 && opacity <= 1 ? opacity : DARK_OPACITY,
+    composite: composite === 'source-over' ? 'source-over' : 'lighter',
+  };
+}

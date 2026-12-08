@@ -5,6 +5,7 @@ import {
   decayTrail,
   hexToRgb,
   shouldEnableTrail,
+  trailTheme,
   type TrailPoint,
 } from '../../src/lib/aurora-trail';
 
@@ -54,5 +55,40 @@ describe('aurora trail', () => {
     expect(hexToRgb(' #37FED0 ')).toBe('55,254,208');
     expect(hexToRgb('')).toBeNull();
     expect(hexToRgb('red')).toBeNull();
+  });
+
+  describe('trailTheme', () => {
+    const tokens = (values: Record<string, string>) => (name: string) => values[name] ?? '';
+
+    it('reads the colours, opacity and composite of the active theme', () => {
+      const theme = trailTheme(
+        tokens({
+          '--trail-1': '#2f2cfc',
+          '--trail-2': ' #0a9c8a',
+          '--trail-3': '#d98a00',
+          '--trail-4': '#e02424',
+          '--trail-opacity': ' 0.09',
+          '--trail-composite': ' source-over',
+        }),
+      );
+      expect(theme).toEqual({
+        colours: ['47,44,252', '10,156,138', '217,138,0', '224,36,36'],
+        opacity: 0.09,
+        composite: 'source-over',
+      });
+    });
+
+    it('drops invalid colours and falls back to the dark defaults for the rest', () => {
+      const theme = trailTheme(
+        tokens({ '--trail-1': 'red', '--trail-2': '#37fed0', '--trail-opacity': '2' }),
+      );
+      expect(theme.colours).toEqual(['55,254,208']);
+      expect(theme.opacity).toBe(0.11);
+      expect(theme.composite).toBe('lighter');
+    });
+
+    it('has no colours when no token is set', () => {
+      expect(trailTheme(tokens({})).colours).toEqual([]);
+    });
   });
 });
