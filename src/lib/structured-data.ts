@@ -4,6 +4,21 @@ import { site } from '../config/site';
  * Schema.org JSON-LD (docs/SEO-ANALYTICS.md): the person, the website and blog, and a
  * BlogPosting on post pages. Facts only, all already on the page or in src/config/site.ts.
  */
+/**
+ * Topics the site covers, from the posts. Search engines and agents read them as the person's
+ * `knowsAbout` and the home's `keywords` (is-agentic brand-search-accuracy reads them first).
+ */
+export const TOPICS = [
+  'Angular',
+  'React',
+  'Frontend architecture',
+  'Web performance',
+  'Web platform',
+  'AI on the web',
+  'Feature flags',
+  'Testing',
+] as const;
+
 export interface PostFacts {
   title: string;
   description?: string;
@@ -34,6 +49,15 @@ export function buildStructuredData(input: StructuredDataInput): Record<string, 
     url: home,
     image: new URL('/icon-512.png', site.url).href,
     jobTitle: 'Principal Software Engineer',
+    description: site.description,
+    knowsAbout: [...TOPICS],
+    address: { '@type': 'PostalAddress', addressCountry: 'BR' },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'personal',
+      url: new URL('/contact/', site.url).href,
+      availableLanguage: ['English', 'Portuguese'],
+    },
     sameAs: [site.github, site.linkedin, 'https://twitter.com/willmendesneto'],
   };
   const website = {
@@ -42,6 +66,7 @@ export function buildStructuredData(input: StructuredDataInput): Record<string, 
     name: site.name,
     url: home,
     description: site.description,
+    keywords: TOPICS.join(', '),
     inLanguage: 'en',
     author: { '@id': personId },
   };

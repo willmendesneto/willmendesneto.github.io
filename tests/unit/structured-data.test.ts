@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { site } from '../../src/config/site';
-import { buildStructuredData, serializeJsonLd } from '../../src/lib/structured-data';
+import { TOPICS, buildStructuredData, serializeJsonLd } from '../../src/lib/structured-data';
 
 type Node = Record<string, unknown>;
 const graph = (data: Record<string, unknown>) => data['@graph'] as Node[];
@@ -52,5 +52,16 @@ describe('buildStructuredData', () => {
 
     expect(json).not.toContain('<');
     expect(JSON.parse(json)).toEqual({ headline: 'a </script><script>alert(1)</script>' });
+  });
+
+  it('describes the person with topics, country and a contact point', () => {
+    const data = buildStructuredData({ title: 'Home', description: 'd', path: '/' });
+    const person = graph(data).find((node) => node['@type'] === 'Person');
+
+    expect(person).toMatchObject({
+      knowsAbout: [...TOPICS],
+      address: { '@type': 'PostalAddress', addressCountry: 'BR' },
+      contactPoint: { '@type': 'ContactPoint', url: `${site.url}/contact/` },
+    });
   });
 });
