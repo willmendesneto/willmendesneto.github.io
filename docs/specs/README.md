@@ -6,8 +6,8 @@ Feature specifications written before implementation. A spec is the contract tha
 criterion by criterion. Name files `YYYY-MM-DD-<slug>.md`; move finished ones to the `done/` subfolder
 with a link to the PR.
 
-| Spec | Status | Owner |
-| ---- | ------ | ----- |
-|      |        |       |
+| Spec                                                   | Status      | Owner      |
+| ------------------------------------------------------ | ----------- | ---------- |
+| [2026-12-08-blog-revamp.md](2026-12-08-blog-revamp.md) | in progress | site owner |
 
 Template: [SPEC.md](SPEC.md).

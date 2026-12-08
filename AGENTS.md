@@ -7,16 +7,22 @@ the source of truth for architecture and conventions; this file tells you when t
 
 ## Commands
 
-| Task        | Command         |
-| ----------- | --------------- |
-| Lint        | `npm run lint`  |
-| Build       | `npm run build` |
-| Install     | `npm install`   |
-| Run locally | `npm start`     |
+| Task              | Command                                                      |
+| ----------------- | ------------------------------------------------------------ |
+| Install           | `npm ci`, then `npx playwright install chromium webkit` once |
+| Run locally       | `npm start` (Astro dev server)                               |
+| Lint              | `npm run lint`                                               |
+| Format check      | `npm run format:check`                                       |
+| Types             | `npm run typecheck`                                          |
+| Unit tests        | `npm test`                                                   |
+| Build             | `npm run build`                                              |
+| E2E + axe         | `npm run test:e2e`                                           |
+| Lighthouse budget | `npm run lhci`                                               |
+| Every gate        | `npm run verify` (the order CI runs them)                    |
+| Gist cache        | `npm run gists` after adding a post with a gist              |
 
-`npm run test` is a placeholder that exits 1. The repo has no tests yet.
-
-Node 20.10.0 from .nvmrc (engines: >=14). Package manager: npm.
+Node 24 from .nvmrc. Package manager: npm. Astro 7 + Tailwind 4, TypeScript strict.
+Deploy: GitHub Actions publishes `main` to GitHub Pages at https://willmendesneto.dev ([docs/DOMAIN.md](docs/DOMAIN.md)).
 
 ## Mandatory for every change to application code
 
@@ -24,7 +30,7 @@ Node 20.10.0 from .nvmrc (engines: >=14). Package manager: npm.
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Before coding  | Read [docs/README.md](docs/README.md) and open every doc its table maps to the paths you will touch. Read the matching `docs/features/*` entry when the area is product-specific. State which docs you read.                     |
 | While coding   | Keep the change atomic: no drive-by refactors, no unrelated files. Handle unhappy paths for every new external call. Tests first for behaviour changes; match the conventions in [docs/TESTING-GUIDE.md](docs/TESTING-GUIDE.md). |
-| Before handoff | Run the commands above in order and fix failures; never hand off with a red gate. Update support files in the same PR (below). Summarise what was verified and how.                                                              |
+| Before handoff | Run `npm run verify` and fix failures; never hand off with a red gate. Update support files in the same PR (below). Summarise what was verified and how.                                                                         |
 
 ## Support files travel with the code
 
@@ -41,6 +47,11 @@ See the table in [docs/README.md](docs/README.md). Add a row whenever a new area
 - Branch from `main`; name branches `feat/<slug> or fix/<slug>`.
 - Commit only when asked. Never force-push shared branches. Small, reviewable PRs.
 - Never commit secrets or `.env*` files. Reference where a secret lives, not its value.
+
+## Content
+
+- Posts live in `content/posts/<slug>/index.md`. `status: active` publishes, wherever the folder is; `path` is the URL and never changes after publishing.
+- A post with a `gist:` embed needs `npm run gists` and the new file in `content/.gist-cache/` committed.
 
 ## Documentation rules
 

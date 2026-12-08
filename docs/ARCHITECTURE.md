@@ -7,58 +7,65 @@ flows in and out of the system.
 
 ## What this project is
 
-Personal website and blog of Wilson Mendes, built with Gatsby 5 and React 18. Markdown posts under `content/posts/` become static pages through GraphQL. The site is published to GitHub Pages (`master` branch) at https://willmendesneto.github.io.
-
-Kind: app. Stack: Gatsby 5, React 18, styled-components 5, gatsby-transformer-remark (Markdown), GraphQL, react-helmet.
+Personal website and blog of Wilson Mendes: the home page is the personal page (about me, latest
+posts, talks, workshops), and the blog holds every post since 2014. It is a static
+[Astro](https://astro.build) 7 build with Tailwind CSS 4 and TypeScript strict, deployed by GitHub
+Actions to GitHub Pages at https://willmendesneto.dev ([DOMAIN.md](DOMAIN.md)). It shares its design
+direction and quality gates with innovacode.io, but no code. Why: [decisions/](decisions/README.md).
 
 ## Modules
 
-| Module                  | Responsibility                                                                                                  | Entry points                         | Doc                                                  |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------- |
-| `src/pages/`            | File-based routes: `/`, `/posts`, `/talks`, `/workshops`, `/contact`, 404                                       | `index.js`, `posts.js`               | [features/SITE.md](features/SITE.md)                 |
-| `src/templates/post.js` | Post page template; queries one `markdownRemark` by `path`                                                      | `post.js`                            | [features/SITE.md](features/SITE.md)                 |
-| `src/components/`       | Layout, Header, Footer, SEO (Helmet), Share, styled text primitives                                             | `Layout.js`, `SEO.js`                | [features/SITE.md](features/SITE.md)                 |
-| `src/styles/`           | Theme and screen breakpoints                                                                                    | `theme.js`, `screen.js`              | [DEVELOPMENT-STANDARDS.md](DEVELOPMENT-STANDARDS.md) |
-| `content/posts/`        | Markdown posts, one folder per post with `index.md` and assets; `_drafts/` holds drafts                         | `<slug>/index.md`                    | [features/SITE.md](features/SITE.md)                 |
-| `gatsby-*.js`           | Gatsby config (plugins, feed, redirects), node APIs (page creation), browser APIs (Prism theme, service worker) | `gatsby-config.js`, `gatsby-node.js` | [ARCHITECTURE.md](ARCHITECTURE.md)                   |
+| Module                  | Responsibility                                                                                                   | Doc                                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `content/posts/`        | Markdown posts and workshops, one folder per entry with `index.md` and its images                                | [CONTENT-PIPELINE.md](CONTENT-PIPELINE.md)                                                       |
+| `content/.gist-cache/`  | GitHub gists the posts embed, fetched by `npm run gists`; the build never calls GitHub                           | [CONTENT-PIPELINE.md](CONTENT-PIPELINE.md)                                                       |
+| `src/content.config.ts` | The `posts` content collection and its frontmatter schema                                                        | [CONTENT-PIPELINE.md](CONTENT-PIPELINE.md)                                                       |
+| `src/pages/`            | One file per URL: home, posts, talks, workshops, contact, 404, the post catch-all, feed, search index            | [features/SITE.md](features/SITE.md)                                                             |
+| `src/layouts/`          | `BaseLayout` (head, CSP, theme boot, header, footer) and `PostLayout`                                            | [features/SITE.md](features/SITE.md)                                                             |
+| `src/components/`       | Astro components. They render HTML only; behaviour lives in `src/scripts/`                                       | [features/SITE.md](features/SITE.md)                                                             |
+| `src/content/`          | Typed copy that is not a post: `about.ts` (home), `talks.ts`                                                     | [features/SITE.md](features/SITE.md)                                                             |
+| `src/config/`           | `site.ts` (URL, names, ids), `nav.ts`                                                                            | [DOMAIN.md](DOMAIN.md)                                                                           |
+| `src/lib/`              | Pure TypeScript with unit tests: posts, paths, search, theme, CSP, feed, share, contact, JSON-LD, remark plugins | One doc per area in the router                                                                   |
+| `src/scripts/`          | Browser modules: theme toggle, search, contact form, analytics after consent                                     | [THEME.md](THEME.md), [features/SITE.md](features/SITE.md), [SEO-ANALYTICS.md](SEO-ANALYTICS.md) |
+| `src/styles/global.css` | Tailwind entry, `@theme` tokens for both themes, shared patterns, post prose, Prism colours                      | [THEME.md](THEME.md)                                                                             |
+| `public/`               | Served as is: icons, OG image, robots, manifest, CNAME, the old service worker kill switch                       | [SEO-ANALYTICS.md](SEO-ANALYTICS.md)                                                             |
+| `scripts/`              | Node scripts: static server for e2e, Lighthouse runner, gist cache, icon and OG generators                       | [TESTING-GUIDE.md](TESTING-GUIDE.md)                                                             |
 
 ## Boundaries
 
-- Content lives in Markdown under `content/posts/`; code never hardcodes post data.
-- `gatsby-node.js` creates one page per post with `status: "active"`, using `frontmatter.path` as the URL.
-- Pages and the template read data only through Gatsby GraphQL (`graphql` page queries or `useStaticQuery`).
-- Styling uses styled-components plus one global `src/components/layout.css`.
+- Content lives in Markdown under `content/posts/` and in `src/content/*.ts`; pages never hardcode post data.
+- `status: active` is the only thing that publishes an entry; `path` in frontmatter is its URL (with a trailing slash).
+- Logic that can run without a browser lives in `src/lib/` and has no DOM access. `src/scripts/` wires it to the page.
+- No inline code: the meta CSP (`src/lib/csp.ts`) allows one inline script, the theme boot snippet, by hash. Every external origin is listed in `buildCsp`.
+- Only `main` deploys, and every deploy runs the full CI gates first.
 
 ## Data flow
 
-1. `gatsby-source-filesystem` reads `content/posts/` and `src/images/`.
-2. `gatsby-transformer-remark` parses Markdown with remark plugins: Prism, images (sharp, webp/avif), gists, tweets, reading time, external links, responsive iframes.
-3. `gatsby-node.js` `onCreateNode` adds `fields.slug` from `frontmatter.path`. `createPages` renders `src/templates/post.js` for each active post.
-4. `src/pages/posts.js` lists active posts with `category: "post"`. The talks and workshops pages list their own content.
-5. `gatsby-plugin-feed` writes `/rss.xml` from active posts.
+1. Build: the glob loader reads `content/posts/**/index.md`; the Markdown pipeline (unified, `@astrojs/markdown-remark`) turns gists into code, adds reading time, strips raw scripts, highlights code with Prism classes and optimises images.
+2. `src/pages/[...path].astro` renders each active entry at its `path`, plus a meta refresh page for each `redirect_from`.
+3. `/posts/`, `/workshops/`, the home, `/rss.xml` and `/search-index.json` read the same collection through `src/lib/posts.ts` (active only, newest first).
+4. Page load: the boot snippet sets `data-theme` before first paint. Module scripts add the toggle, search, contact form and (with consent and an id) GA4.
 
-## External dependencies and integrations
+## External services
 
-- Google Analytics (UA-58169656-1) through `gatsby-plugin-google-analytics`.
-- Google Fonts (Poppins) through `gatsby-plugin-webfonts`.
-- GitHub Gists and Twitter embeds inside posts.
-- GitHub Pages hosting through `gh-pages` (`npm run deploy`).
-- Offline service worker (`gatsby-plugin-offline`), sitemap, robots, manifest.
-- Redirects: `gatsby-redirect-from` and `gatsby-plugin-meta-redirect` read `redirect_from` in frontmatter. They must stay last in the plugin list.
+| Service                  | Used for                              | Configured in                            | Failure behaviour                                            |
+| ------------------------ | ------------------------------------- | ---------------------------------------- | ------------------------------------------------------------ |
+| GitHub Pages and Actions | Hosting, HTTPS, CI and deploy         | `.github/workflows/`, Settings › Pages   | A red gate blocks the deploy; the live site stays.           |
+| DNS registrar            | `willmendesneto.dev` records          | Registrar panel ([DOMAIN.md](DOMAIN.md)) | —                                                            |
+| Formspree                | Contact form (`xgepgvql`)             | `site.formspreeId`                       | The form keeps the values and says the message was not sent. |
+| Google Analytics 4       | Visit statistics, after consent only  | `site.analyticsId` (empty: off)          | A blocked or failed load is ignored.                         |
+| GitHub Gists API         | `npm run gists` only, never the build | `scripts/fetch-gists.mjs`                | The gist renders as a link; the script exits 1.              |
 
 ## Build and runtime
 
-- Build: `npm run build`
-- Output: `public/` (static HTML, JS, images, `rss.xml`, `sitemap`). `npm run deploy` adds `public/VERSION.txt` and pushes `public/` to the `master` branch.
-- Server-side rendering: Gatsby renders every page to static HTML at build time. Code in components must not access `window` or `document` at module scope.
+- Build: `npm run build` into `dist/`. Node 24 (`.nvmrc`), npm.
+- No server-side rendering and no service worker (`public/sw.js` only removes the Gatsby one).
 
-## Known constraints and debt
+## Known constraints
 
-- `npm run test` is a placeholder that exits 1. The repo has no tests.
-- CircleCI uses Node 16 (`circleci/node:16.14.0-browsers`), while `.nvmrc` pins v20.10.0. Gatsby 5 needs Node 18 or later.
-- `SEO.js` reads `siteMetadata.siteUrl` but its query does not request it, so `og:image` starts with `undefined` when an image is set.
-- `src/templates/post.js` renders a placeholder "Subscribe text content here." block.
-- Universal Analytics (UA-) IDs no longer collect data.
+- GitHub Pages sends no custom headers, so the CSP is a `<meta>` tag (no `frame-ancestors`, no reporting) and redirects are meta refresh pages.
+- One gist (`paulirish/5d52fb081b3570c81e3a`) fails on the GitHub API with HTTP 502 and renders as a link.
+- Animated GIFs in posts are served as they are (Sharp does not resize them).
 
 ## Related documentation
 

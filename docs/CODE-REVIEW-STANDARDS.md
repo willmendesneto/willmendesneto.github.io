@@ -35,5 +35,5 @@ Use the table in [README.md](README.md). The reviewer checks that the docs it na
 
 Add entries as they happen; this section is institutional memory.
 
-- A post without `status: "active"` or with a missing `path` does not build a page.
-- Moving the redirect plugins away from the end of `gatsby-config.js` breaks `redirect_from`.
+- A post without `status: active` does not build a page; a missing `path` fails the build (Zod schema).
+- `redirect_from` pages come from `src/pages/[...path].astro` (meta refresh) and are left out of the sitemap by `src/lib/redirect-paths.ts`. A new redirect path must not collide with a live post path.
