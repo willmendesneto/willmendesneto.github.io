@@ -64,7 +64,7 @@ the Markdown body in `.prose`, share links (X, LinkedIn, Facebook, WhatsApp as p
 
 ## Contact
 
-The form posts to `https://formspree.io/f/xgepgvql` (`site.formspreeId`). Without JavaScript it posts
+The form posts to `https://formspree.io/f/mjyrknrn` (`site.formspreeId`). Formspree delivers to `me@willmendesneto.dev`, a registrar forward to the owner's inbox, as innovacode.io does with its own alias. Without JavaScript it posts
 natively. With JavaScript (`src/scripts/contact-form.ts`) it validates (`src/lib/contact.ts`), posts
 with `fetch` (15 s timeout) and shows the result in a status region; on failure the values stay.
 
