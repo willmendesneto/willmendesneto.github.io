@@ -93,4 +93,13 @@ test.describe('dedicated pages', () => {
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
   });
+
+  test('the 404 page gives agents a Markdown recovery guide', async ({ page }) => {
+    await page.goto('/nope/');
+
+    const guide = page.locator('[data-agent-recovery]');
+    await expect(guide).toContainText('# Page not found (404)');
+    await expect(guide).toContainText('/llms.txt');
+    await expect(guide).toContainText('/sitemap.xml');
+  });
 });
