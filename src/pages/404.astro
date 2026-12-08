@@ -1,5 +1,21 @@
 ---
+// 404 (served by GitHub Pages with status 404). The "For agents" block is a short Markdown
+// recovery guide (is-agentic agent-friendly-404): static hosting serves this page as HTML only.
+import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const recovery = [
+  '# Page not found (404)',
+  '',
+  'This URL does not exist on this site. Where to look next:',
+  '',
+  `- [Site guide for agents](${site.url}/llms.txt)`,
+  `- [Sitemap](${site.url}/sitemap.xml)`,
+  `- [Home in Markdown](${site.url}/index.md)`,
+  `- [All posts](${site.url}/posts/)`,
+  '',
+  'Every post has a Markdown version at `<post URL>index.md`.',
+].join('\n');
 ---
 
 <BaseLayout title="Page not found" noindex>
@@ -19,5 +35,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Home
       </a>
     </div>
+    <section class="flex w-full max-w-prose flex-col gap-2" aria-labelledby="agents-title">
+      <h2 id="agents-title" class="label">
+        <span aria-hidden="true">//</span> for agents
+      </h2>
+      <pre
+        class="card overflow-x-auto p-4 font-mono text-meta text-ink-2"
+        tabindex="0"
+        data-agent-recovery
+      >{recovery}</pre>
+    </section>
   </div>
 </BaseLayout>

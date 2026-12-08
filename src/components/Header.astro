@@ -5,13 +5,7 @@ import ThemeToggle from './ThemeToggle.astro';
 const current = Astro.url.pathname;
 // "page" only on the page itself; a post under /posts/ marks the posts link as the current section.
 const currentState = (href: string) =>
-  href === '/#about'
-    ? undefined
-    : current === href
-      ? 'page'
-      : current.startsWith(href)
-        ? 'true'
-        : undefined;
+  current === href ? 'page' : current.startsWith(href) ? 'true' : undefined;
 ---
 
 <header class="sticky top-0 z-10 border-b border-line bg-bg">

@@ -26,8 +26,9 @@ export function initThemeToggle(): void {
     return isTheme(value) ? value : resolveTheme(stored(), media.matches);
   };
   apply(current(), buttons);
-  // Rendered hidden: without JavaScript the button could do nothing (the system theme applies).
-  for (const button of buttons) button.hidden = false;
+  // Rendered invisible: without JavaScript the button could do nothing (the system theme applies).
+  // visibility keeps its space, so showing it shifts no layout.
+  for (const button of buttons) button.classList.remove('invisible');
 
   for (const button of buttons) {
     button.addEventListener('click', () => {

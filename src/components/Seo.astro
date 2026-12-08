@@ -1,7 +1,12 @@
 ---
 // Head metadata (docs/SEO-ANALYTICS.md): title, description, canonical, Open Graph, Twitter card.
 import { site } from '../config/site';
-import { buildStructuredData, serializeJsonLd, type PostFacts } from '../lib/structured-data';
+import {
+  TOPICS,
+  buildStructuredData,
+  serializeJsonLd,
+  type PostFacts,
+} from '../lib/structured-data';
 
 export interface SeoProps {
   title?: string;
@@ -13,6 +18,8 @@ export interface SeoProps {
   noindex?: boolean;
   /** Post pages: article meta and the BlogPosting JSON-LD node. */
   post?: PostFacts;
+  /** Path of the Markdown version of this page, for agents (`<link rel="alternate">`). */
+  markdown?: string;
 }
 
 const {
@@ -22,6 +29,7 @@ const {
   type = 'website',
   noindex = false,
   post,
+  markdown,
 } = Astro.props as SeoProps;
 const fullTitle = title && title !== site.name ? `${title} | ${site.name}` : site.name;
 const url = new URL(Astro.url.pathname, site.url).href;
@@ -60,4 +68,7 @@ const jsonLd = serializeJsonLd(
 ))}
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07090b" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8f9" />
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+<meta name="keywords" content={(post?.tags.length ? post.tags : TOPICS).join(', ')} />
+<meta name="is-agentic-site-type" content="content" />
 <script is:inline type="application/ld+json" set:html={jsonLd} />

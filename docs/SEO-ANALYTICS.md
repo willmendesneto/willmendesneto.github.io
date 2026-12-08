@@ -20,12 +20,32 @@ absolute on `site.url`.
 ## Feed and sitemap
 
 - `/rss.xml` (`src/pages/rss.xml.ts`): every active entry with its full HTML (absolute URLs) and the footer "This is an article posted to my blog", as on the Gatsby feed.
-- `/sitemap-index.xml` from `@astrojs/sitemap`, without the 404 page. `public/robots.txt` points to it.
+- `/sitemap.xml` (`src/pages/sitemap.xml.ts`) with lastmod for the static pages and every active post, and `/sitemap-index.xml` from `@astrojs/sitemap`, both without the 404 and redirect pages. `public/robots.txt` lists both.
+
+## Agents
+
+What the site offers AI agents, measured with https://is-agentic.com (`npx is-agentic willmendesneto.dev`).
+It scans public URLs only, so run it after a deploy.
+
+| Signal                                                                                                                        | Where                                                                                  | is-agentic check                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Markdown version of the home and every post at `<path>index.md`, announced with `<link rel="alternate" type="text/markdown">` | `src/lib/markdown-page.ts`, `src/pages/index.md.ts`, `src/pages/[...path]/index.md.ts` | content for agents                                                             |
+| `/llms.txt` with a "When to use this site" section and every post                                                             | `src/lib/llms.ts`, `src/pages/llms.txt.ts`                                             | agent-instruction, agentic-search-specific                                     |
+| `/sitemap.xml` with lastmod                                                                                                   | `src/lib/sitemap.ts`, `src/pages/sitemap.xml.ts`                                       | sitemap                                                                        |
+| `/about/`, `/contact/`, `/privacy/` with 500+ characters                                                                      | `src/pages/`                                                                           | trust-anchors                                                                  |
+| 404 with status 404 and a Markdown recovery block                                                                             | `src/pages/404.astro`                                                                  | agent-friendly-404                                                             |
+| Person JSON-LD with `knowsAbout`, address and contact point; `keywords`; `is-agentic-site-type: content`                      | `src/lib/structured-data.ts`, `src/components/Seo.astro`                               | json-ld, org-schema-completeness, brand-search-accuracy, metadata-completeness |
+| `robots.txt` welcomes AI crawlers and points to llms.txt                                                                      | `public/robots.txt`                                                                    | —                                                                              |
+
+Not possible on GitHub Pages: `markdown-negotiation-vary` (answering `Accept: text/markdown` on the
+HTML URL with `Vary: Accept`) needs response headers; agents use the `index.md` URLs instead. A
+Markdown body on the 404 response needs the same. The API checks (OpenAPI, JSON errors, MCP server,
+CLI) do not apply: the site has no API.
 
 ## Content Security Policy
 
 GitHub Pages sends no custom headers, so the policy is a `<meta http-equiv>` tag, the second element of
-`<head>` (`src/lib/csp.ts`, `buildCsp`). Decision: [decisions/0004-meta-csp.md](decisions/0004-meta-csp.md).
+`<head>` (`src/lib/csp.ts`, `buildCsp`). Only built pages carry it: `astro dev` injects CSS as `<style>` tags, which the policy would block. Decision: [decisions/0004-meta-csp.md](decisions/0004-meta-csp.md).
 
 - `script-src 'self'`, the hash of the theme boot snippet, and the Google Tag Manager loader.
 - `style-src 'self'`: no inline styles anywhere. Shiki would need them, so code uses Prism classes.

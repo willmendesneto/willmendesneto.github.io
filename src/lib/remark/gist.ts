@@ -6,7 +6,8 @@ import { filesToShow, gistUrl, languageFor, parseGistRef, type CachedGist } from
 
 export const GIST_CACHE_DIR = 'content/.gist-cache';
 
-function readCache(dir: string, id: string): CachedGist | null {
+/** A gist from the cache, or null when it is not cached or unreadable. */
+export function readCache(id: string, dir: string = GIST_CACHE_DIR): CachedGist | null {
   const file = join(dir, `${id}.json`);
   if (!existsSync(file)) return null;
   try {
@@ -31,7 +32,7 @@ export function remarkGist(options: { cacheDir?: string } = {}) {
       if (!ref) return;
 
       const url = gistUrl(ref);
-      const gist = readCache(cacheDir, ref.id);
+      const gist = readCache(ref.id, cacheDir);
       const files = gist ? filesToShow(gist, ref) : [];
       const link: Paragraph = {
         type: 'paragraph',
