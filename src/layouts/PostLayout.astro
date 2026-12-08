@@ -22,6 +22,7 @@ const shares = shareLinks(url, post.data.title, post.data.tags);
   title={post.data.title}
   description={post.data.description}
   type="article"
+  markdown={`${post.data.path}index.md`}
   post={{
     title: post.data.title,
     description: post.data.description,

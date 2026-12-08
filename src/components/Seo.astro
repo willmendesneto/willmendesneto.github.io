@@ -13,6 +13,8 @@ export interface SeoProps {
   noindex?: boolean;
   /** Post pages: article meta and the BlogPosting JSON-LD node. */
   post?: PostFacts;
+  /** Path of the Markdown version of this page, for agents (`<link rel="alternate">`). */
+  markdown?: string;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   type = 'website',
   noindex = false,
   post,
+  markdown,
 } = Astro.props as SeoProps;
 const fullTitle = title && title !== site.name ? `${title} | ${site.name}` : site.name;
 const url = new URL(Astro.url.pathname, site.url).href;
@@ -60,4 +63,5 @@ const jsonLd = serializeJsonLd(
 ))}
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07090b" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8f9" />
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
 <script is:inline type="application/ld+json" set:html={jsonLd} />
