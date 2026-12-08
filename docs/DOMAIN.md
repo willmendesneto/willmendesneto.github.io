@@ -32,7 +32,7 @@ can be issued right after the first deploy.
    old cached site until their browser drops it.
 4. Settings › Pages: custom domain `willmendesneto.dev`. Wait for the certificate, then tick "Enforce HTTPS". Check that `www` also gets a certificate.
 5. Google Search Console: add the URL-prefix property `https://willmendesneto.dev/`, verify it (HTML file in `public/` or a DNS TXT record), submit `sitemap-index.xml`. In the old `https://willmendesneto.github.io/` property, run "Change of address".
-6. GA4: create a property and a web stream for `willmendesneto.dev`. Put the `G-…` id in `site.analyticsId` and deploy. The consent banner appears from then on.
+6. GA4: the blog's existing property has the web stream `G-VST5T2ELQJ`, set in `site.analyticsId`. In Analytics › Admin › Data streams, set the stream URL to `https://willmendesneto.dev`. The consent banner appears from the deploy on.
 
 ## Checks after the deploy
 

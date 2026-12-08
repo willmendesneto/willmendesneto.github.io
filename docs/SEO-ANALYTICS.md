@@ -60,12 +60,15 @@ A meta CSP cannot set `frame-ancestors` or reporting. `tests/e2e/csp.spec.ts` fa
 GA4 loads only when `site.analyticsId` is set **and** the visitor accepts. Decision:
 [decisions/0003-analytics-after-consent.md](decisions/0003-analytics-after-consent.md).
 
-1. `site.analyticsId` empty (today): no banner renders, nothing loads.
-2. With an id: `ConsentBanner.astro` shows a bar while no choice is stored (`localStorage['wm:consent']`, `src/lib/consent.ts`).
+The id is `G-VST5T2ELQJ`, the web stream of the blog's existing GA4 property (the same Analytics
+account as the old Universal Analytics id), so the history stays in one property.
+
+1. `site.analyticsId` empty: no banner renders, nothing loads.
+2. With an id (today): `ConsentBanner.astro` shows a bar while no choice is stored (`localStorage['wm:consent']`, `src/lib/consent.ts`).
 3. Accept: `src/scripts/analytics.ts` injects gtag with ad signals off (GA4 anonymises IPs itself). Decline: nothing loads.
 4. The footer button "privacy choices" reopens the bar.
 
-`tests/e2e/perf.spec.ts` checks that the home sends no request off the site origin and that a post sends no analytics request. Old posts load images from Medium and YouTube; those are images, not tracking.
+`tests/e2e/consent.spec.ts` checks that the banner asks first, that nothing loads before a choice or after Decline, and that gtag loads after Accept (the tests abort every Google request). `tests/e2e/perf.spec.ts` checks that the home sends no request off the site origin and that a post sends no analytics request. Old posts load images from Medium and YouTube; those are images, not tracking.
 
 ## The old service worker
 
