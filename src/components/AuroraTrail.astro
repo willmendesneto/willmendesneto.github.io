@@ -1,0 +1,12 @@
+---
+// Decorative aurora trail behind the home page (docs/THEME.md, "Aurora trail"). Without JS, on
+// touch screens or with reduced motion the canvas stays empty and transparent.
+---
+
+<canvas class="aurora-trail" data-testid="aurora-trail" aria-hidden="true"></canvas>
+
+<script>
+  import { startAuroraTrail } from '../scripts/aurora-trail';
+
+  startAuroraTrail();
+</script>

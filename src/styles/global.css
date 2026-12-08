@@ -25,6 +25,12 @@
   --color-danger: #ff8f87;
   --color-code-bg: #0b0f12;
 
+  /* Aurora palette shared with innovacode.io: only the home page's mouse trail uses it. */
+  --color-aurora-red: #fc2727;
+  --color-aurora-blue: #2f2cfc;
+  --color-aurora-amber: #fdbf33;
+  --color-aurora-teal: #37fed0;
+
   --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -242,6 +248,28 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+}
+
+/* Aurora trail canvas on the home page (docs/THEME.md): fixed behind the content, above the grid.
+   Screen lightens the dark ground; multiply tints the light one. */
+.aurora-trail {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+:root[data-theme='light'] .aurora-trail {
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .aurora-trail {
+    mix-blend-mode: multiply;
   }
 }
 
