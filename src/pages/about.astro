@@ -1,0 +1,69 @@
+---
+// /about/: the about-me page (docs/features/SITE.md). Same text as the home's about block, with
+// the highlights and links to the rest of the site. A page of its own so agents and search engines
+// find it at the conventional URL.
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.png';
+import AboutText from '../components/AboutText.astro';
+import { about, facts } from '../content/about';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About"
+  description={`${about.name}, ${about.roles.join(' and ')}: community work, open source, talks and writing.`}
+  markdown="/index.md"
+>
+  <div class="grid gap-10 py-14 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+    <div class="flex flex-col gap-4 text-ink-2">
+      <p class="label">
+        <span aria-hidden="true">//</span> about
+      </p>
+      <h1 class="text-display font-bold text-ink">About {about.name}</h1>
+      <p class="font-mono text-[16px] text-ink">{about.roles.join(' · ')}</p>
+      <p>{about.intro}</p>
+      <AboutText />
+      <p>
+        Read the{' '}
+        <a class="text-accent underline" href="/posts/">
+          posts
+        </a>
+        , browse the{' '}
+        <a class="text-accent underline" href="/talks/">
+          talks
+        </a>{' '}
+        and{' '}
+        <a class="text-accent underline" href="/workshops/">
+          workshops
+        </a>
+        , or send a message through the{' '}
+        <a class="text-accent underline" href="/contact/">
+          contact page
+        </a>
+        .
+      </p>
+    </div>
+    <div class="flex flex-col gap-6">
+      <Image
+        src={profile}
+        alt={about.photoAlt}
+        widths={[220, 320]}
+        sizes="220px"
+        class="size-[220px] rounded-full object-cover"
+      />
+      <ul class="grid content-start gap-3" aria-label="Highlights">
+        {facts.map((fact) => (
+          <li class="card relative flex flex-col gap-1 p-4 hover:border-line-strong">
+            <span class="font-mono text-[12px] text-accent">{fact.key}</span>
+            <a
+              href={fact.href}
+              class="text-[15px] font-semibold leading-snug text-ink no-underline after:absolute after:inset-0"
+            >
+              {fact.value}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

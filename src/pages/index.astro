@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import profile from '../assets/profile.png';
+import AboutText from '../components/AboutText.astro';
 import PostCard from '../components/PostCard.astro';
 import Search from '../components/Search.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -18,7 +19,7 @@ const latest = posts.slice(0, 6);
 const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
 ---
 
-<BaseLayout>
+<BaseLayout markdown="/index.md">
   <section
     class="grid items-center gap-12 py-16 md:grid-cols-2 md:py-20"
     aria-labelledby="hero-title"
@@ -74,68 +75,7 @@ const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
       <h2 id="about-title" class="label">
         <span aria-hidden="true">//</span> about me
       </h2>
-      <p>
-        I'm a{' '}
-        <a class="text-accent underline" href={about.gde.href}>
-          {about.gde.label}
-        </a>{' '}
-        and{' '}
-        <a class="text-accent underline" href={about.mvp.href}>
-          {about.mvp.label}
-        </a>
-        . I published a free e-book titled{' '}
-        <a class="text-accent underline" href={about.ebook.href}>
-          {about.ebook.label}
-        </a>{' '}
-        {about.ebookText}
-      </p>
-      <p>
-        I’ve also contributed in several open source projects such as{' '}
-        {about.openSource.map((project, index) => (
-          <>
-            <a class="text-accent underline" href={project.href}>
-              {project.label}
-            </a>
-            {index < about.openSource.length - 1 ? ', ' : ''}
-          </>
-        ))}
-        , created a number of{' '}
-        <a class="text-accent underline" href={about.ownProjects.href}>
-          {about.ownProjects.label}
-        </a>{' '}
-        {about.ownProjectsText}
-      </p>
-      <p>
-        As another initiative to share knowledge and help the community, I just started a video
-        series called{' '}
-        <strong>
-          <a class="text-accent underline" href={about.videos.href}>
-            {about.videos.label}
-          </a>
-        </strong>
-        . {about.videosText.join(' ')}
-      </p>
-      <p>
-        I’m currently lending my brain to{' '}
-        <a class="text-accent underline" href={about.company.href}>
-          {about.company.label}
-        </a>{' '}
-        and in my free time I'm a speaker and trainer at various conferences around the world in
-        keynotes, workshops, and sessions for events such as{' '}
-        {about.events.map((event, index) => (
-          <>
-            <a class="text-accent underline" href={event.href}>
-              {event.label}
-            </a>
-            {index < about.events.length - 2
-              ? ', '
-              : index === about.events.length - 2
-                ? ' and '
-                : ''}
-          </>
-        ))}{' '}
-        among others.
-      </p>
+      <AboutText />
     </div>
     <ul class="grid content-start gap-3 sm:grid-cols-2" aria-label="Highlights">
       {facts.map((fact) => (
