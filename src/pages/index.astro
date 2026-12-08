@@ -1,0 +1,224 @@
+---
+// Home: the personal page and the blog entry (docs/features/SITE.md#home).
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import profile from '../assets/profile.png';
+import PostCard from '../components/PostCard.astro';
+import Search from '../components/Search.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { about, facts } from '../content/about';
+import { talks } from '../content/talks';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { activeByDate } from '../lib/posts';
+
+const entries = await getCollection('posts');
+const posts = activeByDate(entries, 'post');
+const workshops = activeByDate(entries, 'workshop');
+const latest = posts.slice(0, 6);
+const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
+---
+
+<BaseLayout>
+  <section
+    class="grid items-center gap-12 py-16 md:grid-cols-2 md:py-20"
+    aria-labelledby="hero-title"
+  >
+    <div class="flex flex-col gap-5">
+      <p class="label">
+        <span aria-hidden="true">//</span> hello, there
+      </p>
+      <h1 id="hero-title" class="text-display font-bold">
+        {about.name}
+      </h1>
+      <p class="font-mono text-[16px] text-ink">{about.roles.join(' · ')}</p>
+      <p class="text-[19px] text-ink-2">{about.intro}</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/posts/" class="btn btn-primary">
+          Read the blog
+        </a>
+        <a href="/talks/" class="btn btn-ghost">
+          Talks &amp; workshops
+        </a>
+        <a href="/contact/" class="btn btn-ghost">
+          Contact
+        </a>
+      </div>
+    </div>
+    <div class="flex flex-col items-center gap-4">
+      <Image
+        src={profile}
+        alt={about.photoAlt}
+        width={220}
+        height={220}
+        loading="eager"
+        fetchpriority="high"
+        class="size-[220px] rounded-full border border-line object-cover"
+      />
+      <div class="card w-full overflow-hidden" aria-hidden="true">
+        <div class="flex gap-1.5 border-b border-line px-3.5 py-3">
+          <span class="size-2.5 rounded-full bg-line"></span>
+          <span class="size-2.5 rounded-full bg-line"></span>
+          <span class="size-2.5 rounded-full bg-line"></span>
+        </div>
+        <pre class="whitespace-pre-wrap p-5 font-mono text-[14px] leading-7 text-ink-2"><span class="text-muted">$</span> whoami
+<span class="text-accent">gde</span>      angular, web
+<span class="text-accent">mvp</span>      developer technologies
+<span class="text-accent">oss</span>      ngx-skeleton-loader, feature-toggle-service
+<span class="text-accent">writing</span>  {posts.length} posts since {firstYear}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="grid gap-10 pb-section md:grid-cols-2" aria-labelledby="about-title">
+    <div class="flex flex-col gap-4 text-ink-2">
+      <h2 id="about-title" class="label">
+        <span aria-hidden="true">//</span> about me
+      </h2>
+      <p>
+        I'm a{' '}
+        <a class="text-accent underline" href={about.gde.href}>
+          {about.gde.label}
+        </a>{' '}
+        and{' '}
+        <a class="text-accent underline" href={about.mvp.href}>
+          {about.mvp.label}
+        </a>
+        . I published a free e-book titled{' '}
+        <a class="text-accent underline" href={about.ebook.href}>
+          {about.ebook.label}
+        </a>{' '}
+        {about.ebookText}
+      </p>
+      <p>
+        I’ve also contributed in several open source projects such as{' '}
+        {about.openSource.map((project, index) => (
+          <>
+            <a class="text-accent underline" href={project.href}>
+              {project.label}
+            </a>
+            {index < about.openSource.length - 1 ? ', ' : ''}
+          </>
+        ))}
+        , created a number of{' '}
+        <a class="text-accent underline" href={about.ownProjects.href}>
+          {about.ownProjects.label}
+        </a>{' '}
+        {about.ownProjectsText}
+      </p>
+      <p>
+        As another initiative to share knowledge and help the community, I just started a video
+        series called{' '}
+        <strong>
+          <a class="text-accent underline" href={about.videos.href}>
+            {about.videos.label}
+          </a>
+        </strong>
+        . {about.videosText.join(' ')}
+      </p>
+      <p>
+        I’m currently lending my brain to{' '}
+        <a class="text-accent underline" href={about.company.href}>
+          {about.company.label}
+        </a>{' '}
+        and in my free time I'm a speaker and trainer at various conferences around the world in
+        keynotes, workshops, and sessions for events such as{' '}
+        {about.events.map((event, index) => (
+          <>
+            <a class="text-accent underline" href={event.href}>
+              {event.label}
+            </a>
+            {index < about.events.length - 2
+              ? ', '
+              : index === about.events.length - 2
+                ? ' and '
+                : ''}
+          </>
+        ))}{' '}
+        among others.
+      </p>
+    </div>
+    <ul class="grid content-start gap-3 sm:grid-cols-2" aria-label="Highlights">
+      {facts.map((fact) => (
+        <li class="card relative flex flex-col gap-1 p-4 hover:border-line-strong">
+          <span class="font-mono text-[12px] text-accent">{fact.key}</span>
+          <a
+            href={fact.href}
+            class="text-[15px] font-semibold leading-snug text-ink no-underline after:absolute after:inset-0"
+          >
+            {fact.value}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-5 pb-section" aria-labelledby="latest-title">
+    <SectionHeading
+      id="latest-title"
+      label="latest posts"
+      more={{ href: '/posts/', text: `all ${posts.length} posts` }}
+    />
+    <Search id="home-search" />
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-latest-posts>
+      {latest.map((post) => (
+        <li class="flex">
+          <PostCard post={post} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="grid gap-4 pb-section md:grid-cols-2" aria-label="Talks and workshops">
+    <div class="card flex flex-col gap-3 p-6">
+      <h2 class="label">
+        <span aria-hidden="true">//</span> talks
+      </h2>
+      <ul class="flex flex-col gap-2">
+        {talks.slice(0, 3).map((talk) => (
+          <li>
+            <a href={talk.slides} class="font-semibold text-ink hover:text-accent">
+              {talk.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="/talks/" class="mt-auto font-mono text-label text-ink-2 hover:text-accent">
+        all {talks.length} talks →
+      </a>
+    </div>
+    <div class="card flex flex-col gap-3 p-6">
+      <h2 class="label">
+        <span aria-hidden="true">//</span> workshops
+      </h2>
+      <ul class="flex flex-col gap-2">
+        {workshops.slice(0, 3).map((workshop) => (
+          <li>
+            <a href={workshop.data.path} class="font-semibold text-ink hover:text-accent">
+              {workshop.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="/workshops/" class="mt-auto font-mono text-label text-ink-2 hover:text-accent">
+        all workshops →
+      </a>
+    </div>
+  </section>
+
+  <section
+    class="card mb-section flex flex-wrap items-center justify-between gap-4 p-6"
+    aria-labelledby="contact-cta"
+  >
+    <div class="flex flex-col gap-1">
+      <h2 id="contact-cta" class="label">
+        <span aria-hidden="true">//</span> contact
+      </h2>
+      <p class="text-ink-2">
+        Want me to speak at your conference, be a guest on your podcast or work on your project?
+      </p>
+    </div>
+    <a href="/contact/" class="btn btn-primary">
+      Send me a message
+    </a>
+  </section>
+</BaseLayout>

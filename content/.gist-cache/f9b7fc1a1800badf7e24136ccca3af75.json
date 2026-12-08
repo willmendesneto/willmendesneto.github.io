@@ -1,0 +1,11 @@
+{
+  "id": "f9b7fc1a1800badf7e24136ccca3af75",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "performance-observer.js",
+      "language": "javascript",
+      "content": "const observer = new PerformanceObserver((list) => {\n  const freezeThreshold = 300;\n  const perfEntries = list.getEntries();\n  // Get a list of all the `longtask` entries to be added as payload for your Analytics API\n  const analyticsData = perfEntries.filter(entry => entry.duration > freezeThreshold);\n  // In case of any longtask found, it sends the data to be logged in your Analytics platform\n  if (analyticsData.length > 0) {\n    navigator.sendBeacon('/my-analytics-log-platform', analyticsData);\n  }\n});\n\n// register observer for long task notifications\nobserver.observe({entryTypes: ['longtask']});\n// Long script execution after this will result in queueing\n// and receiving 'longtask' entries in the observer."
+    }
+  ]
+}

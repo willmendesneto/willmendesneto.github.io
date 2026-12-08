@@ -1,0 +1,11 @@
+{
+  "id": "0c3d7aea32e6f4342afd794e0a9be366",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "editor-with-setup-for-actions.js",
+      "language": "javascript",
+      "content": "import React, { useEffect, useState } from \"react\";\nimport { Editor as TinyMCEEditor } from \"@tinymce/tinymce-react\";\n\nconst defaults = {\n  init: {\n    width: \"100%\",\n    height: \"300\",\n    menubar: false,\n    branding: false,\n    plugins: [\"link image\", \"table paste\"],\n    toolbar: \"undo redo | bold italic | alignleft aligncenter alignright\"\n  }\n};\n\nexport const Editor = ({ onEditorChange, value, init, id, onSetupActions }) => {\n  const [configHasChanged, setRerenderEditor] = useState(false);\n  const [internalInit, setInternalInit] = useState(init);\n\n  const setup = editor => {\n    // Adding icons\n    if (onSetupActions.icons) {\n      onSetupActions.icons.forEach(item => {\n        editor.ui.registry.addIcon(item.name, item.icon);\n      });\n    }\n\n    // Adding toggle buttons\n    if (onSetupActions.togleButtons) {\n      onSetupActions.togleButtons.forEach(item => {\n        editor.ui.registry.addToggleButton(item.name, {\n          icon: item.icon,\n          tooltip: item.tooltip,\n          onAction: item.onAction\n        });\n      });\n    }\n  };\n\n  // Unfortunately, the easiest way to make sure the editor will be updated and respect React lifecycle\n  // is by forcing a remount in case of configuration changes.\n  // Since this won't happen that often, it shouldn't be a problem in your app  \n  const forceEditorRerender = () => {\n    setRerenderEditor(true);\n    requestAnimationFrame(() => setRerenderEditor(false));\n  };\n\n  useEffect(() => {\n    if (JSON.stringify(init) !== JSON.stringify(internalInit)) {\n      setInternalInit(init);\n      forceEditorRerender();\n    }\n  }, [init]);\n\n  return configHasChanged ? null : (\n    <TinyMCEEditor\n      id={id}\n      init={{\n        ...defaults.init,\n        ...internalInit,\n        id,\n        setup,\n      }}\n      value={value}\n      onEditorChange={onEditorChange}\n    />\n  );\n};\n"
+    }
+  ]
+}

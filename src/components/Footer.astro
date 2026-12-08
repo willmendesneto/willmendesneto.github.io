@@ -1,0 +1,40 @@
+---
+import { site } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-gutter py-7 font-mono text-meta text-muted">
+    <p>
+      © {year} {site.name}
+    </p>
+    <ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <li>
+        <a class="hover:text-accent" href={site.github} rel="me">
+          github
+        </a>
+      </li>
+      <li>
+        <a class="hover:text-accent" href={site.linkedin} rel="me">
+          linkedin
+        </a>
+      </li>
+      <li>
+        <a class="hover:text-accent" href="/rss.xml">
+          rss
+        </a>
+      </li>
+      <li>
+        <a class="text-accent hover:text-accent-hover" href={site.innovacode}>
+          innovacode.io
+        </a>
+      </li>
+      <li>
+        <button type="button" class="cursor-pointer hover:text-accent" data-consent-reopen hidden>
+          privacy choices
+        </button>
+      </li>
+    </ul>
+  </div>
+</footer>

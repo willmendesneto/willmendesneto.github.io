@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <div class="flex flex-col items-start gap-5 py-20">
+    <p class="label">
+      <span aria-hidden="true">//</span> 404
+    </p>
+    <h1 class="text-display font-bold">Page not found</h1>
+    <p class="text-ink-2">
+      This page does not exist, or it moved. The posts list has everything published here.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="/posts/" class="btn btn-primary">
+        All posts
+      </a>
+      <a href="/" class="btn btn-ghost">
+        Home
+      </a>
+    </div>
+  </div>
+</BaseLayout>

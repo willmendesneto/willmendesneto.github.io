@@ -1,0 +1,11 @@
+{
+  "id": "34f501c84d8562cbbce165af9f0094dd",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "dark-mode-via-css-media-query.css",
+      "language": "css",
+      "content": "html {    \n  background: #FFFFFF;\n}\n\n// Detect if the user has requested the system\n// use a light or dark color theme.\n// More details about `prefers-color-scheme` in https://web.dev/prefers-color-scheme/\n@media (prefers-color-scheme: \"dark\") {\n  html {    \n    filter: invert(100%);\n  }\n\n  img, video {\n    filter: invert(100%);\n  }\n}\n"
+    }
+  ]
+}

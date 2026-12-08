@@ -1,0 +1,11 @@
+{
+  "id": "85aa95888267e6c889a36850dda82b82",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "exposing-esm-file-package-ison.md",
+      "language": "markdown",
+      "content": "```json\n{\n  ...\n  \"sideEffects\": false,\n  \"name\": \"@myapp/buttons\",\n  \"main\": \"../dist/cjs/index.js\",\n  \"module\": \"../dist/esm/index.js\",\n  \"cjs\": \"../dist/cjs/index.js\",\n  ...\n}\n```"
+    }
+  ]
+}

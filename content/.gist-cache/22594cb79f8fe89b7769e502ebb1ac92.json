@@ -1,0 +1,11 @@
+{
+  "id": "22594cb79f8fe89b7769e502ebb1ac92",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "package.json",
+      "language": "json",
+      "content": "{\n  ...\n  \"name\": \"@myapp/buttons/utils\",\n  \"main\": \"../dist/cjs/entrypoints/utils.js\",\n  \"module\": \"../dist/esm/entrypoints/utils.js\",\n  \"cjs\": \"../dist/cjs/entrypoints/utils.js\",\n  ...\n}"
+    }
+  ]
+}

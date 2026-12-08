@@ -1,0 +1,71 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('performance and privacy budgets', () => {
+  test.skip(({ browserName }) => browserName !== 'chromium', 'CDP metrics are Chromium only');
+
+  test('sends no request off the site origin on first load', async ({ page, baseURL }) => {
+    const offOrigin: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (url.origin !== new URL(baseURL!).origin && url.protocol.startsWith('http'))
+        offOrigin.push(url.href);
+    });
+
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+
+    expect(offOrigin).toEqual([]);
+  });
+
+  test('sends no analytics request before consent on a post page', async ({ page }) => {
+    const tracking: string[] = [];
+    page.on('request', (request) => {
+      if (/googletagmanager|google-analytics|doubleclick/.test(request.url()))
+        tracking.push(request.url());
+    });
+
+    await page.goto('/posts/validating-dependencies-in-your-project-with-depcheck-package/');
+    await page.waitForLoadState('networkidle');
+
+    expect(tracking).toEqual([]);
+  });
+
+  test('ships under 30 KB of gzipped JavaScript on the home page', async ({ page }) => {
+    const client = await page.context().newCDPSession(page);
+    await client.send('Network.enable');
+    let bytes = 0;
+    const scripts = new Set<string>();
+    client.on('Network.responseReceived', (event) => {
+      if (event.type === 'Script') scripts.add(event.requestId);
+    });
+    client.on('Network.loadingFinished', (event) => {
+      if (scripts.has(event.requestId)) bytes += event.encodedDataLength;
+    });
+
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+
+    expect(bytes).toBeLessThan(30 * 1024);
+  });
+
+  test('keeps layout shift on the home page at or under 0.02', async ({ page }) => {
+    await page.goto('/');
+    const cls = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          let total = 0;
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries() as unknown as {
+              value: number;
+              hadRecentInput: boolean;
+            }[]) {
+              if (!entry.hadRecentInput) total += entry.value;
+            }
+          }).observe({ type: 'layout-shift', buffered: true });
+          setTimeout(() => resolve(total), 1500);
+        }),
+    );
+
+    expect(cls).toBeLessThanOrEqual(0.02);
+  });
+});

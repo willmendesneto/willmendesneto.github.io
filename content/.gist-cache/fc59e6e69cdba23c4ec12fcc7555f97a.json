@@ -1,0 +1,11 @@
+{
+  "id": "fc59e6e69cdba23c4ec12fcc7555f97a",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "utils-entrypoint-example.js",
+      "language": "javascript",
+      "content": "// `./entrypoints/utils.js` file content\n// Accessed via `@myapp/butons/utils` entry-point\n\nexport * from '../ButtonGroup';\nexport * from '../ButtonTheme';"
+    }
+  ]
+}

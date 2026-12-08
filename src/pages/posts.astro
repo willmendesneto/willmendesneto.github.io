@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import PostList from '../components/PostList.astro';
+import Search from '../components/Search.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { activeByDate } from '../lib/posts';
+
+const posts = activeByDate(await getCollection('posts'), 'post');
+---
+
+<BaseLayout
+  title="Posts"
+  description="Every post by Wilson Mendes, newest first: web platform, Angular, frontend architecture, testing and AI engineering."
+>
+  <div class="flex flex-col gap-8 py-14">
+    <header class="flex flex-col gap-3">
+      <p class="label">
+        <span aria-hidden="true">//</span> posts
+      </p>
+      <h1 class="text-display font-bold">Posts</h1>
+      <p class="text-ink-2">{posts.length} posts, newest first.</p>
+    </header>
+    <Search id="posts-search" mode="list" placeholder="Filter posts by title, description or tag" />
+    <PostList posts={posts} />
+  </div>
+</BaseLayout>

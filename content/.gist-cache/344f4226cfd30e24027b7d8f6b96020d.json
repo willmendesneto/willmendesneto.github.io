@@ -1,0 +1,11 @@
+{
+  "id": "344f4226cfd30e24027b7d8f6b96020d",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "dark-mode-via-css-media-query-and-classes-via-javascript.css",
+      "language": "css",
+      "content": "\n/** Common CSS */\nhtml {\n  background: #FFFFFF;\n}\n\nhtml.dark-mode {\n  filter: invert(100%);\n}\n\nhtml.dark-mode img {\n  filter: invert(100%);\n}\n\n// Detect if the user has requested the system\n// use a light or dark color theme.\n// More details about `prefers-color-scheme` in https://web.dev/prefers-color-scheme/\n@media (prefers-color-scheme: dark) {\n  // Important\n  // you should add dark-mode if your html element\n  // does not have `.light-mode` class in place\n  // so you page can still respect the dark theme configuration \n  // from your user system\n  html:not(.light-mode) {\n    filter: invert(100%);\n  }\n\n  html:not(.light-mode) img {\n    filter: invert(100%);\n  }\n}\n/** Common CSS */\n\n/** Switch styles */\n.switch-toggle {\n  /** The display value will be changes via Javascript.\n    So it the browser supports media query manipulation, \n    it shows this option */\n  display: none;\n  flex-direction: row;\n  margin-bottom: 45px;\n  margin-top: 20px;\n  min-height: 50px;\n}\n\n.switch-toggle input[type=checkbox] {\n  height: 0;\n  width: 0;\n  visibility: hidden;\n}\n\n.switch-toggle label {\n  cursor: pointer;\n  text-indent: -9999px;\n  width: 100px;\n  height: 50px;\n  background: #bada55;\n  display: block;\n  border-radius: 50px;\n  position: relative;\n}\n\n.switch-toggle label:after {\n  content: \"\";\n  position: absolute;\n  top: 5px;\n  left: 5px;\n  width: 40px;\n  height: 40px;\n  background: #fff;\n  border-radius: 40px;\n  transition: 0.3s;\n}\n\n.switch-toggle input:checked + .active {\n  background: #bada55;\n}\n\n.switch-toggle input:checked + .active:after {\n  left: calc(100% - 5px);\n  transform: translateX(-100%);\n}\n\n.switch-toggle label:after {\n  width: 65px;\n}\n/** Switch styles */"
+    }
+  ]
+}

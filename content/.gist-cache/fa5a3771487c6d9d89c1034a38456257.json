@@ -1,0 +1,11 @@
+{
+  "id": "fa5a3771487c6d9d89c1034a38456257",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "creating-project.md",
+      "language": "markdown",
+      "content": "```shell\nmkdir my-project\ncd my-project\nnpm init -y\n```"
+    }
+  ]
+}

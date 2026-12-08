@@ -1,0 +1,11 @@
+{
+  "id": "19971882328aec7dd34ff5eed2329441",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "package.json",
+      "language": "json",
+      "content": "{\n  \"name\": \"my-project\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  },\n  \"dependencies\": {\n    \"launchdarkly-node-server-sdk\": \"^5.14.3\"\n  }\n}"
+    }
+  ]
+}

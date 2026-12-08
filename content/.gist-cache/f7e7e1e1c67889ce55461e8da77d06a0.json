@@ -1,0 +1,11 @@
+{
+  "id": "f7e7e1e1c67889ce55461e8da77d06a0",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "installing-dependency.md",
+      "language": "markdown",
+      "content": "```bash\nnpm install perf-marks --save-dev\n```"
+    }
+  ]
+}

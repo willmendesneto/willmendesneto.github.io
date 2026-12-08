@@ -1,0 +1,11 @@
+{
+  "id": "2fe057f934507247760c751be95cda86",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "ng-publish.sh",
+      "language": "bash",
+      "content": "# Usage: \n# PKG_VERSION=<patch|minor|major> ./publish.sh \n\nnpm run test && \\\nnpm run build && \\\nnpm run bundlesize && \\\nnode ./build.js && \\\nnpm publish dist && \\\nnpm version $PKG_VERSION -m \"v%s\""
+    }
+  ]
+}

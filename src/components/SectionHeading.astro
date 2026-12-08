@@ -1,0 +1,21 @@
+---
+interface Props {
+  id?: string;
+  label: string;
+  /** Optional "see all" link shown on the right. */
+  more?: { href: string; text: string };
+}
+
+const { id, label, more } = Astro.props;
+---
+
+<div class="flex flex-wrap items-baseline justify-between gap-3">
+  <h2 id={id} class="label">
+    <span aria-hidden="true">//</span> {label}
+  </h2>
+  {more && (
+    <a href={more.href} class="font-mono text-label text-ink-2 hover:text-accent">
+      {more.text} →
+    </a>
+  )}
+</div>

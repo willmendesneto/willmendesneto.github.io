@@ -1,0 +1,31 @@
+---
+import { isoDay } from '../lib/format';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { post, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="card relative flex flex-col gap-2.5 p-5 hover:border-line-strong" data-post-card>
+  <p class="font-mono text-meta text-muted">
+    <time datetime={post.data.date.toISOString()}>{isoDay(post.data.date)}</time>
+  </p>
+  <Heading class="text-[20px] font-semibold leading-snug text-ink">
+    <a href={post.data.path} class="no-underline after:absolute after:inset-0 hover:text-accent">
+      {post.data.title}
+    </a>
+  </Heading>
+  {post.data.tags.length > 0 && (
+    <p class="tag">
+      {post.data.tags
+        .slice(0, 3)
+        .map((tag) => `#${tag}`)
+        .join(' ')}
+    </p>
+  )}
+</article>

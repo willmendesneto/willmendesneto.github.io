@@ -1,0 +1,11 @@
+{
+  "id": "c0abc2a0c8d0ced80c94fde7ac73e44e",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "perf-node.js",
+      "language": "javascript",
+      "content": "const { performance, PerformanceObserver } = require('perf_hooks');\n\nconst marker = 'my-marker';\n\nconst observer = new PerformanceObserver((list) => {\n  // Using `console.log()` to display metrics for `my-marker`\n  // After that, this observer will be disconnected\n  console.log(list.getEntries().find(i => i.name === marker));\n  observer.disconnect();\n});\n\nobserver.observe({ entryTypes: ['measure'] });\n\n// Starting the marker\nperformance.mark(marker);\n\nsetTimeout(() => {\n   \n  // Calling the marker for comparison\n  performance.mark(`${marker}-end`);\n  setTimeout(() => {\n    performance.measure(marker, marker, `${marker}-end`);\n  }, 1000);\n}, 2000);"
+    }
+  ]
+}

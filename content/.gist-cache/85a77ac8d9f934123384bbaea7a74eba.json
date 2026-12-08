@@ -1,0 +1,11 @@
+{
+  "id": "85a77ac8d9f934123384bbaea7a74eba",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "running-pino-sanitize.md",
+      "language": "markdown",
+      "content": "```bash\nnode example.js | pino-sanitize -u=\":{UUID}\" -h=\":{HASH}\" -q=\":{QUERY-STRING}\" -k=\"err,msg,stack\"\n```"
+    }
+  ]
+}

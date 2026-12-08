@@ -1,0 +1,11 @@
+{
+  "id": "e2b49cdb6a6dccb90d800a20887c2185",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "minimal.js",
+      "language": "javascript",
+      "content": "// This file will live in `editor/themes/minimal.js`\n\nimport React from \"react\";\nimport { Grid, withStyles } from \"@material-ui/core\";\n\nexport const Minimal = withStyles(theme => ({\n  root: {\n    \"& .tox .tox-tbtn svg\": {\n      fill: theme.palette.grey[\"500\"]\n    },\n    \"& .tox .tox-tbtn:hover svg\": {\n      fill: theme.palette.common.white\n    },\n    \"& .tox .tox-tbtn\": {\n      transition: \"background-color 0.3s ease\"\n    },\n    \"& .tox .tox-tbtn:hover, & .tox .tox-tbtn:active, & .tox .tox-tbtn:focus\": {\n      backgroundColor: theme.palette.grey[\"500\"],\n      cursor: \"pointer\"\n    },\n    \"& .tox-tinymce\": {\n      borderRadius: theme.shape.borderRadius\n    },\n    \"& .tox .tox-toolbar__primary\": {\n      backgroundColor: theme.palette.grey[\"100\"],\n      backgroundImage: \"none\",\n      padding: theme.spacing(2)\n    },\n    \"& .tox .tox-edit-area__iframe\": {\n      borderTop: `1px solid ${theme.palette.grey[\"400\"]}`\n    },\n    \"& .tox:not([dir=rtl]) .tox-toolbar__group:not(:last-of-type)\": {\n      border: \"transparent\"\n    },\n    \"& .tox-toolbar-overlord .tox-toolbar__primary .tox-toolbar__group:last-child\": {\n      marginLeft: \"auto\"\n    }\n  }\n}))(Grid);\n"
+    }
+  ]
+}
