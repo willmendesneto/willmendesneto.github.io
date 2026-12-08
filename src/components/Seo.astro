@@ -1,0 +1,63 @@
+---
+// Head metadata (docs/SEO-ANALYTICS.md): title, description, canonical, Open Graph, Twitter card.
+import { site } from '../config/site';
+import { buildStructuredData, serializeJsonLd, type PostFacts } from '../lib/structured-data';
+
+export interface SeoProps {
+  title?: string;
+  description?: string;
+  /** Social image: a path on this site or an absolute URL. Defaults to /og.png. */
+  image?: string;
+  type?: 'website' | 'article';
+  /** Error pages: robots noindex, no canonical. */
+  noindex?: boolean;
+  /** Post pages: article meta and the BlogPosting JSON-LD node. */
+  post?: PostFacts;
+}
+
+const {
+  title,
+  description = site.description,
+  image = '/og.png',
+  type = 'website',
+  noindex = false,
+  post,
+} = Astro.props as SeoProps;
+const fullTitle = title && title !== site.name ? `${title} | ${site.name}` : site.name;
+const url = new URL(Astro.url.pathname, site.url).href;
+const imageUrl = new URL(image, site.url).href;
+// The JSON-LD block does not execute, so the CSP needs no hash for it.
+const jsonLd = serializeJsonLd(
+  buildStructuredData({ title: fullTitle, description, path: Astro.url.pathname, noindex, post }),
+);
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href={url} />
+  </>
+)}
+<meta name="author" content={site.author} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={imageUrl} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:creator" content={site.twitter} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+{post && <meta property="article:published_time" content={post.datePublished} />}
+{post?.tags.map((tag) => (
+  <meta property="article:tag" content={tag} />
+))}
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07090b" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8f9" />
+<script is:inline type="application/ld+json" set:html={jsonLd} />

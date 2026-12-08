@@ -1,0 +1,11 @@
+{
+  "id": "4302de65ed6fa0e3661d3c0c08cf2a28",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "a11y-dev-mode.css",
+      "language": "css",
+      "content": "/* Highliting accessibility errors in HTML */\n\n/* highlight HTML element with invalid value for lang attribute */\nhtml:not([lang]),\nhtml[lang=\"\"] {\n  border: 2px dotted red !important;\n}\n\n/*  highlight images missing alt text */\nimg:not([alt]) {\n  filter: blur(5px) !important;\n}\n\n/* highlight on all elements that are inside of lists but not a list item <li> and displays them with a red outline.*/\n:is(ul, ol) > *:not(li) {\n  outline: 2px dotted red !important;\n}\n\n/* highlight on links without valid href attribute */\na:not([href]),\na[href=\"#\"],\na[href=\"\"],\na[href*=\"javascript:void(0)\"] {\n  outline: 2px dotted red !important;\n}\n\n/* highlights label with invalid for attribute */\nlabel:not([for]),\nlabel[for=\"#\"],\nlabel[for=\"\"] {\n  border: 2px dotted red !important;\n}\n\n/* Avoids div buttons from hell. More details in https://www.htmhell.dev/2-div-with-button-role/ */\ndiv[role=\"button\"] {\n  color: red;\n  text-decoration: blink !important;\n}\n\n/* highlight on empty anchors/buttons */\nbutton:empty,\na:empty {\n  border: 2px dotted red !important;\n}"
+    }
+  ]
+}

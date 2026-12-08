@@ -1,0 +1,84 @@
+---
+import { site } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MESSAGE_MAX, formspreeUrl } from '../lib/contact';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Send Wilson Mendes a message about talks, podcasts, posts or consulting."
+>
+  <div class="grid gap-10 py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+    <header class="flex flex-col gap-3">
+      <p class="label">
+        <span aria-hidden="true">//</span> contact
+      </p>
+      <h1 class="text-display font-bold">Contact</h1>
+      <p class="text-ink-2">
+        Want me to speak at your conference, be a guest on your podcast, author in a blog post or
+        work as a consultant in your project? Send me a message! I’ll respond as quickly as
+        possible.
+      </p>
+      <p class="text-ink-2">
+        You can also find me on{' '}
+        <a class="text-accent underline" href={site.linkedin}>
+          LinkedIn
+        </a>{' '}
+        and
+        <a class="text-accent underline" href={site.github}>
+          GitHub
+        </a>
+        .
+      </p>
+    </header>
+    <form
+      action={formspreeUrl(site.formspreeId)}
+      method="POST"
+      class="card flex flex-col gap-5 p-6"
+      data-contact-form
+    >
+      <div class="flex flex-col gap-2">
+        <label for="contact-email" class="font-mono text-label text-ink">
+          Your email *
+        </label>
+        <input
+          id="contact-email"
+          name="_replyto"
+          type="email"
+          required
+          autocomplete="email"
+          class="field"
+          data-field="email"
+          aria-describedby="contact-email-error"
+        />
+        <p id="contact-email-error" class="text-meta text-danger" data-error="email" hidden></p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="contact-message" class="font-mono text-label text-ink">
+          Your message *
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          required
+          rows="7"
+          maxlength={MESSAGE_MAX}
+          class="field"
+          data-field="message"
+          aria-describedby="contact-message-error"
+        ></textarea>
+        <p id="contact-message-error" class="text-meta text-danger" data-error="message" hidden></p>
+      </div>
+      <button type="submit" class="btn btn-primary w-full md:w-auto md:self-start">
+        Send message
+      </button>
+      <p class="text-[15px] text-ink-2" role="status" aria-live="polite" data-contact-status></p>
+    </form>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initContactForm } from '../scripts/contact-form';
+
+  initContactForm();
+</script>

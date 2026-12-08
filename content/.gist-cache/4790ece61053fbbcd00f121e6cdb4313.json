@@ -1,0 +1,11 @@
+{
+  "id": "4790ece61053fbbcd00f121e6cdb4313",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "first-app-structure.md",
+      "language": "markdown",
+      "content": "```\nnode_modules/\n  @myapp/\n    buttons/index.js <-- final button with all components, even if you're using only 1 of them\n    icons/index.js <-- final bundle with all icons, even the ones you're not using\n```"
+    }
+  ]
+}

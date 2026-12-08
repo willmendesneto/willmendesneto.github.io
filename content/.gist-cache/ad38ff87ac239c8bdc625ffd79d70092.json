@@ -1,0 +1,11 @@
+{
+  "id": "ad38ff87ac239c8bdc625ffd79d70092",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "installing-launchdarkly-node-server-sdk.md",
+      "language": "markdown",
+      "content": "```bash\nnpm install launchdarkly-node-server-sdk --save\n```"
+    }
+  ]
+}

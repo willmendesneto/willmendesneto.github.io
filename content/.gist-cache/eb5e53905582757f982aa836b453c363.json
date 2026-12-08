@@ -1,0 +1,11 @@
+{
+  "id": "eb5e53905582757f982aa836b453c363",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "dark-mode-via-css-media-query-classes-and-scheme-listener-via-javascript.js",
+      "language": "javascript",
+      "content": "function toggleSiteTheme(e) {\n  var html = document.getElementsByTagName(\"html\");\n  var className = html[0].classList.value;\n\n  /** Gets the target by checking if it was triggered by \n    clicking on the switch or if via OS configuration changes */\n  var target = document.getElementById(\"theme-switch\");\n\n  var isLightMode = target.className === \"\" || className === \"light-mode\";\n  /** Adds the class into our HTML to determine if it will be light or dark mode */\n  html[0].className = isLightMode ? \"dark-mode\" : \"light-mode\";\n  /** Adds the class into our switch to show the user choices \n    for light or dark mode is active or not */\n  target.className = isLightMode ? \"active\" : \"\";\n  /** Checks the input and change the value of it. \n    So the CSS changes can be applies */\n  document.getElementById(\"switch-checkbox\").checked = isLightMode\n    ? true\n    : false;\n}\n\n/** Firstly, we should check if window.matchMedia is available \n  on the user's browser */\nconst isMatchMediaSupported = typeof window.matchMedia === \"function\";\n/** if it is, we can start the javascript manipulation */\nif (isMatchMediaSupported) {\n  \n  const darkModeMatches = window.matchMedia(\"(prefers-color-scheme: dark)\");\n  /** Checks if dark mode is enabled via OS on page load, \n    so it can add the dark-mode class and trigger the \n    toggle on the switch */\n  if (darkModeMatches.matches) {\n    toggleSiteTheme();\n  }\n\n  /** Adds a listener for dark-mode changes in OS */\t\n  darkModeMatches.addListener((e) => toggleSiteTheme());\n  \n  /** Adding a listener for the switch toggle */  \n  document.getElementById(\"theme-switch\")\n    .addEventListener(\"click\", toggleSiteTheme);\n  \n  /** If the browser supports it, we can change the switch content\n    to be visible. Otherwise, it will be hidden via CSS */\n  document.getElementById(\"switch-checkbox\").style.display = 'flex';\n}"
+    }
+  ]
+}

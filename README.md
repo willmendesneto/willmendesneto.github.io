@@ -1,24 +1,25 @@
 # 🚀 My personal page 🚀
 
-> URL: [willmendesneto.github.io](https://willmendesneto.github.io)
+> URL: [willmendesneto.dev](https://willmendesneto.dev)
 
 ## 🧩 Tech Stack
 
-- NVM
-- React
-- Styled-components
-- GatsbyJS
-- GraphQL
+- [Astro](https://astro.build) 7 (static site)
+- Tailwind CSS 4
+- TypeScript
+- Vitest, Playwright with axe, and Lighthouse CI
 
 ## 💻 Steps to run
 
 - git clone https://github.com/willmendesneto/willmendesneto.github.io.git willmendesneto.github.io
 - cd willmendesneto.github.io
 - nvm use
-- npm install
+- npm ci
 - npm start
-- On browser [localhost:8000/](http://localhost:8000/)
+- On browser [localhost:4321/](http://localhost:4321/)
 
+Every quality gate runs with `npm run verify`. See [AGENTS.md](AGENTS.md) for the commands and
+[docs/README.md](docs/README.md) for how the site works.
 
 ## Contribute
 

@@ -1,0 +1,11 @@
+{
+  "id": "fc4b5537f3712e3bd3d2e32f4731dacb",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "css-in-js-breakpoints.js",
+      "language": "javascript",
+      "content": "/**\n * Helper for CSS-In-JS Media Query integration on Components\n *\n * Usage:\n *  // It's using `styled-components` package, but it can be used in any CSS-IN-JS package solution\n *\n *  import styled from 'styled-components';\n *.\n *. const MyDiv = styled.div`\n      display: inline-block;\n      position: absolute;\n      right: 0;\n\n      ${screen.md} {\n        display: block;\n      }\n    `;\n */\n\n// Screen sizes used in your app\nconst sizes = {\n  sm: '320px',\n  md: '768px',\n  lg: '1024px',\n  xl: '1280px',\n};\n\n// Breakpoints based on your configuration\nexport const breakpoints = {\n  sm: `@media (min-width: ${sizes.sm})`,\n  md: `@media (min-width: ${sizes.md})`,\n  lg: `@media (min-width: ${sizes.lg})`,\n  xl: `@media (min-width: ${sizes.xl})`,\n  max: `${sizes.xlg}`,\n};\n"
+    }
+  ]
+}

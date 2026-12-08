@@ -1,0 +1,36 @@
+---
+// Analytics consent bar (docs/SEO-ANALYTICS.md), ported from innovacode.io. Rendered only when
+// site.analyticsId is set. Hidden in the HTML; src/scripts/analytics.ts shows it while no choice
+// is stored. Fixed to the bottom, so showing it shifts no layout. Not a modal.
+import { site } from '../config/site';
+---
+
+{site.analyticsId && (
+  <section
+    aria-label="Analytics consent"
+    class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface"
+    data-consent-banner
+    hidden
+  >
+    <div class="mx-auto flex max-w-page flex-wrap items-center gap-x-6 gap-y-2 px-gutter py-3 font-mono text-meta leading-snug text-ink-2">
+      <p class="min-w-0 flex-[1_1_320px]">
+        Can I count your visit with Google Analytics? It sets cookies only if you accept. No ads, no
+        profiles.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" class="btn btn-primary" data-consent-choice="granted">
+          Accept
+        </button>
+        <button type="button" class="btn btn-ghost" data-consent-choice="denied">
+          Decline
+        </button>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  import { initAnalytics } from '../scripts/analytics';
+
+  initAnalytics();
+</script>

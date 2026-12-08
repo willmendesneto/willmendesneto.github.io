@@ -1,0 +1,11 @@
+{
+  "id": "7cacd4cef0a978a4b3193159dc6642e2",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "build-structure-with-cjs-and-esm.md",
+      "language": "markdown",
+      "content": "```\n@myapp/\n  buttons/\n    cjs/index.js <-- final button with all components, even if you're using only 1 of them\n    esm/\n      ButtonWithIcon.js   <-- `ButtonWithIcon` component\n      Button.js           <-- `Button` component\n      index.js            <-- main file exporting both components\n```"
+    }
+  ]
+}

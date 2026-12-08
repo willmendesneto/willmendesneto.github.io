@@ -1,0 +1,11 @@
+{
+  "id": "cd1e4b1e3ae28634b8ab25d00411ca39",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "pino-sanitize-example.js",
+      "language": "javascript",
+      "content": "'use strict';\n\nconst pino = require('pino')();\n\nconst uuid = 'fe35c68e-1648-40a5-8f3a-a7d5ae054261';\nconst hash = '2cccdfbad40b872c6615c9721d14b904465a424e';\n\npino.info('hello world');\npino.error('this is at error level');\npino.info('the answer is %d', 42);\npino.info({ obj: 42 }, 'hello world');\npino.info({ obj: 42, b: 2 }, 'hello world');\npino.info({ nested: { obj: 42 } }, 'nested');\nsetImmediate(function () {\n  pino.info('after setImmediate');\n});\npino.error(new Error(`an error with UUID: ${uuid}`));\n\nvar child = pino.child({ a: `property ${uuid}` });\nchild.info('hello child!');\n\nvar childsChild = child.child({ another: 'property' });\nchildsChild.info('hello baby..');\n\npino.debug('this should be mute');\n\npino.level = 'trace';\n\npino.debug('this is a debug statement');\n\npino.child({ another: '#property2' }).debug('this is a debug statement via child');\npino.trace('this is a trace statement');\n\npino.debug('this is a \"debug\" statement with \"');\n\npino.info('hello world');\n\npino.info(`API CALLED: www.test.com/${uuid}/user/:${hash}/7627?test=true with HTTP Status 200`);"
+    }
+  ]
+}

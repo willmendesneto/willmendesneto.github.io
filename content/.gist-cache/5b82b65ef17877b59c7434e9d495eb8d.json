@@ -1,0 +1,11 @@
+{
+  "id": "5b82b65ef17877b59c7434e9d495eb8d",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "perf-marks.js",
+      "language": "javascript",
+      "content": "import { start, end } from 'perf-marks/marks';\n\nconst marker = 'my-marker';\n\n// Starting the marker\nstart(marker);\n\nsetTimeout(() => {\n  // Calling the marker for comparison\n  console.log(end(marker));\n}, 2000);"
+    }
+  ]
+}

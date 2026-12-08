@@ -1,0 +1,11 @@
+{
+  "id": "f10a675c29dc89c79f1c12d794bb9285",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "breaking-changes-because-the-package-structure-changed.md",
+      "language": "markdown",
+      "content": "```\n@myapp/\n  buttons/\n    # Oops! Your app will face the consequences\n    dist/\n      cjs/index.js\n      esm/\n        ButtonWithIcon.js   \n        Button.js           \n        index.js            \n```"
+    }
+  ]
+}

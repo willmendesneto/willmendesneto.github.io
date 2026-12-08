@@ -1,0 +1,11 @@
+{
+  "id": "507831b892fdf0e8836eb0e139f636bb",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "index.js",
+      "language": "javascript",
+      "content": "const assert = require('assert');\nconst LaunchDarkly = require('launchdarkly-node-server-sdk');\n\n// Check if the variable was passed on\nassert(process.env.LD_SDK_KEY, 'env var \"LD_SDK_KEY\" should be passed to the command');\n\nconst featureFlagKey = 'is-app-enabled';\nconst config = {\n  key: `user-${Date.now()}`,\n};\n\nconst ldClient = LaunchDarkly.init(process.env.LD_SDK_KEY);\n\nconst main = async () => {\n  try {\n    await ldClient.waitForInitialization();\n\n    console.log('SDK successfully initialized!');\n\n    const flagValue = await ldClient.variation(featureFlagKey, config, false);\n    console.log(`Feature flag '${featureFlagKey}' is '${flagValue}'`);\n\n    ldClient.flush(() => {\n      console.info('Flushing connections ...');\n      ldClient.close(() => {\n        console.info('Shutting down ...');\n      });\n    });\n  } catch (error) {\n    console.error(error);\n    process.exit(1);\n  }\n};\n\nprocess.setMaxListeners(0);\n\nconst gracefulShutdown = () => {\n  ldClient.flush(() => {\n    console.info('Flushing connections ...');\n    ldClient.close(() => {\n      console.info('Shutting down ...');\n      process.exit(1);\n    });\n  });\n};\n\n// listen for TERM signal .e.g. kill\nprocess.on('SIGTERM', gracefulShutdown);\n// listen for INT signal e.g. Ctrl-C\nprocess.on('SIGINT', gracefulShutdown);\n\nmain();"
+    }
+  ]
+}

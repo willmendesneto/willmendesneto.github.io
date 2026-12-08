@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://willmendesneto.dev/sitemap-index.xml

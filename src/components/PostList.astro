@@ -1,0 +1,53 @@
+---
+// Every entry grouped by year, newest first. Each item carries the data the list search filters on.
+import { isoDay } from '../lib/format';
+import { byYear, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const groups = byYear(Astro.props.posts);
+---
+
+<div class="flex flex-col gap-10" data-post-list>
+  {groups.map((group) => (
+    <section aria-labelledby={`year-${group.year}`} data-search-group>
+      <h2 id={`year-${group.year}`} class="mb-2 font-mono text-label text-muted">
+        {group.year}
+      </h2>
+      <ul class="flex flex-col">
+        {group.posts.map((post) => (
+          <li
+            class="grid grid-cols-[100px_minmax(0,1fr)] gap-4 border-t border-line py-4 md:grid-cols-[120px_minmax(0,1fr)] md:gap-6"
+            data-search-entry
+            data-title={post.data.title}
+            data-description={post.data.description ?? ''}
+            data-tags={post.data.tags.join(' ')}
+          >
+            <time
+              datetime={post.data.date.toISOString()}
+              class="pt-1 font-mono text-meta text-muted"
+            >
+              {isoDay(post.data.date)}
+            </time>
+            <div class="flex flex-col gap-1">
+              <a
+                href={post.data.path}
+                class="text-[20px] font-semibold leading-snug text-ink no-underline hover:text-accent"
+              >
+                {post.data.title}
+              </a>
+              {post.data.description && (
+                <p class="text-[15px] text-ink-2">{post.data.description}</p>
+              )}
+              {post.data.tags.length > 0 && (
+                <p class="tag">{post.data.tags.map((tag) => `#${tag}`).join(' ')}</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

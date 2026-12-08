@@ -1,0 +1,11 @@
+{
+  "id": "ed6be58debc611fcd1c0f3289d3a744f",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "fetch-some-data.js",
+      "language": "javascript",
+      "content": "const fetchSomeData = async () => {\n\n  const measureName = 'fetchSomeData';\n  const startMark = `[START]: ${measureName}`;\n  const endMark = `[END]: ${measureName}`;\n\n  try {\n    const url = 'your-url';\n    // starting the User Timing API marker for this request\n    performance.mark(startMark);\n    const data = await fetch(url);\n    return data;\n  } catch (error) {\n    console.error('Oops!', error);\n  } finally {\n    // Finishing the markers and sending the results\n    performance.mark(endMark);\n    performance.measure(measureName, startMark, endMark);\n    performance.clearMeasures(measureName);\n    performance.clearMarks(startMark);\n    performance.clearMarks(endMark);\n  }\n}"
+    }
+  ]
+}

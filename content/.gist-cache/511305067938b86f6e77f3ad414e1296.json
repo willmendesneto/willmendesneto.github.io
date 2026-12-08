@@ -1,0 +1,11 @@
+{
+  "id": "511305067938b86f6e77f3ad414e1296",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "common-editor-structure.md",
+      "language": "markdown",
+      "content": "```\n...\neditor/\n  theming/\n    ... list of theming\n  icons.js\n  editor.js\n  index.js\n...\n```"
+    }
+  ]
+}

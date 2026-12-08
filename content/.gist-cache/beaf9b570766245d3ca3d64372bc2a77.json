@@ -1,0 +1,11 @@
+{
+  "id": "beaf9b570766245d3ca3d64372bc2a77",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "final-structure-with-entry-points.md",
+      "language": "markdown",
+      "content": "```\n@myapp/\n  buttons/\n    entrypoints/\n      utils.js <-- Exporting `ButtonGroup` and `ButtonTheme` components\n      ButtonWithIcon.js <-- Exporting `ButtonWithIcon` component\n      Button.js         <-- Exporting `Button` component\n    ButtonGroup.js   \n    ButtonTheme.js   \n    ButtonWithIcon.js   \n    Button.js           \n    index.js\n```"
+    }
+  ]
+}

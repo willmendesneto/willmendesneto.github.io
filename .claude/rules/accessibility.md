@@ -1,5 +1,5 @@
 ---
-paths: ['**/*.tsx', '**/*.vue', '**/*.component.html']
+paths: ['src/**/*.astro', 'src/scripts/**/*.ts']
 ---
 
 # Accessibility

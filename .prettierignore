@@ -1,0 +1,10 @@
+dist
+.astro
+node_modules
+package-lock.json
+playwright-report
+test-results
+.lighthouseci
+public/google*.html
+# Post content keeps its authors' own formatting.
+content

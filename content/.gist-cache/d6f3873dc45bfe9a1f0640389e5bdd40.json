@@ -1,0 +1,11 @@
+{
+  "id": "d6f3873dc45bfe9a1f0640389e5bdd40",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "editor.js",
+      "language": "javascript",
+      "content": "\n// This file lives in `editor/editor.js`\nimport React, { useEffect, useState } from \"react\";\nimport { Editor as TinyMCEEditor } from \"@tinymce/tinymce-react\";\n\n// Default Editor configuration to be mixed with the ones passed\n// from the consumers\nconst defaults = {\n  init: {\n    width: \"100%\",\n    height: \"300\",\n    menubar: false,\n    branding: false,\n    plugins: [\"link image\", \"table paste\"],\n    toolbar: \"undo redo | bold italic | alignleft aligncenter alignright\"\n  }\n};\n\nexport const Editor = ({ onEditorChange, value, init, id }) => {\n  const [configHasChanged, setRerenderEditor] = useState(false);\n  const [internalInit, setInternalInit] = useState(init);\n  \n  // Unfortunately, the easiest way to make sure the editor will be updated and respect React lifecycle\n  // is by forcing a remount in case of configuration changes.\n  // Since this won't happen that often, it shouldn't be a problem in your app  \n  const forceEditorRerender = () => {\n    setRerenderEditor(true);\n    requestAnimationFrame(() => setRerenderEditor(false));\n  };\n\n  useEffect(() => {\n    if (JSON.stringify(init) !== JSON.stringify(internalInit)) {\n      setInternalInit(init);\n      forceEditorRerender();\n    }\n  }, [init]);\n\n  return configHasChanged ? null : (\n    <TinyMCEEditor\n      id={id}\n      init={{\n        ...defaults.init,\n        ...internalInit,\n        id,\n      }}\n      value={value}\n      onEditorChange={onEditorChange}\n    />\n  );\n};\n"
+    }
+  ]
+}

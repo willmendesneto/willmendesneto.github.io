@@ -1,0 +1,11 @@
+{
+  "id": "41985f16808602e62510f3c994edebbc",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "using-perf-marks.js",
+      "language": "javascript",
+      "content": "import { profiler } from 'perf-marks/profiler';\n\nconst marker = 'my-marker';\n\nconst someExpensiveMemoryAndTimeTask = () => 1 + 1;\n\n// Just need to wrap your function with `profiler()` method and that's it!\n// Easy peasy, lemon squeezy! 🍋\nprofiler(async () => {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      setTimeout(() => {\n        resolve(someExpensiveMemoryAndTimeTask());\n      }, 1000);\n    }, 2000);\n  });\n}, marker).then(result => console.log(result));"
+    }
+  ]
+}

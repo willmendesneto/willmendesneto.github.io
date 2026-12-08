@@ -1,0 +1,75 @@
+---
+// One page per active post or workshop at its frontmatter.path, plus a redirect page for each
+// redirect_from entry (docs/features/SITE.md). GitHub Pages cannot send 301s, so redirects are
+// meta refresh pages with a canonical link to the new URL.
+import { getCollection, render } from 'astro:content';
+import PostLayout from '../layouts/PostLayout.astro';
+import { routeParam } from '../lib/paths';
+import { activeByDate, type Post } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const entries = activeByDate(await getCollection('posts'));
+  const pages = entries.map((post) => {
+    // Older and newer neighbours within the same category, for the links under the post.
+    const siblings = entries.filter((entry) => entry.data.category === post.data.category);
+    const at = siblings.indexOf(post);
+    return {
+      params: { path: routeParam(post.data.path) },
+      props: {
+        post,
+        redirectTo: undefined as string | undefined,
+        previous: siblings[at + 1],
+        next: siblings[at - 1],
+      },
+    };
+  });
+  const redirects = entries.flatMap((post) =>
+    post.data.redirect_from
+      .map((from) => routeParam(from))
+      .filter((from) => from !== routeParam(post.data.path))
+      .map((from) => ({
+        params: { path: from },
+        props: { post, redirectTo: post.data.path, previous: undefined, next: undefined },
+      })),
+  );
+  // Two redirect_from entries can differ only by a trailing slash: keep one page per path.
+  const seen = new Set<string>();
+  return [...pages, ...redirects].filter(
+    ({ params }) => !seen.has(params.path) && seen.add(params.path),
+  );
+}
+
+interface Props {
+  post: Post;
+  redirectTo?: string;
+  previous?: Post;
+  next?: Post;
+}
+
+const { post, redirectTo, previous, next } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(post);
+---
+
+{redirectTo ? (
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <title>{post.data.title}</title>
+      <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />
+      <link rel="canonical" href={new URL(redirectTo, Astro.site).href} />
+      <meta name="robots" content="noindex" />
+    </head>
+    <body>
+      <a href={redirectTo}>{post.data.title}</a>
+    </body>
+  </html>
+) : (
+  <PostLayout
+    post={post}
+    minutesRead={remarkPluginFrontmatter.minutesRead}
+    previous={previous}
+    next={next}
+  >
+    <Content />
+  </PostLayout>
+)}

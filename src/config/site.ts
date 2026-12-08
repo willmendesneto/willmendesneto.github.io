@@ -1,0 +1,21 @@
+/** Site-wide settings (docs/ARCHITECTURE.md). Every absolute URL is built on `url`. */
+export const site = {
+  name: 'Wilson Mendes',
+  /** Custom domain since the 2026-12 revamp (docs/DOMAIN.md). github.io URLs redirect here. */
+  url: 'https://willmendesneto.dev',
+  description:
+    'Principal Software Engineer, Google Developer Expert in Web Technologies and Microsoft MVP in Developer Technologies. Posts, talks and workshops.',
+  author: 'Wilson Mendes',
+  twitter: '@willmendesneto',
+  github: 'https://github.com/willmendesneto',
+  linkedin: 'https://www.linkedin.com/in/willmendesneto',
+  innovacode: 'https://innovacode.io',
+  rssTitle: 'Will Mendes Blog RSS Feed',
+  /**
+   * Google Analytics 4 measurement id (G-…), loaded only after consent (docs/SEO-ANALYTICS.md).
+   * Empty until the owner creates the GA4 stream: then no banner renders and nothing loads.
+   */
+  analyticsId: '' as string,
+  /** Formspree form of the contact page (docs/features/SITE.md). */
+  formspreeId: 'xgepgvql',
+} as const;

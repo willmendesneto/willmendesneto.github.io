@@ -1,0 +1,56 @@
+---
+// Post search (docs/features/SITE.md#search). Without JavaScript the form submits to /posts/?q=,
+// which lists every post. With JavaScript, src/scripts/search.ts filters as you type.
+interface Props {
+  id: string;
+  placeholder?: string;
+  /** dropdown: results under the box (home). list: filter the post list on the page (/posts/). */
+  mode?: 'dropdown' | 'list';
+}
+
+const {
+  id,
+  placeholder = 'Search posts: angular, webmcp, testing…',
+  mode = 'dropdown',
+} = Astro.props;
+---
+
+<form
+  role="search"
+  action="/posts/"
+  method="get"
+  class="relative flex flex-col gap-2"
+  data-search
+  data-search-mode={mode}
+>
+  <label for={id} class="visually-hidden">
+    Search posts
+  </label>
+  <input
+    id={id}
+    name="q"
+    type="search"
+    autocomplete="off"
+    spellcheck="false"
+    placeholder={placeholder}
+    class="field rounded-full px-5 font-mono text-label"
+    aria-controls={`${id}-results`}
+    data-search-input
+  />
+  <p class="visually-hidden" aria-live="polite" data-search-status></p>
+  <ul id={`${id}-results`} class="flex flex-col gap-1" data-search-results hidden></ul>
+  <template data-search-item>
+    <li>
+      <a class="card flex flex-col gap-1 px-4 py-3 no-underline hover:border-line-strong">
+        <span class="font-mono text-meta text-muted" data-field="date"></span>
+        <span class="font-semibold text-ink" data-field="title"></span>
+      </a>
+    </li>
+  </template>
+</form>
+
+<script>
+  import { initSearch } from '../scripts/search';
+
+  initSearch();
+</script>

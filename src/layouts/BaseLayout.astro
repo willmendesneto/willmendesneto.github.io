@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+// Preloaded so headings render in their final font early (CLS budget, docs/TESTING-GUIDE.md).
+import headingFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Seo, { type SeoProps } from '../components/Seo.astro';
+import { site } from '../config/site';
+import { buildCsp } from '../lib/csp';
+import { THEME_BOOT_SNIPPET } from '../lib/theme';
+
+type Props = Partial<SeoProps>;
+
+const props = Astro.props;
+// The policy hashes the boot snippet; it must come before any script it governs.
+const csp = buildCsp({ bootSnippet: THEME_BOOT_SNIPPET });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <script is:inline set:html={THEME_BOOT_SNIPPET} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <Seo {...props} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={site.rssTitle} href="/rss.xml" />
+  </head>
+  <body class="flex min-h-dvh flex-col antialiased">
+    <a href="#main" class="visually-hidden focus:not-sr-only">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-page flex-1 px-gutter">
+      <slot />
+    </main>
+    <Footer />
+    <ConsentBanner />
+  </body>
+</html>

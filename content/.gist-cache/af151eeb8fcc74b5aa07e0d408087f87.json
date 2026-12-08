@@ -1,0 +1,11 @@
+{
+  "id": "af151eeb8fcc74b5aa07e0d408087f87",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "package-json-with-new-dependency.json",
+      "language": "json",
+      "content": "{\n  \"...\",\n  \"devDependencies\": {\n     \"perf-marks\": \"^1.14.2\"\n  },\n  \"...\"\n}"
+    }
+  ]
+}

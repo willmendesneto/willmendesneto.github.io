@@ -1,0 +1,11 @@
+{
+  "id": "01f6e15a547e8ef50d5cab0fcbe76518",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "gistfile1.txt",
+      "language": "text",
+      "content": "ignores: [\"perf-marks\"]"
+    }
+  ]
+}

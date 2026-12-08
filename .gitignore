@@ -1,8 +1,9 @@
 .DS_Store
-public/
-.cache/
-temp/
-_posts_not_published/
-assets/themes/fellipecom/css/
 *.log
 node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/
+.lighthouseci/
+.env*

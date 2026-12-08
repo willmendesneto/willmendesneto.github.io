@@ -1,0 +1,11 @@
+{
+  "id": "68cd8926941a6d5657c31de40627997c",
+  "user": "willmendesneto",
+  "files": [
+    {
+      "name": "dark-mode-switch-toggle.html",
+      "language": "html",
+      "content": "<!-- Adding dark-mode switch toggle in your page -->\n<div class=\"switch-toggle\">\n  <input type=\"checkbox\" id=\"switch-checkbox\" />\n  <label for=\"switch\" id=\"theme-switch\"\n    >Enable/disable Dark Mode Theme</label\n  >\n</div>"
+    }
+  ]
+}
