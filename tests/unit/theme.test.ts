@@ -48,3 +48,15 @@ describe('THEME_BOOT_SNIPPET', () => {
     expect(THEME_BOOT_SNIPPET.length).toBeLessThan(600);
   });
 });
+
+describe('theme crossfade', () => {
+  it('uses the same length in the script and in global.css', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { THEME_FADE_CLASS, THEME_FADE_MS } = await import('../../src/lib/theme');
+    const css = readFileSync('src/styles/global.css', 'utf8');
+    const block = css.slice(css.indexOf(`:root.${THEME_FADE_CLASS} *,`));
+
+    expect(block).toContain(`background-color ${THEME_FADE_MS}ms`);
+    expect(block).toContain(`theme-icon-turn ${THEME_FADE_MS}ms`);
+  });
+});
