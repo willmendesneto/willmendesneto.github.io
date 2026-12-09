@@ -18,6 +18,22 @@ test.describe('SEO', () => {
     expect((await jsonLd(page))['@graph'].map((node) => node['@type'])).toContain('Person');
   });
 
+  test('home has the same social and robots tags as innovacode.io', async ({ page }) => {
+    await page.goto('/');
+    const meta = (selector: string) => page.locator(`meta[${selector}]`);
+
+    await expect(meta('name="robots"')).toHaveAttribute(
+      'content',
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    );
+    await expect(meta('name="application-name"')).toHaveAttribute('content', site.name);
+    await expect(meta('property="og:locale"')).toHaveAttribute('content', 'en_US');
+    await expect(meta('property="og:image:width"')).toHaveAttribute('content', '1200');
+    await expect(meta('property="og:image:height"')).toHaveAttribute('content', '630');
+    await expect(meta('property="og:image:alt"')).toHaveAttribute('content', /\S/);
+    await expect(meta('name="twitter:image:alt"')).toHaveAttribute('content', /\S/);
+  });
+
   test('post pages describe a BlogPosting', async ({ page }) => {
     await page.goto('/posts/ngx-skeleton-loader-testing-component-harness/');
     const posting = (await jsonLd(page))['@graph'].find((node) => node['@type'] === 'BlogPosting');

@@ -31,7 +31,7 @@ can be issued right after the first deploy.
    serve yet. Keep the period short, or skip it and accept that a few returning visitors keep the
    old cached site until their browser drops it.
 4. Settings › Pages: custom domain `willmendesneto.dev`. Wait for the certificate, then tick "Enforce HTTPS". Check that `www` also gets a certificate.
-5. Google Search Console: add the URL-prefix property `https://willmendesneto.dev/`, verify it (HTML file in `public/` or a DNS TXT record), submit `sitemap-index.xml`. In the old `https://willmendesneto.github.io/` property, run "Change of address".
+5. Google Search Console: Domain property `willmendesneto.dev`, verified by the `google-site-verification` `TXT` record on the apex (done 2026-12-08), with `sitemap-index.xml` submitted ([SEO-ANALYTICS.md](SEO-ANALYTICS.md#search-console)). In the old `https://willmendesneto.github.io/` property, if one exists, run "Change of address".
 6. GA4: the blog's existing property has the web stream `G-VST5T2ELQJ`, set in `site.analyticsId`. In Analytics › Admin › Data streams, set the stream URL to `https://willmendesneto.dev`. The consent banner appears from the deploy on.
 
 ## Checks after the deploy

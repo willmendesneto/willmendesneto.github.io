@@ -9,7 +9,19 @@ analytics, or anything in `public/`.
 
 `src/components/Seo.astro`: title (`<page> | Wilson Mendes`), description, canonical on `site.url`,
 robots, Open Graph and Twitter cards (`/og.png` by default), `article:*` tags on posts, theme colour
-and one JSON-LD block. The 404 page is `noindex` with no canonical.
+and one JSON-LD block. The 404 page is `noindex` with no canonical. The same set as innovacode.io:
+
+- Indexable pages: `robots` `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`.
+- `application-name` and `author` are the site name; `og:locale` is `en_US`.
+- Social image: `og:image:alt` and `twitter:image:alt` (`imageAlt` prop, a description of `/og.png` by
+  default), plus `og:image:width` 1200 and `og:image:height` 630 when the default card is used.
+
+## Search Console
+
+Domain property `willmendesneto.dev` (every subdomain, http and https), verified by a `TXT` record
+`google-site-verification=…` at the registrar ([DOMAIN.md](DOMAIN.md)). Keep the record: removing it
+drops the verification. `https://willmendesneto.dev/sitemap-index.xml` is submitted there. Check the
+JSON-LD with the Rich Results Test after a deploy.
 
 ## Structured data
 
