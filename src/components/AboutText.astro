@@ -6,15 +6,15 @@ import { about } from '../content/about';
 
 <p>
   I'm a{' '}
-  <a class="text-accent underline" href={about.gde.href}>
+  <a class="link" href={about.gde.href}>
     {about.gde.label}
   </a>{' '}
   and{' '}
-  <a class="text-accent underline" href={about.mvp.href}>
+  <a class="link" href={about.mvp.href}>
     {about.mvp.label}
   </a>
   . I published a free e-book titled{' '}
-  <a class="text-accent underline" href={about.ebook.href}>
+  <a class="link" href={about.ebook.href}>
     {about.ebook.label}
   </a>{' '}
   {about.ebookText}
@@ -23,14 +23,14 @@ import { about } from '../content/about';
   I’ve also contributed in several open source projects such as{' '}
   {about.openSource.map((project, index) => (
     <>
-      <a class="text-accent underline" href={project.href}>
+      <a class="link" href={project.href}>
         {project.label}
       </a>
       {index < about.openSource.length - 1 ? ', ' : ''}
     </>
   ))}
   , created a number of{' '}
-  <a class="text-accent underline" href={about.ownProjects.href}>
+  <a class="link" href={about.ownProjects.href}>
     {about.ownProjects.label}
   </a>{' '}
   {about.ownProjectsText}
@@ -39,7 +39,7 @@ import { about } from '../content/about';
   As another initiative to share knowledge and help the community, I just started a video series
   called{' '}
   <strong>
-    <a class="text-accent underline" href={about.videos.href}>
+    <a class="link" href={about.videos.href}>
       {about.videos.label}
     </a>
   </strong>
@@ -47,14 +47,14 @@ import { about } from '../content/about';
 </p>
 <p>
   I’m currently lending my brain to{' '}
-  <a class="text-accent underline" href={about.company.href}>
+  <a class="link" href={about.company.href}>
     {about.company.label}
   </a>{' '}
   and in my free time I'm a speaker and trainer at various conferences around the world in keynotes,
   workshops, and sessions for events such as{' '}
   {about.events.map((event, index) => (
     <>
-      <a class="text-accent underline" href={event.href}>
+      <a class="link" href={event.href}>
         {event.label}
       </a>
       {index < about.events.length - 2 ? ', ' : index === about.events.length - 2 ? ' and ' : ''}

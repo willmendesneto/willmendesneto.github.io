@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { MESSAGE_MAX, formspreeUrl } from '../lib/contact';
@@ -10,9 +11,7 @@ import { MESSAGE_MAX, formspreeUrl } from '../lib/contact';
 >
   <div class="grid gap-10 py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
     <header class="flex flex-col gap-3">
-      <p class="label">
-        <span aria-hidden="true">//</span> contact
-      </p>
+      <Breadcrumbs items={[{ label: 'contact' }]} />
       <h1 class="text-display font-bold">Contact</h1>
       <p class="text-ink-2">
         Want me to speak at your conference, be a guest on your podcast, author in a blog post or
@@ -21,11 +20,11 @@ import { MESSAGE_MAX, formspreeUrl } from '../lib/contact';
       </p>
       <p class="text-ink-2">
         You can also find me on{' '}
-        <a class="text-accent underline" href={site.linkedin}>
+        <a class="link" href={site.linkedin}>
           LinkedIn
         </a>{' '}
-        and
-        <a class="text-accent underline" href={site.github}>
+        and{' '}
+        <a class="link" href={site.github}>
           GitHub
         </a>
         .
@@ -35,7 +34,7 @@ import { MESSAGE_MAX, formspreeUrl } from '../lib/contact';
         invitation to give a talk or run a workshop, or a project where frontend architecture, web
         performance or AI on the web matter. Your email address is used only to answer you; the
         message goes through Formspree, as the{' '}
-        <a class="text-accent underline" href="/privacy/">
+        <a class="link" href="/privacy/">
           privacy page
         </a>{' '}
         explains.
@@ -43,7 +42,7 @@ import { MESSAGE_MAX, formspreeUrl } from '../lib/contact';
       <p class="text-ink-2">
         Bug reports and feature requests for my libraries work best as issues in each repository on
         GitHub, where other users can follow the discussion. To get new posts, subscribe to the{' '}
-        <a class="text-accent underline" href="/rss.xml">
+        <a class="link" href="/rss.xml">
           RSS feed
         </a>
         . You can write in English or Portuguese.

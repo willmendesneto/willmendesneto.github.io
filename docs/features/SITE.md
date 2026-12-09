@@ -31,7 +31,16 @@
 | 404                           | `404.html`, noindex, with a Markdown recovery guide for agents                   | `src/pages/404.astro`                                      |
 
 Header navigation (`src/config/nav.ts`): about (`/about/`), posts, talks, workshops, contact, theme toggle. The footer links privacy.
-The about text lives in `src/components/AboutText.astro`, shared by the home and `/about/`.
+The about text lives in `src/components/AboutText.astro`, shared by the home and `/about/` (titled "About Me").
+
+## Breadcrumbs
+
+Every page but the home and the 404 opens with a breadcrumb trail (`src/components/Breadcrumbs.astro`) in
+place of the mono `// section` label: `// home / posts` on a listing or page, `// home / posts / <title>`
+(or `workshops`) on a post. It is a `nav` named "Breadcrumb" with an ordered list; every item but the last
+is a link, and the last carries `aria-current="page"`. A long post title stays on one line and is
+truncated with an ellipsis (the full title is the `h1` right below). Posts also describe the same trail
+as a `BreadcrumbList` in their JSON-LD ([SEO-ANALYTICS.md](../SEO-ANALYTICS.md)).
 
 ## Home
 
@@ -51,7 +60,11 @@ Only the owner changes the facts in `about.ts`.
 
 ## Post page
 
-`src/layouts/PostLayout.astro`: category label, title, long date, "updated" date when the frontmatter
+`src/layouts/PostLayout.astro` uses the full page width (1120 px) like every other page, so the
+breadcrumb and title line up with the logo. From 1280 px wide the body is a 720 px reading column,
+and a post with two or more sections shows an "on this page" list of its `h2`/`h3` headings in a
+sticky column beside the body. Below 1280 px the list is hidden and the body fills the page width, like the other pages. The page has a
+breadcrumb (home / posts or workshops / title), title, long date, "updated" date when the frontmatter
 has `updated`, reading time (remark plugin), tags,
 the Markdown body in `.prose`, share links (X, LinkedIn, Facebook, WhatsApp as plain URLs from
 `src/lib/share.ts`), and links to the older and newer entry of the same category. Posts with
@@ -109,6 +122,7 @@ GA4 after consent, off while `site.analyticsId` is empty ([SEO-ANALYTICS.md](../
 | Contact                    | `tests/unit/contact.test.ts`, `tests/e2e/contact.spec.ts` |
 | Post ordering, share links | `tests/unit/posts.test.ts`, `tests/unit/share.test.ts`    |
 | Talks and workshops data   | `tests/unit/talks.test.ts`                                |
+| Breadcrumbs, page copy     | `tests/e2e/breadcrumbs.spec.ts`                           |
 
 ## Key source files
 

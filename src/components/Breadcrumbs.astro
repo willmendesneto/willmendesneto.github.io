@@ -1,0 +1,40 @@
+---
+// Breadcrumb trail at the top of every page but the home (docs/features/SITE.md#breadcrumbs).
+// It replaces the mono `// section` label: `// home / posts / <post title>`. The home link comes
+// first, every item with an href is a link and the last item is the current page.
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: readonly Crumb[];
+}
+
+const { items } = Astro.props;
+const trail: Crumb[] = [{ label: 'home', href: '/' }, ...items];
+---
+
+<nav aria-label="Breadcrumb" class="label min-w-0" data-breadcrumbs>
+  <ol class="flex min-w-0 items-center gap-x-2">
+    {trail.map((crumb, index) => {
+      const last = index === trail.length - 1;
+      return (
+        <li class:list={['flex items-center gap-x-2', last ? 'min-w-0' : 'shrink-0']}>
+          <span aria-hidden="true" class="text-muted">
+            {index === 0 ? '//' : '/'}
+          </span>
+          {last ? (
+            <span aria-current="page" class="truncate text-ink-2" title={crumb.label}>
+              {crumb.label}
+            </span>
+          ) : (
+            <a href={crumb.href} class="no-underline hover:text-accent-hover hover:underline">
+              {crumb.label}
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

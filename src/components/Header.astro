@@ -15,14 +15,10 @@ const currentState = (href: string) =>
     </a>
     <nav
       aria-label="Main"
-      class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-label text-ink-2"
+      class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-label text-ink-2"
     >
       {nav.map((item) => (
-        <a
-          href={item.href}
-          class="py-2 no-underline hover:text-accent aria-[current]:text-accent"
-          aria-current={currentState(item.href)}
-        >
+        <a href={item.href} class="nav-link" aria-current={currentState(item.href)}>
           {item.label}
         </a>
       ))}

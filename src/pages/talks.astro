@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SessionCard from '../components/SessionCard.astro';
 import { talks } from '../content/talks';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -11,9 +12,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <div class="flex flex-col gap-8 py-14">
     <header class="flex flex-col gap-3">
-      <p class="label">
-        <span aria-hidden="true">//</span> talks
-      </p>
+      <Breadcrumbs items={[{ label: 'talks' }]} />
       <h1 class="text-display font-bold">Talks</h1>
       <p class="text-ink-2">
         Keynotes, sessions and panels, newest first, with the events where each was given.

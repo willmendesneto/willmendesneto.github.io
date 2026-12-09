@@ -47,7 +47,7 @@ interface Props {
 }
 
 const { post, redirectTo, previous, next } = Astro.props;
-const { Content, remarkPluginFrontmatter } = await render(post);
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
 ---
 
 {redirectTo ? (
@@ -67,6 +67,7 @@ const { Content, remarkPluginFrontmatter } = await render(post);
   <PostLayout
     post={post}
     minutesRead={remarkPluginFrontmatter.minutesRead}
+    headings={headings}
     previous={previous}
     next={next}
   >
