@@ -157,4 +157,20 @@ test.describe('post page width', () => {
 
     await expect(page.getByRole('navigation', { name: 'on this page' })).toBeHidden();
   });
+
+  for (const width of [1024, 768, 375]) {
+    test(`below the wide layout the text fills the page width like /posts/ (${width}px)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/posts/');
+      const listing = await page.locator('main > div').first().boundingBox();
+
+      await page.goto(POST.path);
+      const body = await page.locator('[data-post-body]').boundingBox();
+
+      expect(body?.x).toBe(listing?.x);
+      expect(body?.width).toBe(listing?.width);
+    });
+  }
 });

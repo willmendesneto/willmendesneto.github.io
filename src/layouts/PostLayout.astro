@@ -54,7 +54,7 @@ const image = existsSync(join(process.cwd(), 'public', card)) ? card : undefined
   }}
 >
   <article class="flex flex-col gap-8 py-14" lang={lang}>
-    <header class="flex max-w-[880px] flex-col gap-4">
+    <header class="flex flex-col gap-4 xl:max-w-[880px]">
       <Breadcrumbs
         items={[
           isWorkshop
@@ -81,7 +81,7 @@ const image = existsSync(join(process.cwd(), 'public', card)) ? card : undefined
     </header>
     <div class="grid gap-12 xl:grid-cols-[minmax(0,var(--container-prose))_minmax(0,1fr)]">
       <div class="flex min-w-0 flex-col gap-8">
-        <div class="prose" data-post-body>
+        <div class="prose max-w-none xl:max-w-prose" data-post-body>
           <slot />
         </div>
         <footer class="flex flex-col gap-6 border-t border-line pt-6">
