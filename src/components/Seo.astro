@@ -6,13 +6,20 @@ import {
   buildStructuredData,
   serializeJsonLd,
   type PostFacts,
+  type TalkFacts,
 } from '../lib/structured-data';
+
+/** The default social card, 1200x630 (public/og.png), and what it shows. */
+const DEFAULT_IMAGE = '/og.png';
+const DEFAULT_IMAGE_ALT = 'Wilson Mendes: web platform, frontend, AI engineering';
 
 export interface SeoProps {
   title?: string;
   description?: string;
   /** Social image: a path on this site or an absolute URL. Defaults to /og.png. */
   image?: string;
+  /** Alt text of the social image. */
+  imageAlt?: string;
   type?: 'website' | 'article';
   /** Error pages: robots noindex, no canonical. */
   noindex?: boolean;
@@ -20,23 +27,43 @@ export interface SeoProps {
   post?: PostFacts;
   /** Path of the Markdown version of this page, for agents (`<link rel="alternate">`). */
   markdown?: string;
+  /** Open Graph locale; posts in Portuguese pass pt_BR. */
+  locale?: string;
+  /** The about page: ProfilePage JSON-LD. */
+  profile?: boolean;
+  /** The talks page: talks as JSON-LD. */
+  talks?: readonly TalkFacts[];
 }
 
 const {
   title,
   description = site.description,
-  image = '/og.png',
+  image = DEFAULT_IMAGE,
+  imageAlt = DEFAULT_IMAGE_ALT,
   type = 'website',
   noindex = false,
   post,
   markdown,
+  locale = 'en_US',
+  profile = false,
+  talks,
 } = Astro.props as SeoProps;
+// The site card and the post cards from `npm run og` are all 1200x630.
+const isOwnCard = image === DEFAULT_IMAGE || image.startsWith('/og/');
 const fullTitle = title && title !== site.name ? `${title} | ${site.name}` : site.name;
 const url = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
 // The JSON-LD block does not execute, so the CSP needs no hash for it.
 const jsonLd = serializeJsonLd(
-  buildStructuredData({ title: fullTitle, description, path: Astro.url.pathname, noindex, post }),
+  buildStructuredData({
+    title: fullTitle,
+    description,
+    path: Astro.url.pathname,
+    noindex,
+    post,
+    profile,
+    talks,
+  }),
 );
 ---
 
@@ -46,23 +73,37 @@ const jsonLd = serializeJsonLd(
   <meta name="robots" content="noindex" />
 ) : (
   <>
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
     <link rel="canonical" href={url} />
   </>
 )}
 <meta name="author" content={site.author} />
+<meta name="application-name" content={site.name} />
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={locale} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url} />
 <meta property="og:image" content={imageUrl} />
+{isOwnCard && (
+  <>
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </>
+)}
+<meta property="og:image:alt" content={imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:creator" content={site.twitter} />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
 {post && <meta property="article:published_time" content={post.datePublished} />}
+{post?.dateModified && <meta property="article:modified_time" content={post.dateModified} />}
 {post?.tags.map((tag) => (
   <meta property="article:tag" content={tag} />
 ))}

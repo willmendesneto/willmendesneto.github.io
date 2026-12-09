@@ -64,4 +64,96 @@ describe('buildStructuredData', () => {
       contactPoint: { '@type': 'ContactPoint', url: `${site.url}/contact/` },
     });
   });
+
+  const post = {
+    title: 'T',
+    path: '/posts/a/',
+    datePublished: '2026-11-24T09:00:00.000Z',
+    tags: [],
+    inLanguage: 'en',
+  };
+
+  it('uses datePublished as dateModified and the site card until a post says otherwise', () => {
+    const data = buildStructuredData({ title: 'T', description: 'd', path: '/posts/a/', post });
+    const posting = graph(data).find((node) => node['@type'] === 'BlogPosting');
+
+    expect(posting).toMatchObject({
+      dateModified: '2026-11-24T09:00:00.000Z',
+      image: `${site.url}/og.png`,
+    });
+    expect(posting?.keywords).toBeUndefined();
+  });
+
+  it('takes the revision date and the post card when given', () => {
+    const data = buildStructuredData({
+      title: 'T',
+      description: 'd',
+      path: '/posts/a/',
+      post: { ...post, dateModified: '2026-12-01T00:00:00.000Z', image: '/og/posts/a.png' },
+    });
+    const posting = graph(data).find((node) => node['@type'] === 'BlogPosting');
+
+    expect(posting).toMatchObject({
+      dateModified: '2026-12-01T00:00:00.000Z',
+      image: `${site.url}/og/posts/a.png`,
+    });
+  });
+
+  it('adds a Home › section › post breadcrumb on post pages', () => {
+    const data = buildStructuredData({
+      title: 'T',
+      description: 'd',
+      path: '/posts/a/',
+      post: { ...post, section: { name: 'Workshops', path: '/workshops/' } },
+    });
+    const crumbs = graph(data).find((node) => node['@type'] === 'BreadcrumbList');
+
+    expect(crumbs?.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Workshops', item: `${site.url}/workshops/` },
+      { '@type': 'ListItem', position: 3, name: 'T', item: `${site.url}/posts/a/` },
+    ]);
+  });
+
+  it('makes the about page a ProfilePage about the person', () => {
+    const data = buildStructuredData({
+      title: 'A',
+      description: 'd',
+      path: '/about/',
+      profile: true,
+    });
+    const page = graph(data).find((node) => node['@type'] === 'ProfilePage');
+
+    expect(page?.mainEntity).toEqual({ '@id': `${site.url}/#person` });
+    expect(types(data)).not.toContain('WebPage');
+  });
+
+  it('lists talks as presentations with their slides', () => {
+    const data = buildStructuredData({
+      title: 'Talks',
+      description: 'd',
+      path: '/talks/',
+      talks: [{ title: 'Talk', slides: 'https://slides.example/t' }],
+    });
+    const list = graph(data).find((node) => node['@type'] === 'ItemList');
+
+    expect(list?.itemListElement).toEqual([
+      {
+        '@type': 'ListItem',
+        position: 1,
+        item: {
+          '@type': 'PresentationDigitalDocument',
+          name: 'Talk',
+          url: 'https://slides.example/t',
+          author: { '@id': `${site.url}/#person` },
+        },
+      },
+    ]);
+  });
+
+  it('adds no talk list when the list is empty', () => {
+    const data = buildStructuredData({ title: 'T', description: 'd', path: '/talks/', talks: [] });
+
+    expect(types(data)).toEqual(['Person', 'WebSite', 'Blog', 'WebPage']);
+  });
 });

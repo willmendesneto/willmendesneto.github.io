@@ -17,6 +17,11 @@ export const site = {
    * Empty: no banner renders and nothing loads.
    */
   analyticsId: 'G-VST5T2ELQJ' as string,
+  /**
+   * IndexNow key (docs/SEO-ANALYTICS.md): public by design, served as public/<key>.txt. Bing,
+   * Yandex and the other IndexNow engines accept URL pings signed with it after each deploy.
+   */
+  indexNowKey: '581b63dc52530b0950fd741da8210611',
   /** Formspree form of the contact page (docs/features/SITE.md). */
   formspreeId: 'mjyrknrn',
 } as const;

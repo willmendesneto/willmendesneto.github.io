@@ -51,7 +51,8 @@ Only the owner changes the facts in `about.ts`.
 
 ## Post page
 
-`src/layouts/PostLayout.astro`: category label, title, long date, reading time (remark plugin), tags,
+`src/layouts/PostLayout.astro`: category label, title, long date, "updated" date when the frontmatter
+has `updated`, reading time (remark plugin), tags,
 the Markdown body in `.prose`, share links (X, LinkedIn, Facebook, WhatsApp as plain URLs from
 `src/lib/share.ts`), and links to the older and newer entry of the same category. Posts with
 `lang: pt-br` get `lang="pt-BR"` on the article; the UI stays English.

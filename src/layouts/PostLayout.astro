@@ -1,7 +1,10 @@
 ---
 // Post and workshop page (docs/features/SITE.md#post-page).
 import { site } from '../config/site';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { longDate } from '../lib/format';
+import { bcp47, ogImagePath, ogLocale } from '../lib/og';
 import type { Post } from '../lib/posts';
 import { shareLinks } from '../lib/share';
 import BaseLayout from './BaseLayout.astro';
@@ -16,6 +19,11 @@ interface Props {
 const { post, minutesRead, previous, next } = Astro.props;
 const url = new URL(post.data.path, site.url).href;
 const shares = shareLinks(url, post.data.title, post.data.tags);
+const lang = bcp47(post.data.lang);
+const isWorkshop = post.data.category === 'workshop';
+// A post without a card yet (npm run og not run) falls back to the site card.
+const card = ogImagePath(post.data.path);
+const image = existsSync(join(process.cwd(), 'public', card)) ? card : undefined;
 ---
 
 <BaseLayout
@@ -23,30 +31,41 @@ const shares = shareLinks(url, post.data.title, post.data.tags);
   description={post.data.description}
   type="article"
   markdown={`${post.data.path}index.md`}
+  image={image}
+  imageAlt={image && `Card with the post title: ${post.data.title}`}
+  locale={ogLocale(post.data.lang)}
   post={{
     title: post.data.title,
     description: post.data.description,
     path: post.data.path,
     datePublished: post.data.date.toISOString(),
+    dateModified: post.data.updated?.toISOString(),
     tags: post.data.tags,
-    inLanguage: post.data.lang === 'pt-br' ? 'pt-BR' : 'en',
+    inLanguage: lang,
+    image,
+    section: isWorkshop
+      ? { name: 'Workshops', path: '/workshops/' }
+      : { name: 'Posts', path: '/posts/' },
   }}
 >
-  <article
-    class="mx-auto flex max-w-prose flex-col gap-8 py-14"
-    lang={post.data.lang === 'pt-br' ? 'pt-BR' : 'en'}
-  >
+  <article class="mx-auto flex max-w-prose flex-col gap-8 py-14" lang={lang}>
     <header class="flex flex-col gap-4">
       <a
-        href={post.data.category === 'workshop' ? '/workshops/' : '/posts/'}
+        href={isWorkshop ? '/workshops/' : '/posts/'}
         class="label no-underline hover:text-accent-hover"
       >
-        <span aria-hidden="true">//</span>{' '}
-        {post.data.category === 'workshop' ? 'workshops' : 'posts'}
+        <span aria-hidden="true">//</span> {isWorkshop ? 'workshops' : 'posts'}
       </a>
       <h1 class="text-h2 font-bold leading-tight text-ink">{post.data.title}</h1>
       <p class="font-mono text-meta text-muted">
         <time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time>
+        {post.data.updated && (
+          <span>
+            {' '}
+            · updated{' '}
+            <time datetime={post.data.updated.toISOString()}>{longDate(post.data.updated)}</time>
+          </span>
+        )}
         {minutesRead && <span> · {minutesRead}</span>}
       </p>
       {post.data.tags.length > 0 && (
