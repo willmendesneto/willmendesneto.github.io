@@ -57,3 +57,43 @@ test.describe('home page', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe('terminal cursor', () => {
+  const animation = (page: import('@playwright/test').Page, selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((node) => getComputedStyle(node).animationName);
+
+  test('the logo and the hero terminal end with a slow blinking cursor', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.locator('header a .cursor')).toHaveText('_');
+    await expect(page.locator('[data-terminal] .cursor')).toHaveText('_');
+    expect(await animation(page, 'header a .cursor')).toBe('cursor-blink');
+    const duration = await page
+      .locator('header a .cursor')
+      .evaluate((node) => getComputedStyle(node).animationDuration);
+    expect(parseFloat(duration)).toBeGreaterThanOrEqual(1.2);
+  });
+
+  test('the cursor stays still when the reader asks for less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    await expect(page.locator('header a .cursor')).toBeVisible();
+    expect(await animation(page, 'header a .cursor')).toBe('none');
+  });
+
+  test('the hero terminal lists gde, mvp and oss, with no writing line', async ({ page }) => {
+    await page.goto('/');
+
+    const terminal = page.locator('[data-terminal]');
+    await expect(terminal.locator('dt')).toHaveText(['gde', 'mvp', 'oss']);
+    await expect(terminal).toContainText('angular, web, web ai, cloud ai');
+    await expect(terminal.locator('dd').nth(2)).toHaveText(
+      /^angular, react, vue, webpack, typescript, ngx-skeleton-loader, feature-toggle-service/,
+    );
+    await expect(terminal).not.toContainText('writing');
+  });
+});

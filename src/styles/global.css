@@ -331,6 +331,24 @@
     }
   }
 
+  /* Terminal cursor (docs/THEME.md#cursor): a slow blink after the logo and in the hero terminal.
+     Steps, not a fade, like a real terminal; it stays on when the reader asks for less motion. */
+  .cursor {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor {
+      animation: cursor-blink 1.6s steps(1, end) infinite;
+    }
+  }
+
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
   /* Hero decode (docs/THEME.md): the name text keeps the layout; the overlay draws the glyphs. */
   .decode {
     position: relative;
