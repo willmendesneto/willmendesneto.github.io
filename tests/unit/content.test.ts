@@ -52,7 +52,12 @@ describe('content/posts frontmatter', () => {
 
   it('has a social card in public/og/ for every active entry (npm run og)', () => {
     for (const { slug, data } of active) {
-      expect(existsSync(join('public', ogImagePath(String(data.path)))), slug).toBe(true);
+      const card = join('public', ogImagePath(String(data.path)));
+      const folder = slug.split('/').at(-2);
+      expect(
+        existsSync(card),
+        `${slug} has no social card: run \`npm run og -- ${folder}\` and commit ${card}`,
+      ).toBe(true);
     }
   });
 

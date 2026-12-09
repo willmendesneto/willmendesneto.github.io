@@ -52,6 +52,10 @@ See the table in [docs/README.md](docs/README.md). Add a row whenever a new area
 
 - Posts live in `content/posts/<slug>/index.md`. `status: active` publishes, wherever the folder is; `path` is the URL and never changes after publishing.
 - A post with a `gist:` embed needs `npm run gists` and the new file in `content/.gist-cache/` committed.
+- Every active post needs its social card: run `npm run og -- <folder>` and commit `public/og/<path>.png`
+  (run it again when the title, date or tags change). Locally `npm test` fails while a card is missing;
+  CI and the deploy make missing cards themselves and warn on the post, so the site never ships without
+  one. Details: [docs/CONTENT-PIPELINE.md](docs/CONTENT-PIPELINE.md#adding-a-post).
 
 ## Documentation rules
 
