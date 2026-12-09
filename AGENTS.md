@@ -50,7 +50,7 @@ See the table in [docs/README.md](docs/README.md). Add a row whenever a new area
 
 ## Content
 
-- Posts live in `content/posts/<slug>/index.md`. `status: active` publishes, wherever the folder is; `path` is the URL and never changes after publishing.
+- Posts live in `content/posts/<slug>/index.md`. `status: active` publishes once `date` has come (a future date schedules it; a daily deploy picks it up), wherever the folder is; `path` is the URL and never changes after publishing.
 - A post with a `gist:` embed needs `npm run gists` and the new file in `content/.gist-cache/` committed.
 - Every active post needs its social card: run `npm run og -- <folder>` and commit `public/og/<path>.png`
   (run it again when the title, date or tags change). Locally `npm test` fails while a card is missing;

@@ -34,7 +34,7 @@ direction and quality gates with innovacode.io, but no code. Why: [decisions/](d
 ## Boundaries
 
 - Content lives in Markdown under `content/posts/` and in `src/content/*.ts`; pages never hardcode post data.
-- `status: active` is the only thing that publishes an entry; `path` in frontmatter is its URL (with a trailing slash).
+- `status: active` publishes an entry once its `date` has come (`isPublished()` in `src/lib/posts.ts`; a daily deploy picks up scheduled posts); `path` in frontmatter is its URL (with a trailing slash).
 - Logic that can run without a browser lives in `src/lib/` and has no DOM access. `src/scripts/` wires it to the page.
 - No inline code: the meta CSP (`src/lib/csp.ts`) allows one inline script, the theme boot snippet, by hash. Every external origin is listed in `buildCsp`.
 - Only `main` deploys, and every deploy runs the full CI gates first.

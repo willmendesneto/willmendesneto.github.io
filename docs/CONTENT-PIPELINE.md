@@ -11,7 +11,7 @@ One folder per entry: `content/posts/<slug>/index.md`, with its images next to i
 
 | Field           | Type                 | Notes                                                             |
 | --------------- | -------------------- | ----------------------------------------------------------------- |
-| `status`        | `active` \| `draft`  | Only `active` publishes. Default `draft`.                         |
+| `status`        | `active` \| `draft`  | Only `active` publishes, once `date` has come. Default `draft`.   |
 | `title`         | string               | Required.                                                         |
 | `description`   | string               | Optional. Used in cards, meta description and search.             |
 | `date`          | date                 | Publication date; the lists sort by it, newest first.             |
@@ -57,7 +57,7 @@ stay remote and must be on an origin in the CSP `img-src`.
 1. Create `content/posts/<slug>/index.md` with the fields above and `status: draft`.
 2. Add images next to it and reference them relatively.
 3. Run `npm run gists` if the post embeds a gist.
-4. Set `status: active` to publish.
+4. Set `status: active` to publish. A `date` in the future schedules it (below).
 5. Run `npm run og -- <slug>` to make its social card (`public/og/<path>.png`) and commit it.
    Run it again when the title, date or tags change: the card shows them.
 6. Run `npm run verify`.
@@ -65,6 +65,25 @@ stay remote and must be on an origin in the CSP `img-src`.
 To revise a published post, add `updated:` with the date. It shows as "updated <date>" on the page and
 feeds `dateModified`, `article:modified_time` and the sitemap lastmod. Run `npm run og -- <slug>` again
 if the title, date or tags changed.
+
+### Scheduling a post
+
+An active post whose `date` is still in the future is left out of everything the build makes: its page,
+`/posts`, the home, search, RSS, the sitemap, `llms.txt` and the Markdown twins. `isPublished()` in
+`src/lib/posts.ts` decides, and `activeByDate()` uses it, so every listing agrees.
+
+`deploy.yml` also runs every day at 09:30 UTC (06:30 in Brazil). The first daily build on or after the
+post's `date` publishes it, and the IndexNow job then pings it, because its sitemap `lastmod` is new.
+So to schedule a post:
+
+1. Set `status: active` and the `date` it should appear, for example `'2026-12-14T09:00:00.000Z'`.
+   A time before 09:30 UTC goes live with that day's run.
+2. Make and commit its social card (`npm run og -- <slug>`) as for any post.
+3. Merge it to `main` any day before. Nothing shows until its date.
+
+To publish earlier, change the `date` or run the deploy workflow by hand (Actions › Deploy to GitHub
+Pages › Run workflow). GitHub turns scheduled workflows off after 60 days without a commit in the repo;
+the Actions tab then shows a button to turn it back on.
 
 ### Social cards: what catches a forgotten one
 

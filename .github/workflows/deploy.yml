@@ -5,6 +5,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Daily rebuild so a post dated in the future goes live on its date (docs/CONTENT-PIPELINE.md,
+  # "Scheduling a post"). 09:30 UTC is 06:30 in Brazil; GitHub may start it some minutes late.
+  schedule:
+    - cron: '30 9 * * *'
   workflow_dispatch:
 
 permissions:
