@@ -22,6 +22,11 @@ const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
 
 <BaseLayout markdown="/index.md">
   <AuroraTrail />
+  <script>
+    import { startHeroDecode } from '../scripts/hero-decode';
+
+    startHeroDecode();
+  </script>
   <section
     class="grid items-center gap-12 py-16 md:grid-cols-2 md:py-20"
     aria-labelledby="hero-title"
@@ -31,7 +36,13 @@ const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
         <span aria-hidden="true">//</span> hello, there
       </p>
       <h1 id="hero-title" class="text-display font-bold">
-        {about.name}
+        <span class="decode" data-decode={about.name}>
+          {about.name}
+          <span class="decode-glyphs" aria-hidden="true">
+            <span data-decode-resolved></span>
+            <span class="text-accent" data-decode-pending></span>
+          </span>
+        </span>
       </h1>
       <p class="font-mono text-[16px] text-ink">{about.roles.join(' · ')}</p>
       <p class="text-[19px] text-ink-2">{about.intro}</p>

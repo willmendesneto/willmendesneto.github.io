@@ -269,6 +269,33 @@
     }
   }
 
+  /* Hero decode (docs/THEME.md): the name text keeps the layout; the overlay draws the glyphs. */
+  .decode {
+    position: relative;
+    display: inline-block;
+  }
+
+  .decode-glyphs {
+    display: none;
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
+    color: var(--color-ink);
+  }
+
+  .decode[data-decode-state='playing'] {
+    color: transparent;
+  }
+
+  /* Flex drops the whitespace between the two spans; pre keeps the space inside the name. */
+  .decode[data-decode-state='playing'] .decode-glyphs {
+    display: flex;
+  }
+
+  .decode-glyphs > span {
+    white-space: pre;
+  }
+
   .visually-hidden {
     position: absolute;
     width: 1px;
