@@ -60,7 +60,11 @@ Only the owner changes the facts in `about.ts`.
 
 ## Post page
 
-`src/layouts/PostLayout.astro`: breadcrumb (home / posts or workshops / title), title, long date, "updated" date when the frontmatter
+`src/layouts/PostLayout.astro` uses the full page width (1120 px) like every other page, so the
+breadcrumb and title line up with the logo. The body stays in a 720 px reading column; from 1280 px
+wide, a post with two or more sections shows an "on this page" list of its `h2`/`h3` headings in a
+sticky column beside the body (hidden on narrower screens). The page has a
+breadcrumb (home / posts or workshops / title), title, long date, "updated" date when the frontmatter
 has `updated`, reading time (remark plugin), tags,
 the Markdown body in `.prose`, share links (X, LinkedIn, Facebook, WhatsApp as plain URLs from
 `src/lib/share.ts`), and links to the older and newer entry of the same category. Posts with

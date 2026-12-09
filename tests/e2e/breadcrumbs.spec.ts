@@ -126,3 +126,35 @@ test.describe('header menu', () => {
     expect(name).not.toBe('nav-current');
   });
 });
+
+test.describe('post page width', () => {
+  test('a post lines up with the other pages on desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/posts/');
+    const listing = await page.getByRole('navigation', { name: 'Breadcrumb' }).boundingBox();
+
+    await page.goto(POST.path);
+    const post = await page.getByRole('navigation', { name: 'Breadcrumb' }).boundingBox();
+
+    expect(post?.x).toBe(listing?.x);
+  });
+
+  test('a long post lists its sections beside the text on wide screens', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(POST.path);
+
+    const toc = page.getByRole('navigation', { name: 'on this page' });
+    await expect(toc).toBeVisible();
+    const first = toc.getByRole('link').first();
+    const target = (await first.getAttribute('href')) ?? '';
+    expect(target).toMatch(/^#/);
+    await expect(page.locator(target)).toHaveCount(1);
+  });
+
+  test('the section list is hidden on narrower screens', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await page.goto(POST.path);
+
+    await expect(page.getByRole('navigation', { name: 'on this page' })).toBeHidden();
+  });
+});

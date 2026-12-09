@@ -1,5 +1,6 @@
 ---
 // Post and workshop page (docs/features/SITE.md#post-page).
+import type { MarkdownHeading } from 'astro';
 import { site } from '../config/site';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -13,11 +14,14 @@ import BaseLayout from './BaseLayout.astro';
 interface Props {
   post: Post;
   minutesRead?: string;
+  headings?: MarkdownHeading[];
   previous?: Post;
   next?: Post;
 }
 
-const { post, minutesRead, previous, next } = Astro.props;
+const { post, minutesRead, headings = [], previous, next } = Astro.props;
+// "On this page" beside the body on wide screens: the post's sections and their subsections.
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const url = new URL(post.data.path, site.url).href;
 const shares = shareLinks(url, post.data.title, post.data.tags);
 const lang = bcp47(post.data.lang);
@@ -49,8 +53,8 @@ const image = existsSync(join(process.cwd(), 'public', card)) ? card : undefined
       : { name: 'Posts', path: '/posts/' },
   }}
 >
-  <article class="mx-auto flex max-w-prose flex-col gap-8 py-14" lang={lang}>
-    <header class="flex flex-col gap-4">
+  <article class="flex flex-col gap-8 py-14" lang={lang}>
+    <header class="flex max-w-[880px] flex-col gap-4">
       <Breadcrumbs
         items={[
           isWorkshop
@@ -75,48 +79,77 @@ const image = existsSync(join(process.cwd(), 'public', card)) ? card : undefined
         <p class="tag">{post.data.tags.map((tag) => `#${tag}`).join(' ')}</p>
       )}
     </header>
-    <div class="prose" data-post-body>
-      <slot />
-    </div>
-    <footer class="flex flex-col gap-6 border-t border-line pt-6">
-      <div class="flex flex-wrap items-center gap-3" role="group" aria-label="Share this post">
-        <span class="font-mono text-label text-ink-2">share:</span>
-        {shares.map((share) => (
-          <a
-            href={share.href}
-            class="btn btn-ghost min-h-9 px-4 text-[13px]"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-share={share.network}
-          >
-            {share.network}
-          </a>
-        ))}
+    <div class="grid gap-12 xl:grid-cols-[minmax(0,var(--container-prose))_minmax(0,1fr)]">
+      <div class="flex min-w-0 flex-col gap-8">
+        <div class="prose" data-post-body>
+          <slot />
+        </div>
+        <footer class="flex flex-col gap-6 border-t border-line pt-6">
+          <div class="flex flex-wrap items-center gap-3" role="group" aria-label="Share this post">
+            <span class="font-mono text-label text-ink-2">share:</span>
+            {shares.map((share) => (
+              <a
+                href={share.href}
+                class="btn btn-ghost min-h-9 px-4 text-[13px]"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-share={share.network}
+              >
+                {share.network}
+              </a>
+            ))}
+          </div>
+          {(previous || next) && (
+            <nav aria-label="More posts" class="grid gap-4 md:grid-cols-2">
+              {previous ? (
+                <a
+                  href={previous.data.path}
+                  class="card flex flex-col gap-1 p-4 no-underline hover:border-line-strong"
+                >
+                  <span class="font-mono text-meta text-muted">← older</span>
+                  <span class="font-semibold text-ink">{previous.data.title}</span>
+                </a>
+              ) : (
+                <span />
+              )}
+              {next && (
+                <a
+                  href={next.data.path}
+                  class="card flex flex-col gap-1 p-4 text-right no-underline hover:border-line-strong"
+                >
+                  <span class="font-mono text-meta text-muted">newer →</span>
+                  <span class="font-semibold text-ink">{next.data.title}</span>
+                </a>
+              )}
+            </nav>
+          )}
+        </footer>
       </div>
-      {(previous || next) && (
-        <nav aria-label="More posts" class="grid gap-4 md:grid-cols-2">
-          {previous ? (
-            <a
-              href={previous.data.path}
-              class="card flex flex-col gap-1 p-4 no-underline hover:border-line-strong"
-            >
-              <span class="font-mono text-meta text-muted">← older</span>
-              <span class="font-semibold text-ink">{previous.data.title}</span>
-            </a>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <a
-              href={next.data.path}
-              class="card flex flex-col gap-1 p-4 text-right no-underline hover:border-line-strong"
-            >
-              <span class="font-mono text-meta text-muted">newer →</span>
-              <span class="font-semibold text-ink">{next.data.title}</span>
-            </a>
-          )}
-        </nav>
+      {toc.length > 1 && (
+        <aside class="hidden xl:block">
+          <nav
+            aria-labelledby="toc-title"
+            class="sticky top-24 flex max-h-[calc(100dvh-8rem)] flex-col gap-3 overflow-y-auto border-l border-line pl-5"
+            data-toc
+          >
+            <h2 id="toc-title" class="label">
+              <span aria-hidden="true">//</span> on this page
+            </h2>
+            <ol class="flex flex-col gap-2 text-[14px] leading-snug">
+              {toc.map((heading) => (
+                <li class:list={[heading.depth === 3 && 'pl-4']}>
+                  <a
+                    href={`#${heading.slug}`}
+                    class="text-ink-2 no-underline hover:text-accent hover:underline"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
       )}
-    </footer>
+    </div>
   </article>
 </BaseLayout>
