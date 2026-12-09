@@ -130,6 +130,53 @@
 }
 
 @layer components {
+  /* Inline text link outside .prose: accent, underlined and semibold so it stands out from the
+     surrounding text (the same look as links in post bodies). */
+  .link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* Header menu item (docs/THEME.md#menu). The current page is a filled accent pill; a page inside
+     a section (a post under posts) gets a tinted pill. Both are bold, so the state never rests on
+     colour alone. */
+  .nav-link {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 6px 12px;
+    text-decoration: none;
+    transition:
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent);
+  }
+
+  .nav-link[aria-current] {
+    border-color: var(--color-accent);
+    color: var(--color-ink);
+    font-weight: 700;
+    background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  .nav-link[aria-current='page'] {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link {
+      transition: none;
+    }
+  }
+
   /* Mono section label: `// posts`. */
   .label {
     font-family: var(--font-mono);
@@ -386,6 +433,7 @@
 
   .prose a {
     color: var(--color-accent);
+    font-weight: 600;
     text-decoration: underline;
   }
 

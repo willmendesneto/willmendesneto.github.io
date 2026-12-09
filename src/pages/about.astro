@@ -2,6 +2,7 @@
 // /about/: the about-me page (docs/features/SITE.md). Same text as the home's about block, with
 // the highlights and links to the rest of the site. A page of its own so agents and search engines
 // find it at the conventional URL.
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { Image } from 'astro:assets';
 import profile from '../assets/profile.png';
 import AboutText from '../components/AboutText.astro';
@@ -17,28 +18,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <div class="grid gap-10 py-14 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
     <div class="flex flex-col gap-4 text-ink-2">
-      <p class="label">
-        <span aria-hidden="true">//</span> about
-      </p>
-      <h1 class="text-display font-bold text-ink">About {about.name}</h1>
+      <Breadcrumbs items={[{ label: 'about' }]} />
+      <h1 class="text-display font-bold text-ink">About Me</h1>
       <p class="font-mono text-[16px] text-ink">{about.roles.join(' · ')}</p>
       <p>{about.intro}</p>
       <AboutText />
       <p>
         Read the{' '}
-        <a class="text-accent underline" href="/posts/">
+        <a class="link" href="/posts/">
           posts
         </a>
         , browse the{' '}
-        <a class="text-accent underline" href="/talks/">
+        <a class="link" href="/talks/">
           talks
         </a>{' '}
         and{' '}
-        <a class="text-accent underline" href="/workshops/">
+        <a class="link" href="/workshops/">
           workshops
         </a>
         , or send a message through the{' '}
-        <a class="text-accent underline" href="/contact/">
+        <a class="link" href="/contact/">
           contact page
         </a>
         .

@@ -27,8 +27,16 @@ Components use the token classes (`bg-surface`, `text-ink-2`), never hex values.
 
 ## Shared patterns
 
-`.label`, `.card`, `.btn`, `.btn-primary`, `.btn-ghost`, `.icon-btn`, `.field`, `.tag`, `.visually-hidden`,
+`.label`, `.link` (inline text link outside `.prose`: accent, underlined, semibold; links in `.prose`
+look the same), `.card`, `.btn`, `.btn-primary`, `.btn-ghost`, `.icon-btn`, `.field`, `.tag`, `.visually-hidden`,
 `.prose` (post body) and the Prism token colours for both themes.
+
+## Menu
+
+`.nav-link` styles the header menu items. The current page (`aria-current="page"`) is a bold pill filled
+with the accent colour and `on-accent` text; a page inside a section (a post under posts,
+`aria-current="true"`) is a bold pill with an accent border and an 18% accent tint. Hover turns other
+items accent. Both themes use their own accent and `on-accent` tokens, so contrast stays AA.
 
 ## Light and dark
 

@@ -7,6 +7,7 @@ import { longDate } from '../lib/format';
 import { bcp47, ogImagePath, ogLocale } from '../lib/og';
 import type { Post } from '../lib/posts';
 import { shareLinks } from '../lib/share';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -50,12 +51,14 @@ const image = existsSync(join(process.cwd(), 'public', card)) ? card : undefined
 >
   <article class="mx-auto flex max-w-prose flex-col gap-8 py-14" lang={lang}>
     <header class="flex flex-col gap-4">
-      <a
-        href={isWorkshop ? '/workshops/' : '/posts/'}
-        class="label no-underline hover:text-accent-hover"
-      >
-        <span aria-hidden="true">//</span> {isWorkshop ? 'workshops' : 'posts'}
-      </a>
+      <Breadcrumbs
+        items={[
+          isWorkshop
+            ? { label: 'workshops', href: '/workshops/' }
+            : { label: 'posts', href: '/posts/' },
+          { label: post.data.title },
+        ]}
+      />
       <h1 class="text-h2 font-bold leading-tight text-ink">{post.data.title}</h1>
       <p class="font-mono text-meta text-muted">
         <time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time>
