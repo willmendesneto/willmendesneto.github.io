@@ -1,11 +1,12 @@
 ---
+import SessionCard from '../components/SessionCard.astro';
 import { talks } from '../content/talks';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
   title="Talks"
-  description="Talks by Wilson Mendes at conferences and meetups, with slides."
+  description="Talks by Wilson Mendes at conferences and meetups, with slides and the events where each was given."
   talks={talks}
 >
   <div class="flex flex-col gap-8 py-14">
@@ -14,20 +15,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <span aria-hidden="true">//</span> talks
       </p>
       <h1 class="text-display font-bold">Talks</h1>
-      <p class="text-ink-2">Slides from keynotes and sessions, newest first.</p>
+      <p class="text-ink-2">
+        Keynotes, sessions and panels, newest first, with the events where each was given.
+      </p>
     </header>
     <ul class="grid gap-4 md:grid-cols-2" data-talks>
       {talks.map((talk) => (
-        <li class="card relative flex flex-col gap-2 p-5 hover:border-line-strong">
-          <h2 class="text-[19px] font-semibold leading-snug text-ink">
-            <a
-              href={talk.slides}
-              class="no-underline after:absolute after:inset-0 hover:text-accent"
-            >
-              {talk.title}
-            </a>
-          </h2>
-          <p class="font-mono text-meta text-muted">slides →</p>
+        <li class="flex">
+          <SessionCard session={talk} />
         </li>
       ))}
     </ul>

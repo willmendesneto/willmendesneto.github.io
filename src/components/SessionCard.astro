@@ -1,0 +1,44 @@
+---
+import type { Session } from '../content/talks';
+
+interface Props {
+  session: Session;
+}
+
+const { session } = Astro.props;
+const [primary] = session.links;
+const isExternal = (url: string) => /^https?:\/\//.test(url);
+---
+
+<article class="card flex h-full w-full flex-col gap-2.5 p-5 hover:border-line-strong" data-session>
+  <h2 class="text-[19px] font-semibold leading-snug text-ink">
+    {primary ? (
+      <a href={primary.url} class="no-underline hover:text-accent">
+        {session.title}
+      </a>
+    ) : (
+      session.title
+    )}
+  </h2>
+  {session.events.length > 0 && (
+    <p class="text-[15px] text-ink-2" data-session-events>
+      {session.events.join(' · ')}
+    </p>
+  )}
+  {session.links.length > 0 && (
+    <ul class="mt-auto flex flex-wrap gap-x-4 gap-y-1 font-mono text-meta text-muted">
+      {session.links.map((link) => (
+        <li>
+          <a
+            href={link.url}
+            class="hover:text-accent"
+            aria-label={`${link.label}: ${session.title}`}
+            {...(isExternal(link.url) ? { rel: 'noopener' } : {})}
+          >
+            {link.label} <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</article>

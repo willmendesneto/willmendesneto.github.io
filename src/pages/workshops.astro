@@ -1,10 +1,7 @@
 ---
-import { getCollection } from 'astro:content';
-import PostCard from '../components/PostCard.astro';
+import SessionCard from '../components/SessionCard.astro';
+import { workshops } from '../content/talks';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { activeByDate } from '../lib/posts';
-
-const workshops = activeByDate(await getCollection('posts'), 'workshop');
 ---
 
 <BaseLayout title="Workshops" description="Workshops by Wilson Mendes across the globe.">
@@ -14,12 +11,12 @@ const workshops = activeByDate(await getCollection('posts'), 'workshop');
         <span aria-hidden="true">//</span> workshops
       </p>
       <h1 class="text-display font-bold">Workshops</h1>
-      <p class="text-ink-2">Here you can find a list of workshops I've done across the globe.</p>
+      <p class="text-ink-2">Hands-on workshops I've run across the globe, newest first.</p>
     </header>
-    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-workshops>
+    <ul class="grid gap-4 md:grid-cols-2" data-workshops>
       {workshops.map((workshop) => (
         <li class="flex">
-          <PostCard post={workshop} headingLevel="h2" />
+          <SessionCard session={workshop} />
         </li>
       ))}
     </ul>

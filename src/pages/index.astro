@@ -9,13 +9,12 @@ import PostCard from '../components/PostCard.astro';
 import Search from '../components/Search.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { about, facts } from '../content/about';
-import { talks } from '../content/talks';
+import { talks, workshops } from '../content/talks';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { activeByDate } from '../lib/posts';
 
 const entries = await getCollection('posts');
 const posts = activeByDate(entries, 'post');
-const workshops = activeByDate(entries, 'workshop');
 const latest = posts.slice(0, 6);
 const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
 ---
@@ -129,9 +128,13 @@ const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
       <ul class="flex flex-col gap-2">
         {talks.slice(0, 3).map((talk) => (
           <li>
-            <a href={talk.slides} class="font-semibold text-ink hover:text-accent">
-              {talk.title}
-            </a>
+            {talk.links[0] ? (
+              <a href={talk.links[0].url} class="font-semibold text-ink hover:text-accent">
+                {talk.title}
+              </a>
+            ) : (
+              <span class="font-semibold text-ink">{talk.title}</span>
+            )}
           </li>
         ))}
       </ul>
@@ -146,14 +149,18 @@ const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
       <ul class="flex flex-col gap-2">
         {workshops.slice(0, 3).map((workshop) => (
           <li>
-            <a href={workshop.data.path} class="font-semibold text-ink hover:text-accent">
-              {workshop.data.title}
-            </a>
+            {workshop.links[0] ? (
+              <a href={workshop.links[0].url} class="font-semibold text-ink hover:text-accent">
+                {workshop.title}
+              </a>
+            ) : (
+              <span class="font-semibold text-ink">{workshop.title}</span>
+            )}
           </li>
         ))}
       </ul>
       <a href="/workshops/" class="mt-auto font-mono text-label text-ink-2 hover:text-accent">
-        all workshops →
+        all {workshops.length} workshops →
       </a>
     </div>
   </section>

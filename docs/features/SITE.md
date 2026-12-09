@@ -17,8 +17,8 @@
 | `/`                           | Home: hero, about me, latest posts with search, talks and workshops, contact CTA | `src/pages/index.astro`                                    |
 | `/posts/`                     | Every active post, newest first, grouped by year, with a filter box              | `src/pages/posts.astro`                                    |
 | `/posts/<slug>/`              | One post (any `frontmatter.path`)                                                | `src/pages/[...path].astro`                                |
-| `/talks/`                     | All talks with slides links                                                      | `src/pages/talks.astro`                                    |
-| `/workshops/`                 | Active `category: workshop` entries, each with its own page                      | `src/pages/workshops.astro`                                |
+| `/talks/`                     | Every talk, newest first: events and links (slides, video, event), no dates      | `src/pages/talks.astro`                                    |
+| `/workshops/`                 | Every workshop, newest first, same card as talks (`SessionCard.astro`)           | `src/pages/workshops.astro`                                |
 | `/about/`                     | About me (same text as the home block, highlights, links)                        | `src/pages/about.astro`                                    |
 | `/contact/`                   | Contact form (Formspree)                                                         | `src/pages/contact.astro`                                  |
 | `/privacy/`                   | What the site stores and sends (keep in step with consent, theme and form code)  | `src/pages/privacy.astro`                                  |
@@ -42,7 +42,7 @@ The home is also the page people land on to find Wilson, so it keeps the full ab
 | Hero            | name, roles, photo (`src/assets/profile.png`), intro, CTAs — `src/content/about.ts`                     |
 | About me        | GDE, MVP, e-book, open source, Code Quick Tips, company, events — `about.ts`; highlight cards — `facts` |
 | Latest posts    | 6 newest active posts (`activeByDate(..., 'post')`), `Search` in dropdown mode                          |
-| Talks/workshops | 3 newest of each, links to the dedicated pages                                                          |
+| Talks/workshops | 3 newest of each from `src/content/talks.ts`, links to the dedicated pages                              |
 | Contact CTA     | link to `/contact/`                                                                                     |
 
 On desktop (mouse, motion allowed) the home also draws the Aurora mouse trail behind the content: `AuroraTrail.astro`, see [THEME.md](../THEME.md#aurora-trail).
@@ -79,11 +79,21 @@ the new path (GitHub Pages cannot send 301s). The old `willmendesneto.github.io`
 
 ## Data flow
 
-| Data             | Source                                         |
-| ---------------- | ---------------------------------------------- |
-| Posts, workshops | `getCollection('posts')` + `src/lib/posts.ts`  |
-| About me, talks  | `src/content/about.ts`, `src/content/talks.ts` |
-| Site settings    | `src/config/site.ts`                           |
+| Data             | Source                                        |
+| ---------------- | --------------------------------------------- |
+| Posts            | `getCollection('posts')` + `src/lib/posts.ts` |
+| About me         | `src/content/about.ts`                        |
+| Talks, workshops | `src/content/talks.ts` (`talks`, `workshops`) |
+| Site settings    | `src/config/site.ts`                          |
+
+### Talks and workshops
+
+`src/content/talks.ts` holds one entry per talk or workshop (`Session`: title, links, events), even
+when it was given at several events. Order is by the last time it was given, newest first; the site
+shows no dates, so the order in the file is the only record of it. To add one: put it at the top. A
+talk given again moves to the top with the new event first in `events`. Links: slides first, then a
+recording, then the event page; an entry with no public link shows its title as plain text. Workshop
+posts (`category: workshop`) keep their own pages; link to them from the workshop's entry.
 
 ## Analytics
 
@@ -98,6 +108,7 @@ GA4 after consent, off while `site.analyticsId` is empty ([SEO-ANALYTICS.md](../
 | Search                     | `tests/unit/search.test.ts`, `tests/e2e/search.spec.ts`   |
 | Contact                    | `tests/unit/contact.test.ts`, `tests/e2e/contact.spec.ts` |
 | Post ordering, share links | `tests/unit/posts.test.ts`, `tests/unit/share.test.ts`    |
+| Talks and workshops data   | `tests/unit/talks.test.ts`                                |
 
 ## Key source files
 
