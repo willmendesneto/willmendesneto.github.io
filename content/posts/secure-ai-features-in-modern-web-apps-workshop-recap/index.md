@@ -11,7 +11,7 @@ lang: en
 tags: ['ai', 'security', 'frontend', 'nodejs', 'angular', 'firebase', 'talks']
 ---
 
-![](./hero.png)
+![](./hero.jpg)
 
 > TL;DR; An AI feature can work perfectly in the demo and still be unsafe in production. In one hour we move the Gemini call to the server, validate what goes in and out of the model, isolate tenants from the session and write the negative tests that keep it that way. Then I map every control to Google Cloud 🎉
 

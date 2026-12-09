@@ -11,7 +11,7 @@ lang: en
 tags: ['ai', 'security', 'frontend', 'angular', 'javascript']
 ---
 
-![](./hero.png)
+![](./hero.jpg)
 
 > TL;DR; Treat every model answer like a comment from an anonymous user: render it as text, never as HTML, and let the browser enforce that with lint rules, Trusted Types and a strict CSP. A valid schema tells you the shape of the answer, not its intent 🎉
 

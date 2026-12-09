@@ -11,7 +11,7 @@ lang: en
 tags: ['ai', 'testing', 'security', 'nodejs', 'tooling']
 ---
 
-![](./hero.png)
+![](./hero.jpg)
 
 > TL;DR; Do not test what the model says. Test what your app does around it: who may call it, which data goes in, what comes out, how long it may take and what lands in the logs. A deterministic mock provider and a blocked network make those tests fast, offline and stable 🎉
 
