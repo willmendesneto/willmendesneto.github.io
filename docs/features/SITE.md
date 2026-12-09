@@ -48,7 +48,7 @@ The home is also the page people land on to find Wilson, so it keeps the full ab
 
 | Section         | Component / data                                                                                        |
 | --------------- | ------------------------------------------------------------------------------------------------------- |
-| Hero            | name, roles, photo (`src/assets/profile.png`), intro, CTAs — `src/content/about.ts`                     |
+| Hero            | name, roles, photo (`src/assets/profile.png`), intro, CTAs, `whoami` card (`terminal`) — `about.ts`     |
 | About me        | GDE, MVP, e-book, open source, Code Quick Tips, company, events — `about.ts`; highlight cards — `facts` |
 | Latest posts    | 6 newest active posts (`activeByDate(..., 'post')`), `Search` in dropdown mode                          |
 | Talks/workshops | 3 newest of each from `src/content/talks.ts`, links to the dedicated pages                              |

@@ -43,6 +43,13 @@ Motion: a pressed item sinks to 94% scale. Moving between pages uses a cross-doc
 (`view-transition-name: nav-current`) slides from the old item to the new one in 380 ms. Browsers without
 view transitions load the next page as before. All of it is off under `prefers-reduced-motion: reduce`.
 
+## Cursor
+
+`.cursor` is a terminal cursor (`_`) after the header logo `<willmendesneto/>` and on the last prompt line
+of the home `whoami` card. It blinks in steps every 1.6 s (`cursor-blink`), and stays on, without
+blinking, under `prefers-reduced-motion: reduce`. The card's lines come from `terminal` in
+`src/content/about.ts`.
+
 ## Light and dark
 
 1. `THEME_BOOT_SNIPPET` (`src/lib/theme.ts`) runs inline in `<head>` before the first paint. It reads `localStorage['wm:theme']`; when it is not `light` or `dark`, it uses `prefers-color-scheme`. It sets `data-theme` on `<html>`.

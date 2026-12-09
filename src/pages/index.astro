@@ -8,7 +8,7 @@ import AuroraTrail from '../components/AuroraTrail.astro';
 import PostCard from '../components/PostCard.astro';
 import Search from '../components/Search.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import { about, facts } from '../content/about';
+import { about, facts, terminal } from '../content/about';
 import { talks, workshops } from '../content/talks';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { activeByDate } from '../lib/posts';
@@ -16,7 +16,6 @@ import { activeByDate } from '../lib/posts';
 const entries = await getCollection('posts');
 const posts = activeByDate(entries, 'post');
 const latest = posts.slice(0, 6);
-const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
 ---
 
 <BaseLayout markdown="/index.md">
@@ -73,11 +72,34 @@ const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
           <span class="size-2.5 rounded-full bg-line"></span>
           <span class="size-2.5 rounded-full bg-line"></span>
         </div>
-        <pre class="whitespace-pre-wrap p-5 font-mono text-[14px] leading-7 text-ink-2"><span class="text-muted">$</span> whoami
-<span class="text-accent">gde</span>      angular, web
-<span class="text-accent">mvp</span>      developer technologies
-<span class="text-accent">oss</span>      ngx-skeleton-loader, feature-toggle-service
-<span class="text-accent">writing</span>  {posts.length} posts since {firstYear}</pre>
+        <div
+          class="flex flex-col gap-1 p-5 font-mono text-[14px] leading-7 text-ink-2"
+          data-terminal
+        >
+          <p>
+            <span class="text-muted">$</span> whoami
+          </p>
+          <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4">
+            {terminal.map((line) => (
+              <>
+                <dt class="text-accent">{line.key}</dt>
+                <dd>
+                  {line.values.map((value, index) => (
+                    <>
+                      <span class="whitespace-nowrap">
+                        {value}
+                        {index < line.values.length - 1 && ','}
+                      </span>{' '}
+                    </>
+                  ))}
+                </dd>
+              </>
+            ))}
+          </dl>
+          <p>
+            <span class="text-muted">$</span> <span class="cursor text-accent">_</span>
+          </p>
+        </div>
       </div>
     </div>
   </section>

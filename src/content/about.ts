@@ -59,3 +59,23 @@ export const facts: readonly { key: string; value: string; href: string }[] = [
   { key: 'oss', value: 'Webpack, PWMetrics, Oh-My-Zsh', href: about.ownProjects.href },
   { key: 'speaking', value: 'JSConf, QCon, NG-Japan, DevFest Australia, DevFest Siberia', href: '/talks/' },
 ];
+
+/** Lines of the `whoami` terminal card in the home hero (decorative, hidden from screen readers). */
+export const terminal: readonly { key: string; values: readonly string[] }[] = [
+  { key: 'gde', values: ['angular', 'web', 'web ai', 'cloud ai'] },
+  { key: 'mvp', values: ['developer technologies'] },
+  {
+    key: 'oss',
+    values: [
+      'angular',
+      'react',
+      'vue',
+      'webpack',
+      'typescript',
+      'ngx-skeleton-loader',
+      'feature-toggle-service',
+      'reactor-feature-toggle',
+      'vue-skeleton-content-loader',
+    ],
+  },
+];
