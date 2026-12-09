@@ -74,7 +74,7 @@ export const terminal: readonly { key: string; values: readonly string[] }[] = [
       'typescript',
       'ngx-skeleton-loader',
       'feature-toggle-service',
-      'reactor-feature-toggle',
+      'react-sweet-wizard',
       'vue-skeleton-content-loader',
     ],
   },
