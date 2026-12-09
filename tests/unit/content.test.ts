@@ -34,10 +34,22 @@ describe('content/posts frontmatter', () => {
     }
   });
 
-  it('keeps every active post at a URL the Gatsby site served', () => {
-    for (const { slug, data } of active) {
-      expect(fixture.paths, slug).toContain(normalizePath(String(data.path)));
-    }
+  // Parity runs from the Gatsby snapshot to the content: every post URL it served still belongs to
+  // an active entry (tests/e2e/urls.spec.ts checks it answers). Posts written after the migration,
+  // scheduled ones included, need no fixture entry.
+  it('keeps every post URL the Gatsby site served on an active entry', () => {
+    // An old URL may live on as a redirect_from of its renamed post.
+    const activePaths = new Set(
+      active.flatMap(({ data }) =>
+        [data.path, ...((data.redirect_from as unknown[] | undefined) ?? [])].map((path) =>
+          normalizePath(String(path)),
+        ),
+      ),
+    );
+    const gatsbyPosts = fixture.paths.filter((path) => /^\/(posts|workshops)\/[^/]+\/$/.test(path));
+
+    expect(gatsbyPosts.length).toBeGreaterThan(50);
+    expect(gatsbyPosts.filter((path) => !activePaths.has(path))).toEqual([]);
   });
 
   it('publishes an active entry even inside _drafts/, as Gatsby did', () => {
