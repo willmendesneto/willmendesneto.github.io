@@ -55,6 +55,16 @@ Facts only, all from the page, `src/content/talks.ts` or `src/config/site.ts`. E
 - `/rss.xml` (`src/pages/rss.xml.ts`): every active entry with its full HTML (absolute URLs) and the footer "This is an article posted to my blog", as on the Gatsby feed. Each item lists its tags as `<category>`; the channel has `<language>en</language>` and an `atom:link rel="self"` (the W3C validator asks for it).
 - `/sitemap.xml` (`src/pages/sitemap.xml.ts`) with lastmod (`updated`, else `date`) for the static pages and every active post, and `/sitemap-index.xml` from `@astrojs/sitemap`, both without the 404 and redirect pages. `public/robots.txt` lists both.
 
+## Bing Webmaster Tools and IndexNow
+
+The site is in Bing Webmaster Tools (imported from Search Console); Bing's index also feeds DuckDuckGo
+and ChatGPT search. After every deploy the `indexnow` job in `.github/workflows/deploy.yml` runs
+`scripts/indexnow.mjs`: it reads the live `/sitemap.xml` and sends the home, `/posts/`, `/rss.xml`
+and every URL with a lastmod in the last 7 days to `api.indexnow.org` (`src/lib/indexnow.ts`). The
+key is `site.indexNowKey`, public by design and served as `public/<key>.txt`; to rotate it, change
+both. A failed ping is a workflow warning, not a failure: the pages are live and the sitemap still
+lists them. `node scripts/indexnow.mjs --dry-run` prints the request without sending it.
+
 ## security.txt
 
 `/.well-known/security.txt` (RFC 9116, `src/lib/security-txt.ts`): contact page, preferred languages,

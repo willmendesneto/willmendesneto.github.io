@@ -19,4 +19,9 @@ describe('site domain', () => {
   it('leaves analytics off until a GA4 id is set', () => {
     expect(site.analyticsId === '' || /^G-[A-Z0-9]+$/.test(site.analyticsId)).toBe(true);
   });
+
+  it('serves the IndexNow key file at the site root with the key as its body', () => {
+    expect(site.indexNowKey).toMatch(/^[0-9a-f]{32}$/);
+    expect(readFileSync(`public/${site.indexNowKey}.txt`, 'utf8')).toBe(site.indexNowKey);
+  });
 });
