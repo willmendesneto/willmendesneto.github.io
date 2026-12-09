@@ -106,7 +106,9 @@ export function homeMarkdown({ siteUrl, posts }: HomeMarkdownInput): string {
     '',
     '## Talks',
     '',
-    ...talks.map((talk) => `- [${talk.title}](${talk.slides})`),
+    ...talks.map((talk) =>
+      talk.links[0] ? `- [${talk.title}](${talk.links[0].url})` : `- ${talk.title}`,
+    ),
     '',
     '## More',
     '',

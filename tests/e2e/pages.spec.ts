@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { talks, workshops } from '../../src/content/talks';
 
 const searchIndex = () =>
   JSON.parse(readFileSync('dist/search-index.json', 'utf8')) as { path: string }[];
@@ -11,26 +12,31 @@ test.describe('dedicated pages', () => {
     const dates = await page
       .locator('[data-search-entry] time')
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('datetime') ?? ''));
-    const workshops = await page.request.get('/workshops/');
-    const workshopCount = (await workshops.text()).match(/data-post-card/g)?.length ?? 0;
+    const posts = searchIndex().filter((entry) => !entry.path.startsWith('/workshops/'));
 
-    expect(dates.length).toBe(searchIndex().length - workshopCount);
+    expect(dates.length).toBe(posts.length);
     expect([...dates].sort().reverse()).toEqual(dates);
     await expect(page.getByRole('heading', { level: 2, name: '2026' })).toBeVisible();
   });
 
-  test('/talks/ lists the nine talks with slides links', async ({ page }) => {
+  test('/talks/ lists every talk, newest first, with events and no dates', async ({ page }) => {
     await page.goto('/talks/');
 
-    await expect(page.locator('[data-talks] li')).toHaveCount(9);
+    await expect(page.locator('[data-talks] > li')).toHaveCount(talks.length);
+    await expect(page.locator('[data-talks] h2').first()).toHaveText(talks[0].title);
     await expect(page.locator('[data-talks] a').first()).toHaveAttribute('href', /^https:\/\//);
+    await expect(page.locator('[data-talks] [data-session-events]').first()).toBeVisible();
+    await expect(page.locator('[data-talks] time')).toHaveCount(0);
   });
 
-  test('/workshops/ links to the workshop pages', async ({ page }) => {
+  test('/workshops/ lists every workshop and links to the workshop pages', async ({ page }) => {
     await page.goto('/workshops/');
 
+    await expect(page.locator('[data-workshops] > li')).toHaveCount(workshops.length);
+    await expect(page.locator('[data-workshops] time')).toHaveCount(0);
+
     await expect(
-      page.locator('[data-workshops] a[href="/workshops/nodebots-workshop/"]'),
+      page.locator('[data-workshops] h2 a[href="/workshops/nodebots-workshop/"]'),
     ).toBeVisible();
   });
 

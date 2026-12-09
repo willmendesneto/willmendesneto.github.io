@@ -84,7 +84,7 @@ test.describe('SEO', () => {
     const list = (await jsonLd(page))['@graph'].find((node) => node['@type'] === 'ItemList') as {
       itemListElement: unknown[];
     };
-    expect(list.itemListElement).toHaveLength(await page.locator('[data-talks] li').count());
+    expect(list.itemListElement).toHaveLength(await page.locator('[data-talks] > li').count());
   });
 
   test('the 404 page is noindex without a canonical', async ({ page }) => {

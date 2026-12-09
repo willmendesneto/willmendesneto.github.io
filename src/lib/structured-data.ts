@@ -36,7 +36,8 @@ export interface PostFacts {
 
 export interface TalkFacts {
   title: string;
-  slides: string;
+  /** Slides first, then a recording or the event page; a talk with none is listed by name. */
+  links: readonly { url: string }[];
 }
 
 export interface StructuredDataInput {
@@ -165,7 +166,7 @@ function talkList(talks: readonly TalkFacts[], url: string, personId: string) {
       item: {
         '@type': 'PresentationDigitalDocument',
         name: talk.title,
-        url: talk.slides,
+        ...(talk.links[0] ? { url: talk.links[0].url } : {}),
         author: { '@id': personId },
       },
     })),

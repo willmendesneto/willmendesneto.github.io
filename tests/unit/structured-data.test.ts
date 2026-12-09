@@ -128,12 +128,15 @@ describe('buildStructuredData', () => {
     expect(types(data)).not.toContain('WebPage');
   });
 
-  it('lists talks as presentations with their slides', () => {
+  it('lists talks as presentations, with a url only when the talk has a link', () => {
     const data = buildStructuredData({
       title: 'Talks',
       description: 'd',
       path: '/talks/',
-      talks: [{ title: 'Talk', slides: 'https://slides.example/t' }],
+      talks: [
+        { title: 'Talk', links: [{ url: 'https://slides.example/t' }] },
+        { title: 'Panel', links: [] },
+      ],
     });
     const list = graph(data).find((node) => node['@type'] === 'ItemList');
 
@@ -145,6 +148,15 @@ describe('buildStructuredData', () => {
           '@type': 'PresentationDigitalDocument',
           name: 'Talk',
           url: 'https://slides.example/t',
+          author: { '@id': `${site.url}/#person` },
+        },
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        item: {
+          '@type': 'PresentationDigitalDocument',
+          name: 'Panel',
           author: { '@id': `${site.url}/#person` },
         },
       },
