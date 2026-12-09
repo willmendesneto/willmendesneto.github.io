@@ -25,8 +25,9 @@ site's look: `public/og.png` for the site, and one card per active post and work
 `public/og/<path>.png` (`/posts/foo/` → `/og/posts/foo.png`, `src/lib/og.ts`) with the title, the date
 and up to three tags. `npm run og -- <folder>` makes one card. The PNGs are committed (about 50 KB
 each, the script fails above 200 KB); the build only reads them. `PostLayout.astro` falls back to
-`/og.png` when a card is missing, and `tests/unit/content.test.ts` fails in that case so a new post
-cannot ship without one.
+`/og.png` when a card is missing. A forgotten card is caught three times: the unit test locally, CI and
+the deploy, which both make it (`--missing`); see
+[CONTENT-PIPELINE.md](CONTENT-PIPELINE.md#social-cards-what-catches-a-forgotten-one).
 
 ## Search Console
 

@@ -58,13 +58,25 @@ stay remote and must be on an origin in the CSP `img-src`.
 2. Add images next to it and reference them relatively.
 3. Run `npm run gists` if the post embeds a gist.
 4. Set `status: active` to publish.
-5. Run `npm run og -- <slug>` to make its social card (`public/og/<path>.png`) and commit it. A unit
-   test fails while an active post has no card; the page falls back to `/og.png`.
+5. Run `npm run og -- <slug>` to make its social card (`public/og/<path>.png`) and commit it.
+   Run it again when the title, date or tags change: the card shows them.
 6. Run `npm run verify`.
 
 To revise a published post, add `updated:` with the date. It shows as "updated <date>" on the page and
 feeds `dateModified`, `article:modified_time` and the sitemap lastmod. Run `npm run og -- <slug>` again
-if the title changed.
+if the title, date or tags changed.
+
+### Social cards: what catches a forgotten one
+
+| Where                         | What happens when an active post has no card                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test` / `npm run verify` | `tests/unit/content.test.ts` fails and prints the exact `npm run og -- <folder>` command to run.                                      |
+| CI on a pull request          | `ci.yml` runs `npm run og -- --missing` before the gates: the run passes, and a warning on the post's `index.md` asks for the commit. |
+| Deploy from `main`            | `deploy.yml` lists missing cards (`--list-missing`), installs Chromium only then, and makes them before `astro build`.                |
+
+So a contributor who forgets still ships a correct page, and the warning says what to commit. A card the
+pipeline made is not stored in the repo: it is made again on every deploy until someone commits it.
+`npm run og -- --list-missing` prints the posts without a card, with no browser.
 
 ## Related documentation
 

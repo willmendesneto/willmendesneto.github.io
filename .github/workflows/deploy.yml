@@ -35,6 +35,18 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # Same safety net as ci.yml: the deployed site never shows a post without its social card.
+      # The browser is installed only when a card is missing, which is rare.
+      - name: Find posts without a social card
+        id: og
+        run: echo "missing=$(node scripts/generate-og.mjs --list-missing | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
+      - name: Make missing social cards
+        if: steps.og.outputs.missing != '0'
+        run: |
+          npx playwright install --with-deps chromium
+          npm run og -- --missing
+
       - run: npm run build
       - name: Write VERSION.txt
         run: git rev-parse --short HEAD > dist/VERSION.txt

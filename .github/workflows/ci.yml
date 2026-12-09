@@ -43,6 +43,11 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium webkit
 
+      # A post merged without its social card still gets one here, and the run shows a warning on the
+      # post's file asking for the commit (docs/CONTENT-PIPELINE.md). Locally the unit test fails instead.
+      - name: Make missing social cards
+        run: npm run og -- --missing
+
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
