@@ -22,8 +22,17 @@ export async function GET(context: APIContext) {
         pubDate: post.data.date,
         description: post.data.description,
         content: absolutize(html, origin) + feedFooter(link, host),
+        categories: post.data.tags,
       };
     }),
   );
-  return rss({ title: site.rssTitle, description: site.description, site: origin, items });
+  return rss({
+    title: site.rssTitle,
+    description: site.description,
+    site: origin,
+    items,
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
+    // The self link and language the W3C feed validator asks for.
+    customData: `<language>en</language><atom:link href="${origin}/rss.xml" rel="self" type="application/rss+xml"/>`,
+  });
 }

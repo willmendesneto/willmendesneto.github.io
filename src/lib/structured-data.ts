@@ -24,8 +24,19 @@ export interface PostFacts {
   description?: string;
   path: string;
   datePublished: string;
+  /** Set when the post was revised (`updated` frontmatter); dateModified falls back to datePublished. */
+  dateModified?: string;
   tags: readonly string[];
   inLanguage: string;
+  /** Social card of the post (path on this site); defaults to the site card. */
+  image?: string;
+  /** Listing page the post belongs to, for the breadcrumb. */
+  section?: { name: string; path: string };
+}
+
+export interface TalkFacts {
+  title: string;
+  slides: string;
 }
 
 export interface StructuredDataInput {
@@ -34,6 +45,10 @@ export interface StructuredDataInput {
   path: string;
   noindex?: boolean;
   post?: PostFacts;
+  /** The about page: a ProfilePage about the person instead of a plain WebPage. */
+  profile?: boolean;
+  /** The talks page: each talk as a PresentationDigitalDocument in an ItemList. */
+  talks?: readonly TalkFacts[];
 }
 
 export function buildStructuredData(input: StructuredDataInput): Record<string, unknown> {
@@ -80,35 +95,81 @@ export function buildStructuredData(input: StructuredDataInput): Record<string, 
   };
   const graph: Record<string, unknown>[] = [person, website, blog];
 
-  if (!input.noindex && input.post) {
+  if (input.noindex) return { '@context': 'https://schema.org', '@graph': graph };
+
+  if (input.post) {
+    graph.push(blogPosting(input.post, url, personId, blog['@id']));
+    graph.push(breadcrumbs(url, input.post));
+  } else {
     graph.push({
-      '@type': 'BlogPosting',
-      '@id': `${url}#post`,
-      headline: input.post.title,
-      description: input.post.description,
-      url,
-      mainEntityOfPage: url,
-      datePublished: input.post.datePublished,
-      inLanguage: input.post.inLanguage,
-      keywords: input.post.tags.join(', ') || undefined,
-      author: { '@id': personId },
-      publisher: { '@id': personId },
-      isPartOf: { '@id': blog['@id'] },
-      image: new URL('/og.png', site.url).href,
-    });
-  } else if (!input.noindex) {
-    graph.push({
-      '@type': 'WebPage',
+      '@type': input.profile ? 'ProfilePage' : 'WebPage',
       '@id': `${url}#webpage`,
       name: input.title,
       description: input.description,
       url,
       isPartOf: { '@id': websiteId },
-      about: { '@id': personId },
+      ...(input.profile ? { mainEntity: { '@id': personId } } : { about: { '@id': personId } }),
     });
   }
+  if (input.talks?.length) graph.push(talkList(input.talks, url, personId));
 
   return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+function blogPosting(post: PostFacts, url: string, personId: string, blogId: string) {
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: post.datePublished,
+    dateModified: post.dateModified ?? post.datePublished,
+    inLanguage: post.inLanguage,
+    keywords: post.tags.join(', ') || undefined,
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+    isPartOf: { '@id': blogId },
+    image: new URL(post.image ?? '/og.png', site.url).href,
+  };
+}
+
+/** Home › Posts (or Workshops) › post title. */
+function breadcrumbs(url: string, post: PostFacts) {
+  const section = post.section ?? { name: 'Posts', path: '/posts/' };
+  const items = [
+    { name: 'Home', item: new URL('/', site.url).href },
+    { name: section.name, item: new URL(section.path, site.url).href },
+    { name: post.title, item: url },
+  ];
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: items.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      ...entry,
+    })),
+  };
+}
+
+function talkList(talks: readonly TalkFacts[], url: string, personId: string) {
+  return {
+    '@type': 'ItemList',
+    '@id': `${url}#talks`,
+    name: 'Talks',
+    itemListElement: talks.map((talk, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'PresentationDigitalDocument',
+        name: talk.title,
+        url: talk.slides,
+        author: { '@id': personId },
+      },
+    })),
+  };
 }
 
 /** JSON for a `<script type="application/ld+json">` block: `<` is escaped so text cannot close it. */

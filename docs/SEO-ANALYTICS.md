@@ -12,9 +12,21 @@ robots, Open Graph and Twitter cards (`/og.png` by default), `article:*` tags on
 and one JSON-LD block. The 404 page is `noindex` with no canonical. The same set as innovacode.io:
 
 - Indexable pages: `robots` `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`.
-- `application-name` and `author` are the site name; `og:locale` is `en_US`.
-- Social image: `og:image:alt` and `twitter:image:alt` (`imageAlt` prop, a description of `/og.png` by
-  default), plus `og:image:width` 1200 and `og:image:height` 630 when the default card is used.
+- `application-name` and `author` are the site name; `og:locale` is `en_US`, `pt_BR` on posts with
+  `lang: pt-br` (`locale` prop).
+- Social image: `og:image:alt` and `twitter:image:alt` (`imageAlt` prop), plus `og:image:width` 1200 and
+  `og:image:height` 630 for the site's own cards.
+- Posts with `updated` frontmatter add `article:modified_time`.
+
+## Social cards
+
+`npm run og` (`scripts/generate-og.mjs`) renders the 1200x630 cards in Playwright's Chromium, in the
+site's look: `public/og.png` for the site, and one card per active post and workshop at
+`public/og/<path>.png` (`/posts/foo/` → `/og/posts/foo.png`, `src/lib/og.ts`) with the title, the date
+and up to three tags. `npm run og -- <folder>` makes one card. The PNGs are committed (about 50 KB
+each, the script fails above 200 KB); the build only reads them. `PostLayout.astro` falls back to
+`/og.png` when a card is missing, and `tests/unit/content.test.ts` fails in that case so a new post
+cannot ship without one.
 
 ## Search Console
 
@@ -25,14 +37,31 @@ JSON-LD with the Rich Results Test after a deploy.
 
 ## Structured data
 
-`src/lib/structured-data.ts` builds one `@graph`: `Person`, `WebSite`, `Blog`, plus a `BlogPosting` on
-post pages or a `WebPage` elsewhere. Facts only, all from the page or `src/config/site.ts`. Every URL is
-absolute on `site.url`.
+`src/lib/structured-data.ts` builds one `@graph`: `Person`, `WebSite`, `Blog`, then per page:
+
+| Page        | Nodes                                                                                                                                                |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Post        | `BlogPosting` (`dateModified` = `updated` or the publication date, `image` = the post card) and a `BreadcrumbList` Home › Posts or Workshops › title |
+| `/about/`   | `ProfilePage` with `mainEntity` the person (Google's profile page result)                                                                            |
+| `/talks/`   | `WebPage` and an `ItemList` of `PresentationDigitalDocument`, one per talk with its slides URL                                                       |
+| Other pages | `WebPage` about the person                                                                                                                           |
+| 404         | none beyond the three site nodes                                                                                                                     |
+
+Facts only, all from the page, `src/content/talks.ts` or `src/config/site.ts`. Every URL is absolute on
+`site.url`.
 
 ## Feed and sitemap
 
-- `/rss.xml` (`src/pages/rss.xml.ts`): every active entry with its full HTML (absolute URLs) and the footer "This is an article posted to my blog", as on the Gatsby feed.
-- `/sitemap.xml` (`src/pages/sitemap.xml.ts`) with lastmod for the static pages and every active post, and `/sitemap-index.xml` from `@astrojs/sitemap`, both without the 404 and redirect pages. `public/robots.txt` lists both.
+- `/rss.xml` (`src/pages/rss.xml.ts`): every active entry with its full HTML (absolute URLs) and the footer "This is an article posted to my blog", as on the Gatsby feed. Each item lists its tags as `<category>`; the channel has `<language>en</language>` and an `atom:link rel="self"` (the W3C validator asks for it).
+- `/sitemap.xml` (`src/pages/sitemap.xml.ts`) with lastmod (`updated`, else `date`) for the static pages and every active post, and `/sitemap-index.xml` from `@astrojs/sitemap`, both without the 404 and redirect pages. `public/robots.txt` lists both.
+
+## security.txt
+
+`/.well-known/security.txt` (RFC 9116, `src/lib/security-txt.ts`): contact page, preferred languages,
+canonical URL and GitHub's private vulnerability reporting as the policy. `Expires` is one year after
+the build, so every deploy renews it; deploy at least once a year. The deploy workflow uploads the
+artifact with `include-hidden-files: true`, because `actions/upload-pages-artifact` drops dot folders
+by default.
 
 ## Agents
 

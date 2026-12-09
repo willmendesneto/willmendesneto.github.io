@@ -24,7 +24,7 @@ export const GET: APIRoute = async () => {
       ...STATIC_PAGES.map((path) => ({ loc: new URL(path, site.url).href, lastmod: latest })),
       ...entries.map((post) => ({
         loc: new URL(post.data.path, site.url).href,
-        lastmod: post.data.date,
+        lastmod: post.data.updated ?? post.data.date,
       })),
     ]),
     { headers: { 'content-type': 'application/xml; charset=utf-8' } },

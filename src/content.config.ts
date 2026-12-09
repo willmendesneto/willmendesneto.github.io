@@ -13,6 +13,8 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     date: z.coerce.date(),
+    /** Set when a published post is revised: dateModified, article:modified_time, sitemap lastmod. */
+    updated: z.coerce.date().optional(),
     path: z.string().transform(normalizePath),
     status: z.enum(['active', 'draft']).default('draft'),
     category: z.enum(['post', 'workshop']).default('post'),

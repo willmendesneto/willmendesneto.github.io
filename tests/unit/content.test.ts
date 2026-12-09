@@ -1,8 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import fixture from '../fixtures/urls.json';
+import { ogImagePath } from '../../src/lib/og';
 import { normalizePath } from '../../src/lib/paths';
 
 const root = 'content/posts';
@@ -47,5 +48,19 @@ describe('content/posts frontmatter', () => {
     const paths = active.map(({ data }) => normalizePath(String(data.path)));
 
     expect(new Set(paths).size).toBe(paths.length);
+  });
+
+  it('has a social card in public/og/ for every active entry (npm run og)', () => {
+    for (const { slug, data } of active) {
+      expect(existsSync(join('public', ogImagePath(String(data.path)))), slug).toBe(true);
+    }
+  });
+
+  it('dates a revision after the publication when `updated` is set', () => {
+    for (const { slug, data } of entries.filter((entry) => entry.data.updated)) {
+      expect(new Date(String(data.updated)).getTime(), slug).toBeGreaterThan(
+        new Date(String(data.date)).getTime(),
+      );
+    }
   });
 });
