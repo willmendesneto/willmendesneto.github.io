@@ -45,7 +45,7 @@ view transitions load the next page as before. All of it is off under `prefers-r
 
 ## Cursor
 
-`.cursor` is a terminal cursor (`_`) after the header logo `<willmendesneto/>` and after the `whoami` command
+`.cursor` is a bold 24 px (`--text-cursor`) terminal cursor (`_`) after the header logo `<willmendesneto/>` and after the `whoami` command
 of the home terminal card. It blinks in steps every 1.6 s (`cursor-blink`), and stays on, without
 blinking, under `prefers-reduced-motion: reduce`. The card's lines come from `terminal` in
 `src/content/about.ts`.

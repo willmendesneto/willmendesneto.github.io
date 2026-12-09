@@ -78,6 +78,11 @@ test.describe('terminal cursor', () => {
       .locator('header a .cursor')
       .evaluate((node) => getComputedStyle(node).animationDuration);
     expect(parseFloat(duration)).toBeGreaterThanOrEqual(1.2);
+    const type = await page.locator('header a .cursor').evaluate((node) => {
+      const css = getComputedStyle(node);
+      return { size: css.fontSize, weight: Number(css.fontWeight) };
+    });
+    expect(type).toEqual({ size: '24px', weight: 700 });
   });
 
   test('the cursor stays still when the reader asks for less motion', async ({ page }) => {

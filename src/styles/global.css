@@ -43,6 +43,7 @@
   --text-body--line-height: 1.6;
   --text-label: 14px;
   --text-meta: 13px;
+  --text-cursor: 24px;
 
   --container-page: 1120px;
   --container-prose: 720px;
@@ -335,6 +336,9 @@
      Steps, not a fade, like a real terminal; it stays on when the reader asks for less motion. */
   .cursor {
     display: inline-block;
+    font-size: var(--text-cursor);
+    font-weight: 700;
+    line-height: 1;
   }
 
   @media (prefers-reduced-motion: no-preference) {
