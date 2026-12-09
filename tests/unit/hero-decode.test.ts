@@ -40,12 +40,22 @@ describe('decodeFrame', () => {
 });
 
 describe('shouldDecode', () => {
+  const base = { reducedMotion: false, alreadyPlayed: false, isReload: false };
+
   it('plays on the first visit with motion allowed', () => {
-    expect(shouldDecode({ reducedMotion: false, alreadyPlayed: false })).toBe(true);
+    expect(shouldDecode(base)).toBe(true);
   });
 
-  it('skips with reduced motion or once it has played this visit', () => {
-    expect(shouldDecode({ reducedMotion: true, alreadyPlayed: false })).toBe(false);
-    expect(shouldDecode({ reducedMotion: false, alreadyPlayed: true })).toBe(false);
+  it('plays again on a reload', () => {
+    expect(shouldDecode({ ...base, alreadyPlayed: true, isReload: true })).toBe(true);
+  });
+
+  it('skips a return to the home that is not a reload', () => {
+    expect(shouldDecode({ ...base, alreadyPlayed: true })).toBe(false);
+  });
+
+  it('never plays with reduced motion, even on a reload', () => {
+    expect(shouldDecode({ ...base, reducedMotion: true })).toBe(false);
+    expect(shouldDecode({ ...base, reducedMotion: true, isReload: true })).toBe(false);
   });
 });

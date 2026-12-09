@@ -15,16 +15,28 @@ test.describe('hero name decode', () => {
     await expect(heading).toHaveText('Wilson Mendes');
   });
 
-  test('plays once per visit', async ({ page }) => {
+  test('plays again on every reload', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
-    await expect(page.locator('[data-decode]')).toHaveAttribute('data-decode-state', 'done', {
-      timeout: 3_000,
-    });
+    const decode = page.locator('[data-decode]');
+    await expect(decode).toHaveAttribute('data-decode-state', 'done', { timeout: 3_000 });
 
     await page.reload();
 
-    await expect(page.locator('[data-decode]')).toHaveAttribute('data-decode-state', 'done');
+    await expect(decode).toHaveAttribute('data-decode-state', 'playing');
+    await expect(decode).toHaveAttribute('data-decode-state', 'done', { timeout: 3_000 });
+  });
+
+  test('does not replay when coming back to the home from another page', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const decode = page.locator('[data-decode]');
+    await expect(decode).toHaveAttribute('data-decode-state', 'done', { timeout: 3_000 });
+
+    await page.goto('/talks/');
+    await page.goto('/');
+
+    await expect(decode).toHaveAttribute('data-decode-state', 'done');
     expect(await page.evaluate(() => sessionStorage.getItem('wm:hero-decoded'))).toBe('1');
   });
 

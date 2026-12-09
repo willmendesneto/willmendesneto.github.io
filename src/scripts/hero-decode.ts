@@ -14,6 +14,11 @@ function played(): boolean {
   }
 }
 
+function isReload(): boolean {
+  const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  return entry?.type === 'reload';
+}
+
 function markPlayed(): void {
   try {
     sessionStorage.setItem(DECODE_SESSION_KEY, '1');
@@ -35,7 +40,7 @@ export function startHeroDecode(): void {
   if (!root || !resolved || !pending || !target) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!shouldDecode({ reducedMotion, alreadyPlayed: played() })) {
+  if (!shouldDecode({ reducedMotion, alreadyPlayed: played(), isReload: isReload() })) {
     root.dataset.decodeState = 'done';
     return;
   }
