@@ -150,9 +150,6 @@
     border-radius: 999px;
     padding: 6px 12px;
     text-decoration: none;
-    transition:
-      color 150ms ease,
-      background-color 150ms ease;
   }
 
   .nav-link:hover {
@@ -171,9 +168,27 @@
     background-color: var(--color-accent);
   }
 
+  /* Press feedback: the pill sinks a little under the pointer before the next page loads. */
+  .nav-link:active {
+    transform: scale(0.94);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link {
+      transition:
+        color 150ms ease,
+        background-color 150ms ease,
+        transform 120ms ease;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .nav-link {
       transition: none;
+    }
+
+    .nav-link:active {
+      transform: none;
     }
   }
 
@@ -611,5 +626,34 @@
   :root[data-theme='light'] .token.function,
   :root[data-theme='light'] .token.class-name {
     color: #2b4fb3;
+  }
+}
+
+/* Page change (docs/THEME.md#menu): a cross-document view transition. Pages crossfade, and the
+   current menu pill is one shared element, so it slides from the old item to the new one. No script:
+   browsers without view transitions just load the next page. Off when the reader asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .nav-link[aria-current] {
+    view-transition-name: nav-current;
+  }
+
+  ::view-transition-group(nav-current) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  ::view-transition-old(nav-current),
+  ::view-transition-new(nav-current) {
+    height: 100%;
+    animation-duration: 380ms;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
   }
 }

@@ -38,6 +38,11 @@ with the accent colour and `on-accent` text; a page inside a section (a post und
 `aria-current="true"`) is a bold pill with an accent border and an 18% accent tint. Hover turns other
 items accent. Both themes use their own accent and `on-accent` tokens, so contrast stays AA.
 
+Motion: a pressed item sinks to 94% scale. Moving between pages uses a cross-document view transition
+(`@view-transition { navigation: auto; }`, CSS only): the page crossfades in 220 ms and the current pill
+(`view-transition-name: nav-current`) slides from the old item to the new one in 380 ms. Browsers without
+view transitions load the next page as before. All of it is off under `prefers-reduced-motion: reduce`.
+
 ## Light and dark
 
 1. `THEME_BOOT_SNIPPET` (`src/lib/theme.ts`) runs inline in `<head>` before the first paint. It reads `localStorage['wm:theme']`; when it is not `light` or `dark`, it uses `prefers-color-scheme`. It sets `data-theme` on `<html>`.

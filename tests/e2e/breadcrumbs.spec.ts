@@ -106,4 +106,23 @@ test.describe('header menu', () => {
     expect(section.weight).toBeGreaterThanOrEqual(700);
     expect(section.background).not.toBe(own.background);
   });
+
+  test('the current pill is a shared element for the page change', async ({ page }) => {
+    await page.goto('/talks/');
+
+    const name = await menuLink(page, 'talks').evaluate((node) =>
+      getComputedStyle(node).getPropertyValue('view-transition-name'),
+    );
+    expect(name).toBe('nav-current');
+  });
+
+  test('no page change animation when the reader asks for less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/talks/');
+
+    const name = await menuLink(page, 'talks').evaluate((node) =>
+      getComputedStyle(node).getPropertyValue('view-transition-name'),
+    );
+    expect(name).not.toBe('nav-current');
+  });
 });
