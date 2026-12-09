@@ -70,13 +70,16 @@ left to right into "Wilson Mendes" in 1.1 s, like a build finishing (option B of
 picked 2026-12-09). The real name is always the heading's text, so readers, search engines and
 visitors without JavaScript get it from the first frame. While `data-decode-state="playing"`, the
 text turns transparent but keeps its box (no layout shift) and an `aria-hidden` overlay draws the
-resolved part in ink and the pending glyphs in the accent. It plays once per visit
-(`sessionStorage['wm:hero-decoded']`) and never with `prefers-reduced-motion: reduce`.
+resolved part in ink and the pending glyphs in the accent. It plays on the first visit of
+a tab (`sessionStorage['wm:hero-decoded']`) and again on every reload (performance navigation type
+`reload`). Coming back to the home from another page, or through back and forward, does not replay
+it, so it never stands between a reader and the content mid-visit. It never plays with
+`prefers-reduced-motion: reduce`.
 
 | Part                                                 | File                         |
 | ---------------------------------------------------- | ---------------------------- |
 | Pure logic (frame at a given progress, when to play) | `src/lib/hero-decode.ts`     |
-| Timer, session flag, DOM updates                     | `src/scripts/hero-decode.ts` |
+| Timer, session flag, reload check, DOM updates       | `src/scripts/hero-decode.ts` |
 | Markup (`data-decode`, overlay spans)                | `src/pages/index.astro`      |
 | `.decode`, `.decode-glyphs` and the playing state    | `src/styles/global.css`      |
 
@@ -86,7 +89,7 @@ resolved part in ink and the pending glyphs in the accent. It plays once per vis
 blocked storage, size under 600 bytes). `tests/e2e/theme.spec.ts` checks no flash, persistence across
 reloads, the crossfade (class, 0.45 s transition, class removed afterwards), the instant switch with
 reduced motion and axe in both themes. `tests/unit/hero-decode.test.ts` and
-`tests/e2e/hero-decode.spec.ts` cover the decode (frames, accessible name, once per visit, reduced
+`tests/e2e/hero-decode.spec.ts` cover the decode (frames, accessible name, replay on reload only, reduced
 motion, no layout shift).
 
 ## Related documentation

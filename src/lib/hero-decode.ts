@@ -5,7 +5,7 @@
 export const DECODE_MS = 1100;
 export const DECODE_FRAME_MS = 45;
 export const DECODE_GLYPHS = '<>/{}[]=+*#01$%&;:';
-/** sessionStorage key: the decode plays once per visit, like the innovacode.io intro. */
+/** sessionStorage key: the decode plays on the first visit of a tab, like the innovacode.io intro. */
 export const DECODE_SESSION_KEY = 'wm:hero-decoded';
 
 export interface DecodeFrame {
@@ -33,9 +33,14 @@ export function decodeFrame(target: string, progress: number, random: () => numb
 export interface DecodeContext {
   reducedMotion: boolean;
   alreadyPlayed: boolean;
+  /** The page was opened with the browser's reload (performance navigation type `reload`). */
+  isReload: boolean;
 }
 
-/** Plays only once per visit and never with reduced motion. */
-export function shouldDecode({ reducedMotion, alreadyPlayed }: DecodeContext): boolean {
-  return !reducedMotion && !alreadyPlayed;
+/**
+ * Plays on the first visit of a tab and on every reload, never with reduced motion. Coming back to
+ * the home from a post, or through back and forward, does not replay it.
+ */
+export function shouldDecode({ reducedMotion, alreadyPlayed, isReload }: DecodeContext): boolean {
+  return !reducedMotion && (isReload || !alreadyPlayed);
 }
