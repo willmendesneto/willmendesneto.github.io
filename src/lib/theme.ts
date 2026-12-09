@@ -6,6 +6,12 @@
  */
 export type Theme = 'light' | 'dark';
 
+/** Length of the crossfade when the visitor clicks the toggle; matches `.theme-fading` in global.css. */
+export const THEME_FADE_MS = 450;
+
+/** Class on <html> while the colours crossfade (docs/THEME.md). */
+export const THEME_FADE_CLASS = 'theme-fading';
+
 /** localStorage key holding the visitor's explicit choice. */
 export const THEME_KEY = 'wm:theme';
 

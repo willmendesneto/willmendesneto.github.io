@@ -41,6 +41,38 @@ test.describe('light and dark theme', () => {
     await expect(page.getByRole('button', { name: 'Switch to dark theme' })).toBeVisible();
   });
 
+  test('crossfades the colours for 450 ms when the toggle is clicked', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const html = page.locator('html');
+
+    await page.getByRole('button', { name: 'Switch to light theme' }).click();
+
+    await expect(html).toHaveClass(/theme-fading/);
+    expect(
+      await page.evaluate(() => getComputedStyle(document.body).transitionDuration.split(', ')[0]),
+    ).toBe('0.45s');
+    await expect(html).toHaveAttribute('data-theme', 'light');
+    // The class goes away after the fade, so hover transitions keep their own timing.
+    await expect(html).not.toHaveClass(/theme-fading/, { timeout: 2_000 });
+    await expect
+      .poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor))
+      .toBe('rgb(246, 248, 249)');
+  });
+
+  test('switches instantly with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    await page.getByRole('button', { name: 'Switch to light theme' }).click();
+
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).not.toHaveClass(/theme-fading/);
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
+      'rgb(246, 248, 249)',
+    );
+  });
+
   test('hides the toggle without JavaScript and still follows the system theme', async ({
     browser,
   }) => {

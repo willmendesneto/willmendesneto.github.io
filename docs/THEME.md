@@ -35,6 +35,7 @@ Components use the token classes (`bg-surface`, `text-ink-2`), never hex values.
 1. `THEME_BOOT_SNIPPET` (`src/lib/theme.ts`) runs inline in `<head>` before the first paint. It reads `localStorage['wm:theme']`; when it is not `light` or `dark`, it uses `prefers-color-scheme`. It sets `data-theme` on `<html>`.
 2. The CSP allows that one inline script by its SHA-256 hash (`src/lib/csp.ts`). Change the snippet and the hash follows at build time.
 3. The toggle renders with `visibility: hidden` (its space kept, so no layout shift) and `src/scripts/theme-toggle.ts` shows it, flips the theme, saves the choice, updates its `aria-label` ("Switch to light theme"), and follows system changes while no choice is saved.
+4. A click crossfades the change: `theme-toggle.ts` puts `.theme-fading` on `<html>` for `THEME_FADE_MS` (450 ms, `src/lib/theme.ts`) plus a 50 ms margin. While it is there, `global.css` transitions background, text, border, fill, stroke and shadow colours on every element, and the toggle's new icon turns in (rotate and scale). The class then goes away, so hover transitions keep their own timing. With `prefers-reduced-motion: reduce` the theme flips instantly and no class is set. A change of the system setting, or the first paint, never fades. Picked from three options (circle reveal, crossfade, scanline) on 2026-12-09: the crossfade works in every browser with CSS alone.
 
 ## Aurora trail
 
@@ -62,11 +63,31 @@ new trail starts, so switching the theme applies to the next mouse move.
 | Canvas element, mounted in `src/pages/index.astro`                | `src/components/AuroraTrail.astro`     |
 | Colours, alpha, composite and blend per theme                     | `--trail-*` in `src/styles/global.css` |
 
+## Hero decode
+
+On the home page the name in the `<h1>` decodes: random code glyphs (`<>/{}[]=+*#01$%&;:`) resolve
+left to right into "Wilson Mendes" in 1.1 s, like a build finishing (option B of the animation canvas,
+picked 2026-12-09). The real name is always the heading's text, so readers, search engines and
+visitors without JavaScript get it from the first frame. While `data-decode-state="playing"`, the
+text turns transparent but keeps its box (no layout shift) and an `aria-hidden` overlay draws the
+resolved part in ink and the pending glyphs in the accent. It plays once per visit
+(`sessionStorage['wm:hero-decoded']`) and never with `prefers-reduced-motion: reduce`.
+
+| Part                                                 | File                         |
+| ---------------------------------------------------- | ---------------------------- |
+| Pure logic (frame at a given progress, when to play) | `src/lib/hero-decode.ts`     |
+| Timer, session flag, DOM updates                     | `src/scripts/hero-decode.ts` |
+| Markup (`data-decode`, overlay spans)                | `src/pages/index.astro`      |
+| `.decode`, `.decode-glyphs` and the playing state    | `src/styles/global.css`      |
+
 ## Testing
 
 `tests/unit/theme.test.ts` runs the snippet in a VM (stored choice, system fallback, invalid value,
 blocked storage, size under 600 bytes). `tests/e2e/theme.spec.ts` checks no flash, persistence across
-reloads and axe in both themes.
+reloads, the crossfade (class, 0.45 s transition, class removed afterwards), the instant switch with
+reduced motion and axe in both themes. `tests/unit/hero-decode.test.ts` and
+`tests/e2e/hero-decode.spec.ts` cover the decode (frames, accessible name, once per visit, reduced
+motion, no layout shift).
 
 ## Related documentation
 
