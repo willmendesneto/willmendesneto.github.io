@@ -65,11 +65,14 @@ test.describe('terminal cursor', () => {
       .first()
       .evaluate((node) => getComputedStyle(node).animationName);
 
-  test('the logo and the hero terminal end with a slow blinking cursor', async ({ page }) => {
+  test('the logo and the whoami command show a slow blinking cursor', async ({ page }) => {
     await page.goto('/');
 
     await expect(page.locator('header a .cursor')).toHaveText('_');
-    await expect(page.locator('[data-terminal] .cursor')).toHaveText('_');
+    await expect(
+      page.locator('[data-terminal] p', { hasText: 'whoami' }).locator('.cursor'),
+    ).toHaveText('_');
+    await expect(page.locator('[data-terminal] .cursor')).toHaveCount(1);
     expect(await animation(page, 'header a .cursor')).toBe('cursor-blink');
     const duration = await page
       .locator('header a .cursor')
