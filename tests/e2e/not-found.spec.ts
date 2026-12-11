@@ -43,8 +43,10 @@ test.describe('404 tank, "Lost in /dev/null"', () => {
   test('the Shake button makes waves and says so', async ({ page }) => {
     await page.goto(MISSING);
     const tank = page.locator('[data-dev-null]');
+    // The status line changes only on a push, so it proves the click made the waves, without
+    // waiting for the welcome wave to settle (slow on CI WebKit).
     await expect(tank).toHaveAttribute('data-active', 'true');
-    await expect(tank).toHaveAttribute('data-state', 'still', { timeout: 15_000 });
+    await expect(tank.getByRole('status')).not.toHaveText('Making waves in /dev/null.');
 
     await page.getByRole('button', { name: 'Shake' }).click();
 
@@ -56,7 +58,8 @@ test.describe('404 tank, "Lost in /dev/null"', () => {
     test.skip((page.viewportSize()?.width ?? 0) < 768, 'mouse drag on desktop');
     await page.goto(MISSING);
     const tank = page.locator('[data-dev-null]');
-    await expect(tank).toHaveAttribute('data-state', 'still', { timeout: 15_000 });
+    await expect(tank).toHaveAttribute('data-active', 'true');
+    await expect(tank.getByRole('status')).not.toHaveText('Making waves in /dev/null.');
     const box = await page.getByTestId('dev-null').boundingBox();
     expect(box).not.toBeNull();
     const y = box!.y + box!.height - 60;
@@ -66,6 +69,7 @@ test.describe('404 tank, "Lost in /dev/null"', () => {
     for (let i = 1; i <= 10; i += 1) await page.mouse.move(box!.x + 200 + i * 40, y);
     await page.mouse.up();
 
+    await expect(tank.getByRole('status')).toHaveText('Making waves in /dev/null.');
     await expect(tank).toHaveAttribute('data-state', 'moving');
   });
 
@@ -73,7 +77,8 @@ test.describe('404 tank, "Lost in /dev/null"', () => {
     test.skip(browserName === 'webkit', 'desktop Safari has no DeviceMotionEvent constructor');
     await page.goto(MISSING);
     const tank = page.locator('[data-dev-null]');
-    await expect(tank).toHaveAttribute('data-state', 'still', { timeout: 15_000 });
+    await expect(tank).toHaveAttribute('data-active', 'true');
+    await expect(tank.getByRole('status')).not.toHaveText('Making waves in /dev/null.');
 
     // A real phone sends motion events continuously; under a loaded CI runner one may land early.
     await expect(async () => {
