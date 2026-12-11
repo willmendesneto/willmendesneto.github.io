@@ -9,6 +9,7 @@ import {
   sloshTank,
   stepDigit,
   stepTank,
+  waterTop,
   windowShake,
   type Digit,
   type Ice,
@@ -53,8 +54,8 @@ function readColours(root: HTMLElement): Colours {
 }
 
 /**
- * The 404 tank, "Lost in /dev/null" (docs/THEME.md, "404 tank"). Glyph water fills the bottom of
- * the card and the 4·0·4 digits float on it. Dragging the browser window (its screenX/screenY,
+ * The 404 tank, "Lost in /dev/null" (docs/THEME.md, "404 tank"). Glyph water fills the tank block
+ * (above the copy on phones, under it on larger screens) and the 4·0·4 digits float on it. Dragging the browser window (its screenX/screenY,
  * polled each frame), dragging across the water, or the Shake button sloshes it. With reduced
  * motion it draws one still frame and shows no controls. The page's text and links never depend
  * on it: the canvas is aria-hidden.
@@ -63,8 +64,9 @@ export function startDevNull(): void {
   const root = document.querySelector<HTMLElement>('[data-dev-null]');
   const canvas = root?.querySelector<HTMLCanvasElement>('[data-dev-null-canvas]');
   const copy = root?.querySelector<HTMLElement>('[data-dev-null-copy]');
+  const box = root?.querySelector<HTMLElement>('[data-dev-null-tank]');
   const ctx = canvas?.getContext('2d');
-  if (!root || !canvas || !copy || !ctx) return;
+  if (!root || !canvas || !copy || !box || !ctx) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const status = root.querySelector<HTMLElement>('[data-dev-null-status]');
@@ -93,17 +95,17 @@ export function startDevNull(): void {
 
   const layout = (): void => {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    width = root.clientWidth;
-    height = root.clientHeight;
+    width = box.clientWidth;
+    height = box.clientHeight;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cell = width < 520 ? 12 : 14;
     fontSize = Math.min(120, Math.max(64, width * 0.13));
-    const copyBottom = copy.offsetTop + copy.offsetHeight;
-    const rest = copyBottom + (height - copyBottom) * 0.38;
+    const top = waterTop(box.getBoundingClientRect(), copy.getBoundingClientRect());
+    const rest = top + (height - top) * 0.38;
     tank = createTank(Math.ceil(width / cell) + 1);
-    limits = { min: -(height - rest) * 0.7, max: (rest - copyBottom) * 0.8 };
+    limits = { min: -(height - rest) * 0.7, max: (rest - top) * 0.8 };
     world = { cell, rest, minX: fontSize * 0.4, maxX: width - fontSize * 0.4 };
     digits = glyphs.map((_, i) => createDigit(width * (0.3 + i * 0.2), rest));
   };
@@ -208,7 +210,7 @@ export function startDevNull(): void {
     if (!ice.frozen) {
       stepTank(tank, frames, limits);
       for (const digit of digits) stepDigit(digit, tank, world, frames);
-      separateDigits(digits, fontSize * 0.75);
+      separateDigits(digits, fontSize * 0.9);
     }
     particles = particles.filter((drop) => (drop.life -= frames / 60) > 0);
     for (const drop of particles) {
@@ -314,11 +316,11 @@ export function startDevNull(): void {
     });
   // Also with reduced motion: the still frame follows the card's size and the theme.
   new ResizeObserver(() => {
-    if (root.clientWidth === width && root.clientHeight === height) return;
+    if (box.clientWidth === width && box.clientHeight === height) return;
     layout();
     if (reducedMotion) for (let i = 0; i < 90; i += 1) step(1);
     draw();
-  }).observe(root);
+  }).observe(box);
   new MutationObserver(() => {
     colours = readColours(root);
     draw();

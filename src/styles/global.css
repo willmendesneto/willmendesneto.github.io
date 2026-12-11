@@ -435,13 +435,48 @@
   mix-blend-mode: var(--trail-blend);
 }
 
-/* 404 tank, "Lost in /dev/null" (docs/THEME.md): the bottom padding is the water's room, so the
-   card has its final size before the script runs (no layout shift). The canvas sits under the copy;
-   the controls stay hidden until the script starts, and never show with reduced motion. */
+/* 404 tank, "Lost in /dev/null" (docs/THEME.md): the card has its final size before the script runs
+   (no layout shift); the controls stay hidden until the script starts, and never show with reduced
+   motion. The tank comes after the copy in the DOM, so the heading is read first. Phones show the
+   tank first, above the copy, so the toy is in view on arrival; from 768px the tank fills the card
+   behind the copy and the bottom padding is the water's room. */
 .dev-null {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  padding-bottom: clamp(260px, 40vh, 360px);
+}
+
+.dev-null-bar {
+  order: 0;
+}
+
+.dev-null-tank {
+  position: relative;
+  order: 1;
+  height: clamp(300px, 46vh, 380px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.dev-null-copy {
+  position: relative;
+  z-index: 1;
+  order: 2;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .dev-null {
+    display: block;
+    padding-bottom: clamp(260px, 40vh, 360px);
+  }
+
+  .dev-null-tank {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    border-bottom: 0;
+  }
 }
 
 .dev-null-canvas {
@@ -450,12 +485,6 @@
   width: 100%;
   height: 100%;
   touch-action: pan-y;
-}
-
-.dev-null-copy {
-  position: relative;
-  z-index: 1;
-  pointer-events: none;
 }
 
 .dev-null-copy a {

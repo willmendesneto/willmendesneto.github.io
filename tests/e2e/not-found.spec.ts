@@ -24,6 +24,37 @@ test.describe('404 tank, "Lost in /dev/null"', () => {
     await expect(page.getByTestId('dev-null')).toHaveAttribute('aria-hidden', 'true');
   });
 
+  test('on a phone the tank and its controls come first, above the text', async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) >= 768, 'phones only');
+    await page.goto(MISSING);
+    await expect(page.locator('[data-dev-null]')).toHaveAttribute('data-active', 'true');
+
+    const tank = await page.getByTestId('dev-null').boundingBox();
+    const heading = await page.getByRole('heading', { level: 1 }).boundingBox();
+    const shake = await page.getByRole('button', { name: 'Shake' }).boundingBox();
+
+    expect(tank!.y + tank!.height).toBeLessThanOrEqual(heading!.y);
+    expect(shake!.y + shake!.height).toBeLessThanOrEqual(heading!.y);
+    expect(shake!.y + shake!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  });
+
+  for (const width of [820, 1440]) {
+    test(`on a ${width}px screen the text stays on top, over the tank`, async ({ page }) => {
+      test.skip((page.viewportSize()?.width ?? 0) < 768, 'tablet and desktop');
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto(MISSING);
+      await expect(page.locator('[data-dev-null]')).toHaveAttribute('data-active', 'true');
+
+      const tank = await page.getByTestId('dev-null').boundingBox();
+      const heading = await page.getByRole('heading', { level: 1 }).boundingBox();
+      const shake = await page.getByRole('button', { name: 'Shake' }).boundingBox();
+
+      expect(tank!.y).toBeLessThan(heading!.y);
+      expect(tank!.y + tank!.height).toBeGreaterThan(heading!.y + heading!.height);
+      expect(shake!.y).toBeGreaterThan(heading!.y + heading!.height);
+    });
+  }
+
   test('the links over the tank still take the reader somewhere', async ({ page }) => {
     await page.goto(MISSING);
 

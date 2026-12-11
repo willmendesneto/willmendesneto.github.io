@@ -12,6 +12,7 @@ import {
   stepDigit,
   stepTank,
   surfaceSlope,
+  waterTop,
   windowShake,
   type TankLimits,
 } from '../../src/lib/dev-null';
@@ -190,5 +191,21 @@ describe('frozen process (SIGSTOP / SIGCONT)', () => {
     const ice = crackIce({ frozen: true, cracks: 0 }, 1_000_000);
 
     expect(ice.broke).toBe(false);
+  });
+});
+
+describe('waterTop', () => {
+  it('starts the water under the copy when the copy sits over the tank (tablet, desktop)', () => {
+    const tank = { top: 100, bottom: 800 };
+    const copy = { top: 150, bottom: 420 };
+
+    expect(waterTop(tank, copy)).toBe(320);
+  });
+
+  it('uses the whole tank when the copy sits below it (phone)', () => {
+    const tank = { top: 100, bottom: 420 };
+    const copy = { top: 420, bottom: 900 };
+
+    expect(waterTop(tank, copy)).toBe(0);
   });
 });

@@ -212,3 +212,18 @@ export function crackIce(ice: Ice, magnitude: number): { state: Ice; broke: bool
   if (cracks >= ICE_BREAK) return { state: { frozen: false, cracks: 0 }, broke: true };
   return { state: { frozen: true, cracks }, broke: false };
 }
+
+export interface Span {
+  top: number;
+  bottom: number;
+}
+
+/**
+ * Where the water may start, in px from the tank's top. On tablets and desktops the copy sits over
+ * the tank, so the water starts under it; on phones the copy sits below the tank, so the water can
+ * use the whole tank.
+ */
+export function waterTop(tank: Span, copy: Span): number {
+  const overlaps = copy.top < tank.bottom && copy.bottom > tank.top;
+  return overlaps ? Math.max(0, copy.bottom - tank.top) : 0;
+}

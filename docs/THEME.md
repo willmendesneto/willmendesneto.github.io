@@ -127,8 +127,12 @@ While frozen, the water and the digits stop and turn to the `ice` colour. Each s
 says "SIGCONT: the ice broke." (`crackIce`, about three presses of Shake).
 
 The heading, the copy, the links and the agents' guide sit in the HTML over a canvas that is
-`aria-hidden`; nothing depends on the script. The card's bottom padding is the water's room, so it has
-its final size before the script runs (no layout shift). The status line (`role="status"`) says
+`aria-hidden`; nothing depends on the script. The tank (canvas and controls) comes after the copy
+in the DOM, so the heading is read first. On phones (under 768 px) CSS shows the tank first, under the
+window bar and above the copy, so the digits and the Shake and Freeze buttons are in view on arrival.
+From 768 px the tank fills the card behind the copy and the card's bottom padding is the water's room
+(`waterTop` starts the water under the copy). Either way the card has its final size before the
+script runs (no layout shift). The status line (`role="status"`) says
 "Making waves in /dev/null." after the first push; its copy comes from `data-msg-*` on the card.
 The script redraws only while the water moves, then keeps a cheap frame loop that only reads the
 window position. With `prefers-reduced-motion: reduce` it draws one still frame and the controls stay

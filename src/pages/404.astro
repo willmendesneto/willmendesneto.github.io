@@ -43,18 +43,12 @@ const status = {
       data-msg-thawed={status.thawed}
       data-msg-resumed={status.resumed}
     >
-      <div class="flex items-center gap-1.5 border-b border-line px-3.5 py-3 font-mono text-meta text-muted">
+      <div class="dev-null-bar flex items-center gap-1.5 border-b border-line px-3.5 py-3 font-mono text-meta text-muted">
         <span class="size-2.5 rounded-full bg-line" aria-hidden="true"></span>
         <span class="size-2.5 rounded-full bg-line" aria-hidden="true"></span>
         <span class="size-2.5 rounded-full bg-line" aria-hidden="true"></span>
         <span class="ml-2">~/404 — /dev/null</span>
       </div>
-      <canvas
-        class="dev-null-canvas"
-        data-dev-null-canvas
-        data-testid="dev-null"
-        aria-hidden="true"
-      ></canvas>
       <div class="dev-null-copy flex flex-col items-start gap-5 p-6 md:p-10" data-dev-null-copy>
         <p class="label">
           <span aria-hidden="true">//</span> 404
@@ -73,22 +67,30 @@ const status = {
           </a>
         </div>
       </div>
-      <div class="dev-null-controls" data-dev-null-controls hidden>
-        <p class="dev-null-status" role="status" data-dev-null-status>
-          {status.idle}
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" class="btn btn-ghost dev-null-button" data-dev-null-shake>
-            Shake
-          </button>
-          <button
-            type="button"
-            class="btn btn-ghost dev-null-button"
-            aria-pressed="false"
-            data-dev-null-freeze
-          >
-            Freeze
-          </button>
+      <div class="dev-null-tank" data-dev-null-tank>
+        <canvas
+          class="dev-null-canvas"
+          data-dev-null-canvas
+          data-testid="dev-null"
+          aria-hidden="true"
+        ></canvas>
+        <div class="dev-null-controls" data-dev-null-controls hidden>
+          <p class="dev-null-status" role="status" data-dev-null-status>
+            {status.idle}
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-ghost dev-null-button" data-dev-null-shake>
+              Shake
+            </button>
+            <button
+              type="button"
+              class="btn btn-ghost dev-null-button"
+              aria-pressed="false"
+              data-dev-null-freeze
+            >
+              Freeze
+            </button>
+          </div>
         </div>
       </div>
     </section>
