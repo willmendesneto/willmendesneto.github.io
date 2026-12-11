@@ -23,6 +23,8 @@
   --color-on-accent: #041314;
   --color-focus: #19c2c2;
   --color-danger: #ff8f87;
+  /* The 404 tank's ice (docs/THEME.md, "404 tank"). */
+  --color-ice: #a8ecff;
   --color-code-bg: #0b0f12;
 
   /* Aurora palette shared with innovacode.io: only the home page's mouse trail uses it. */
@@ -67,6 +69,7 @@
     --color-on-accent: #ffffff;
     --color-focus: #0a7676;
     --color-danger: #b3261e;
+    --color-ice: #1f6f99;
     --color-code-bg: #f0f4f6;
     color-scheme: light;
   }
@@ -87,6 +90,7 @@
       --color-on-accent: #ffffff;
       --color-focus: #0a7676;
       --color-danger: #b3261e;
+      --color-ice: #1f6f99;
       --color-code-bg: #f0f4f6;
       color-scheme: light;
     }
@@ -429,6 +433,69 @@
   height: 100%;
   pointer-events: none;
   mix-blend-mode: var(--trail-blend);
+}
+
+/* 404 tank, "Lost in /dev/null" (docs/THEME.md): the bottom padding is the water's room, so the
+   card has its final size before the script runs (no layout shift). The canvas sits under the copy;
+   the controls stay hidden until the script starts, and never show with reduced motion. */
+.dev-null {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: clamp(260px, 40vh, 360px);
+}
+
+.dev-null-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.dev-null-copy {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dev-null-copy a {
+  pointer-events: auto;
+}
+
+.dev-null-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.dev-null-controls[hidden] {
+  display: none;
+}
+
+.dev-null-controls > * {
+  pointer-events: auto;
+}
+
+.dev-null-status {
+  padding: 6px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+}
+
+.dev-null-button {
+  background-color: var(--color-surface);
 }
 
 /* Post body (Markdown). */

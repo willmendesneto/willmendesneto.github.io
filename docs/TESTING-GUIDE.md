@@ -50,7 +50,8 @@ Install the browsers once: `npx playwright install chromium webkit`.
 | Budget                             | Where                          | Value                                        |
 | ---------------------------------- | ------------------------------ | -------------------------------------------- |
 | JavaScript on the home page        | `tests/e2e/perf.spec.ts`, LHCI | under 30 KB                                  |
-| Layout shift                       | `perf.spec.ts`, LHCI           | 0.02 or less                                 |
+| JavaScript on the 404 page         | `tests/e2e/perf.spec.ts`       | under 30 KB                                  |
+| Layout shift (home and 404)        | `perf.spec.ts`, LHCI           | 0.02 or less                                 |
 | Off-origin requests before consent | `perf.spec.ts`                 | none                                         |
 | Lighthouse categories              | `lighthouserc.json`            | perf 0.9, a11y 1, best practices 0.95, SEO 1 |
 | LCP and page weight                | `lighthouserc.json`            | 2 s, 250 KB                                  |

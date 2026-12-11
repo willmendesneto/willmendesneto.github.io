@@ -12,26 +12,33 @@
 
 ## Routes
 
-| Route                         | Purpose                                                                          | Source                                                     |
-| ----------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `/`                           | Home: hero, about me, latest posts with search, talks and workshops, contact CTA | `src/pages/index.astro`                                    |
-| `/posts/`                     | Every active post, newest first, grouped by year, with a filter box              | `src/pages/posts.astro`                                    |
-| `/posts/<slug>/`              | One post (any `frontmatter.path`)                                                | `src/pages/[...path].astro`                                |
-| `/talks/`                     | Every talk, newest first: events and links (slides, video, event), no dates      | `src/pages/talks.astro`                                    |
-| `/workshops/`                 | Every workshop, newest first, same card as talks (`SessionCard.astro`)           | `src/pages/workshops.astro`                                |
-| `/about/`                     | About me (same text as the home block, highlights, links)                        | `src/pages/about.astro`                                    |
-| `/contact/`                   | Contact form (Formspree)                                                         | `src/pages/contact.astro`                                  |
-| `/privacy/`                   | What the site stores and sends (keep in step with consent, theme and form code)  | `src/pages/privacy.astro`                                  |
-| `/index.md`, `<path>index.md` | Markdown versions of the home and of every post, for agents                      | `src/pages/index.md.ts`, `src/pages/[...path]/index.md.ts` |
-| `/llms.txt`                   | Site guide for AI agents                                                         | `src/pages/llms.txt.ts`                                    |
-| `/sitemap.xml`                | Sitemap with lastmod dates                                                       | `src/pages/sitemap.xml.ts`                                 |
-| `/rss.xml`                    | Feed of active posts, full content                                               | `src/pages/rss.xml.ts`                                     |
-| `/search-index.json`          | Search index of active posts and workshops                                       | `src/pages/search-index.json.ts`                           |
-| `/sitemap-index.xml`          | Sitemap (`@astrojs/sitemap`), 404 left out                                       | `astro.config.mjs`                                         |
-| 404                           | `404.html`, noindex, with a Markdown recovery guide for agents                   | `src/pages/404.astro`                                      |
+| Route                         | Purpose                                                                           | Source                                                     |
+| ----------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `/`                           | Home: hero, about me, latest posts with search, talks and workshops, contact CTA  | `src/pages/index.astro`                                    |
+| `/posts/`                     | Every active post, newest first, grouped by year, with a filter box               | `src/pages/posts.astro`                                    |
+| `/posts/<slug>/`              | One post (any `frontmatter.path`)                                                 | `src/pages/[...path].astro`                                |
+| `/talks/`                     | Every talk, newest first: events and links (slides, video, event), no dates       | `src/pages/talks.astro`                                    |
+| `/workshops/`                 | Every workshop, newest first, same card as talks (`SessionCard.astro`)            | `src/pages/workshops.astro`                                |
+| `/about/`                     | About me (same text as the home block, highlights, links)                         | `src/pages/about.astro`                                    |
+| `/contact/`                   | Contact form (Formspree)                                                          | `src/pages/contact.astro`                                  |
+| `/privacy/`                   | What the site stores and sends (keep in step with consent, theme and form code)   | `src/pages/privacy.astro`                                  |
+| `/index.md`, `<path>index.md` | Markdown versions of the home and of every post, for agents                       | `src/pages/index.md.ts`, `src/pages/[...path]/index.md.ts` |
+| `/llms.txt`                   | Site guide for AI agents                                                          | `src/pages/llms.txt.ts`                                    |
+| `/sitemap.xml`                | Sitemap with lastmod dates                                                        | `src/pages/sitemap.xml.ts`                                 |
+| `/rss.xml`                    | Feed of active posts, full content                                                | `src/pages/rss.xml.ts`                                     |
+| `/search-index.json`          | Search index of active posts and workshops                                        | `src/pages/search-index.json.ts`                           |
+| `/sitemap-index.xml`          | Sitemap (`@astrojs/sitemap`), 404 left out                                        | `astro.config.mjs`                                         |
+| 404                           | `404.html`, noindex: the "Lost in /dev/null" tank and a Markdown guide for agents | `src/pages/404.astro`                                      |
 
 Header navigation (`src/config/nav.ts`): about (`/about/`), posts, talks, workshops, contact, theme toggle. The footer links privacy.
 The about text lives in `src/components/AboutText.astro`, shared by the home and `/about/` (titled "About Me").
+
+## 404
+
+GitHub Pages serves `404.html` for any unknown URL, with status 404. The page keeps "Page not found",
+links to all posts and the home, and the Markdown guide for agents. Its card is the "Lost in /dev/null"
+tank: glyph water and floating 4·0·4 digits that slosh when the reader drags the browser window, drags
+across the water, shakes the phone or presses Shake. Freeze turns the water to ice that shaking breaks. Drawing, inputs and motion rules: [THEME.md](../THEME.md#404-tank).
 
 ## Breadcrumbs
 

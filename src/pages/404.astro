@@ -1,6 +1,8 @@
 ---
-// 404 (served by GitHub Pages with status 404). The "For agents" block is a short Markdown
-// recovery guide (is-agentic agent-friendly-404): static hosting serves this page as HTML only.
+// 404 (served by GitHub Pages with status 404). The card is the "Lost in /dev/null" tank
+// (docs/THEME.md, "404 tank"): a decorative canvas behind the copy; the heading, the links and the
+// agents' guide never depend on it. The "For agents" block is a short Markdown recovery guide
+// (is-agentic agent-friendly-404): static hosting serves this page as HTML only.
 import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -16,25 +18,80 @@ const recovery = [
   '',
   'Every post has a Markdown version at `<post URL>index.md`.',
 ].join('\n');
+
+const status = {
+  idle: 'Grab the browser window and shake it.',
+  waves: 'Making waves in /dev/null.',
+  touch: 'Shake your phone, or tap Shake.',
+  frozen: 'SIGSTOP: process frozen. Shake to break the ice.',
+  cracking: 'The ice is cracking.',
+  thawed: 'SIGCONT: the ice broke.',
+  resumed: 'SIGCONT: the water runs again.',
+};
 ---
 
 <BaseLayout title="Page not found" noindex>
-  <div class="flex flex-col items-start gap-5 py-20">
-    <p class="label">
-      <span aria-hidden="true">//</span> 404
-    </p>
-    <h1 class="text-display font-bold">Page not found</h1>
-    <p class="text-ink-2">
-      This page does not exist, or it moved. The posts list has everything published here.
-    </p>
-    <div class="flex flex-wrap gap-3">
-      <a href="/posts/" class="btn btn-primary">
-        All posts
-      </a>
-      <a href="/" class="btn btn-ghost">
-        Home
-      </a>
-    </div>
+  <div class="flex flex-col gap-10 py-12">
+    <section
+      class="card dev-null"
+      data-dev-null
+      data-digits="404"
+      data-msg-waves={status.waves}
+      data-msg-touch={status.touch}
+      data-msg-frozen={status.frozen}
+      data-msg-cracking={status.cracking}
+      data-msg-thawed={status.thawed}
+      data-msg-resumed={status.resumed}
+    >
+      <div class="flex items-center gap-1.5 border-b border-line px-3.5 py-3 font-mono text-meta text-muted">
+        <span class="size-2.5 rounded-full bg-line" aria-hidden="true"></span>
+        <span class="size-2.5 rounded-full bg-line" aria-hidden="true"></span>
+        <span class="size-2.5 rounded-full bg-line" aria-hidden="true"></span>
+        <span class="ml-2">~/404 — /dev/null</span>
+      </div>
+      <canvas
+        class="dev-null-canvas"
+        data-dev-null-canvas
+        data-testid="dev-null"
+        aria-hidden="true"
+      ></canvas>
+      <div class="dev-null-copy flex flex-col items-start gap-5 p-6 md:p-10" data-dev-null-copy>
+        <p class="label">
+          <span aria-hidden="true">//</span> 404
+        </p>
+        <h1 class="text-display font-bold">Page not found</h1>
+        <p class="max-w-prose text-ink-2">
+          This page was piped to /dev/null, or it moved. Shake the window to fish it back out, or
+          take the posts list: it has everything published here.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/posts/" class="btn btn-primary">
+            All posts
+          </a>
+          <a href="/" class="btn btn-ghost">
+            Home
+          </a>
+        </div>
+      </div>
+      <div class="dev-null-controls" data-dev-null-controls hidden>
+        <p class="dev-null-status" role="status" data-dev-null-status>
+          {status.idle}
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="btn btn-ghost dev-null-button" data-dev-null-shake>
+            Shake
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost dev-null-button"
+            aria-pressed="false"
+            data-dev-null-freeze
+          >
+            Freeze
+          </button>
+        </div>
+      </div>
+    </section>
     <section class="flex w-full max-w-prose flex-col gap-2" aria-labelledby="agents-title">
       <h2 id="agents-title" class="label">
         <span aria-hidden="true">//</span> for agents
@@ -47,3 +104,9 @@ const recovery = [
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  import { startDevNull } from '../scripts/dev-null';
+
+  startDevNull();
+</script>
