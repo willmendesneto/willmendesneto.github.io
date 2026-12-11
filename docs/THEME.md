@@ -17,11 +17,11 @@ WCAG AA contrast. Decision: [decisions/0002-design-direction.md](decisions/0002-
 the same CSS variables under `:root[data-theme='light']`. Without JavaScript, a
 `prefers-color-scheme: light` block applies the light values when `data-theme` is missing.
 
-| Token group | Examples                                                   |
-| ----------- | ---------------------------------------------------------- |
-| Colours     | `bg`, `surface`, `line`, `ink`, `ink-2`, `muted`, `accent` |
-| Fonts       | `sans` (Space Grotesk Variable), `mono` (JetBrains Mono)   |
-| Layout      | `max-w-page` (1120px), `max-w-prose` (720px), `px-gutter`  |
+| Token group | Examples                                                                     |
+| ----------- | ---------------------------------------------------------------------------- |
+| Colours     | `bg`, `surface`, `line`, `ink`, `ink-2`, `muted`, `accent`, `ice` (404 tank) |
+| Fonts       | `sans` (Space Grotesk Variable), `mono` (JetBrains Mono)                     |
+| Layout      | `max-w-page` (1120px), `max-w-prose` (720px), `px-gutter`                    |
 
 Components use the token classes (`bg-surface`, `text-ink-2`), never hex values.
 
@@ -103,6 +103,44 @@ it, so it never stands between a reader and the content mid-visit. It never play
 | Markup (`data-decode`, overlay spans)                | `src/pages/index.astro`      |
 | `.decode`, `.decode-glyphs` and the playing state    | `src/styles/global.css`      |
 
+## 404 tank
+
+The 404 page (`src/pages/404.astro`) is a terminal card, `~/404 — /dev/null`, whose bottom is a tank of
+water drawn with mono glyphs (`~ ≈ ·`) in the accent colour. The digits 4·0·4 float on it in JetBrains
+Mono, tilt with the slope and drift downhill. Picked on 2026-12-11 from three prototypes (glyph aquarium,
+crashed pile, oscilloscope), after a "Lost at Sea" 404 that sloshes when the browser window is shaken.
+
+| Input                       | Effect                                                                     |
+| --------------------------- | -------------------------------------------------------------------------- |
+| Dragging the browser window | `screenX`/`screenY`, polled every frame: the water lags behind the window  |
+| Dragging across the water   | The pointer movement sloshes it the same way                               |
+| Shaking a phone             | `devicemotion` over 12 m/s² (without gravity), at most one push per 200 ms |
+| Shake button                | Six alternating pushes, for keyboard and touch                             |
+| Freeze button               | `SIGSTOP`: the water turns to ice (`aria-pressed`); press again to resume  |
+
+On iOS Safari motion events need the reader's permission, which can only be asked from a tap: the
+first press of Shake asks for it. A refusal changes nothing, the button still works. On touch screens
+the status line says "Shake your phone, or tap Shake."
+
+While frozen, the water and the digits stop and turn to the `ice` colour. Each shake adds cracks
+(capped per push); at 700 the ice breaks into glyph shards, the water runs again and the status line
+says "SIGCONT: the ice broke." (`crackIce`, about three presses of Shake).
+
+The heading, the copy, the links and the agents' guide sit in the HTML over a canvas that is
+`aria-hidden`; nothing depends on the script. The card's bottom padding is the water's room, so it has
+its final size before the script runs (no layout shift). The status line (`role="status"`) says
+"Making waves in /dev/null." after the first push; its copy comes from `data-msg-*` on the card.
+The script redraws only while the water moves, then keeps a cheap frame loop that only reads the
+window position. With `prefers-reduced-motion: reduce` it draws one still frame and the controls stay
+hidden. Colours come from the theme tokens and follow a theme switch.
+
+| Part                                                                 | File                      |
+| -------------------------------------------------------------------- | ------------------------- |
+| Pure model (waves, slosh, digits, window and phone shake, ice)       | `src/lib/dev-null.ts`     |
+| Canvas drawing, frame loop, window polling, pointer, motion, buttons | `src/scripts/dev-null.ts` |
+| Markup, copy and status messages (`data-msg-*`)                      | `src/pages/404.astro`     |
+| `.dev-null*` layout (water room, canvas, controls), `--color-ice`    | `src/styles/global.css`   |
+
 ## Testing
 
 `tests/unit/theme.test.ts` runs the snippet in a VM (stored choice, system fallback, invalid value,
@@ -110,7 +148,8 @@ blocked storage, size under 600 bytes). `tests/e2e/theme.spec.ts` checks no flas
 reloads, the crossfade (class, 0.45 s transition, class removed afterwards), the instant switch with
 reduced motion and axe in both themes. `tests/unit/hero-decode.test.ts` and
 `tests/e2e/hero-decode.spec.ts` cover the decode (frames, accessible name, replay on reload only, reduced
-motion, no layout shift).
+motion, no layout shift). `tests/unit/dev-null.test.ts` and `tests/e2e/not-found.spec.ts` cover the 404
+tank (waves, limits, digits, window shake, controls, reduced motion, axe in both themes).
 
 ## Related documentation
 
